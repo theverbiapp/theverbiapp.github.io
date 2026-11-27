@@ -148,7 +148,7 @@
     <div class="intro">
       <p class="kicker">Yardım</p>
       <h1>Kayıtlarım nerede saklanıyor ve kimler görebilir?</h1>
-      <p class="lede">Kayıtlarınız, transkriptleriniz ve özetleriniz telefonunuzda saklanır: Verbi’de hesap ve bulut eşitleme yoktur. Yazıya dökmek için ses, Verbi’nin sunucusu üzerinden ElevenLabs’e (yedek olarak OpenAI’ye) gider; özet, sohbet, başlık, çeviri ve çalışma paketi için transkript metni OpenAI’ye gönderilir ve Verbi’nin sunucusu sesinizi ya da transkriptlerinizi saklamaz.</p>
+      <p class="lede">Kayıtlarınız, transkriptleriniz ve özetleriniz telefonunuzda saklanır: Verbi’de hesap ve bulut eşitleme yoktur. Yazıya dökmek için ses, Verbi’nin sunucusu üzerinden üçüncü taraf bir konuşma tanıma sağlayıcısına (yedek olarak ikincisine) gider; özet, sohbet, başlık, çeviri ve çalışma paketi için transkript metni üçüncü taraf bir yapay zekâ sağlayıcısına gönderilir ve Verbi’nin sunucusu sesinizi ya da transkriptlerinizi saklamaz.</p>
       <div class="stores">
         <a class="store" href="https://apps.apple.com/app/apple-store/id6752242891?pt=120605679&amp;ct=site_tr_h_privacy_storage&amp;mt=8" rel="noopener"><img src="/assets/app-store-badge-tr.svg" width="182" height="48" alt="App Store’dan İndirin"></a>
         <a class="store" href="https://play.google.com/store/apps/details?id=com.monurilgaz.verbi&amp;referrer=utm_source%3Dsite_tr_h_privacy_storage%26utm_medium%3Dlink" rel="noopener"><img src="/assets/google-play-badge-tr.png" width="162" height="48" alt="Google Play’den Alın"></a>
@@ -172,13 +172,13 @@
     <section>
       <h2>Telefonumdan neler çıkıyor, nereye gidiyor?</h2>
       <ul>
-        <li>Yazıya dökülecek ses: Verbi’nin sunucusu üzerinden ElevenLabs’e, yedek olarak OpenAI’ye. Uzun kayıtlar parçalar hâlinde gönderilir.</li>
-        <li>Canlı transkript: iPhone’un ücretsiz planında Apple’ın konuşma tanıması; Apple bunu cihazda ya da kendi sunucularında işleyebilir. iPhone’da Pro’da ve Android’de ses telefondan doğrudan OpenAI’ye aktarılır.</li>
-        <li>Transkript metni: özetler, başlık ve etiketler, Özel Sözlük yazım denetimi, AI Sohbet, çeviri ve çalışma paketleri için OpenAI’ye.</li>
+        <li>Yazıya dökülecek ses: Verbi’nin sunucusu üzerinden üçüncü taraf bir konuşma tanıma sağlayıcısına, yedek olarak ikincisine. Uzun kayıtlar parçalar hâlinde gönderilir.</li>
+        <li>Canlı transkript: iPhone’un ücretsiz planında Apple’ın konuşma tanıması; Apple bunu cihazda ya da kendi sunucularında işleyebilir. iPhone’da Pro’da ve Android’de ses telefondan doğrudan üçüncü taraf bir yapay zekâ sağlayıcısına aktarılır.</li>
+        <li>Transkript metni: özetler, başlık ve etiketler, Özel Sözlük yazım denetimi, AI Sohbet, çeviri ve çalışma paketleri için üçüncü taraf bir yapay zekâ sağlayıcısına.</li>
         <li>YouTube içe aktarmaları: Verbi’nin sunucusu sesi indirir ve bir gün sonra otomatik olarak siler; ses 7 gün sonra tamamen ortadan kalkar.</li>
         <li>Pro ve MAX saatleri: Verbi’nin sunucusu, anonim bir uygulama kullanıcı kimliğine bağlı bir sayaç tutar: dönemde kullanılan ses saniyesi ve ek saat bakiyeniz. Ses, transkript ya da dosya adı içermez; verilerinizin silinmesini isterseniz silinir. Bkz. <a href="/tr/yardim/ek-saat/">ek saat</a>.</li>
         <li>Verbi’nin sunucusu sesinizi yalnızca iletirken bellekte tutar ve içeriğini asla kayda geçirmez. İstek kayıtları (IP adresi, kullanıcı aracısı, istek yolu ve YouTube başlıkları) 30 gün tutulur.</li>
-        <li>OpenAI, API verilerini model eğitiminde kullanmadığını ve kötüye kullanım denetimi kayıtlarını en fazla 30 gün tuttuğunu belirtir; ElevenLabs verileri kendi politikasına göre saklar. Hepsi <a href="https://theverbi.com/privacy-policy/#tr" rel="noopener">gizlilik politikasında</a>.</li>
+        <li>Yapay zekâ sağlayıcımız, API verilerini model eğitiminde kullanmadığını ve kötüye kullanım denetimi kayıtlarını en fazla 30 gün tuttuğunu belirtir; konuşma tanıma sağlayıcısı verileri kendi politikasına göre saklar. Hepsi <a href="https://theverbi.com/privacy-policy/#tr" rel="noopener">gizlilik politikasında</a>.</li>
       </ul>
     </section>
     <section>
@@ -243,7 +243,7 @@
   // Who sent this visitor (WEB-11). The tag the visit arrived with
   // (?utm_source=…), or else the referring site's host, goes to Google Play
   // as utm_campaign, next to the page's own utm_source=site_…; the install
-  // report can then say "chatgpt.com" beside the page. A site name only:
+  // report can then say "example.com" beside the page. A site name only:
   // lower case, [a-z0-9._-], 40 characters. No cookie, nothing stored; if
   // this does not run the links stay as they were built. build.mjs copies
   // this block onto every generated page.

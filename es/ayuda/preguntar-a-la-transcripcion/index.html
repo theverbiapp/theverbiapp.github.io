@@ -169,7 +169,7 @@
         <li>Idioma: las respuestas salen en el idioma de la interfaz de la app, no en el de la grabación (<a href="/es/ayuda/idiomas/">idiomas de Verbi</a>).</li>
         <li>La app no tiene un límite diario de preguntas. El chat tiene en cuenta hasta 200 000 caracteres de la transcripción y los últimos 20 mensajes de la conversación.</li>
         <li>El historial del chat se guarda en el teléfono, por separado para cada grabación.</li>
-        <li>Para responder, el texto de la transcripción se envía a OpenAI.</li>
+        <li>Para responder, el texto de la transcripción se envía a un proveedor externo de IA.</li>
       </ul>
     </section>
     <section class="qa" id="faq" aria-labelledby="faq-title">
@@ -218,7 +218,7 @@
   // Who sent this visitor (WEB-11). The tag the visit arrived with
   // (?utm_source=…), or else the referring site's host, goes to Google Play
   // as utm_campaign, next to the page's own utm_source=site_…; the install
-  // report can then say "chatgpt.com" beside the page. A site name only:
+  // report can then say "example.com" beside the page. A site name only:
   // lower case, [a-z0-9._-], 40 characters. No cookie, nothing stored; if
   // this does not run the links stay as they were built. build.mjs copies
   // this block onto every generated page.

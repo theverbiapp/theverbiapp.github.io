@@ -170,7 +170,7 @@
         <li>Verbi risponde solo dalla trascrizione. Le trascrizioni molto lunghe vengono tagliate oltre i 200.000 caratteri, e come contesto vengono inviati gli ultimi 20 messaggi.</li>
         <li>Le risposte arrivano nella lingua dell’app: in italiano, con l’app in italiano (dalla versione 1.4.0 su iPhone e 1.2.0 su Android).</li>
         <li>I nomi dati con «Rename Speakers» (rinomina interlocutori) li usa anche la chat.</li>
-        <li>La cronologia della chat è salvata sul tuo telefono, per ogni registrazione. Per la risposta, il testo della trascrizione viene inviato a OpenAI.</li>
+        <li>La cronologia della chat è salvata sul tuo telefono, per ogni registrazione. Per la risposta, il testo della trascrizione viene inviato a un fornitore di AI esterno.</li>
       </ul>
     </section>
     <section class="qa" id="faq" aria-labelledby="faq-title">
@@ -219,7 +219,7 @@
   // Who sent this visitor (WEB-11). The tag the visit arrived with
   // (?utm_source=…), or else the referring site's host, goes to Google Play
   // as utm_campaign, next to the page's own utm_source=site_…; the install
-  // report can then say "chatgpt.com" beside the page. A site name only:
+  // report can then say "example.com" beside the page. A site name only:
   // lower case, [a-z0-9._-], 40 characters. No cookie, nothing stored; if
   // this does not run the links stay as they were built. build.mjs copies
   // this block onto every generated page.

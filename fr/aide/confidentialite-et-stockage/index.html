@@ -114,7 +114,7 @@
       "name": "Mes enregistrements servent-ils à entraîner une IA ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "OpenAI indique ne pas utiliser les données envoyées par son API pour l’entraînement. ElevenLabs traite les données selon sa propre politique. Les détails sont dans la politique de confidentialité (en anglais)."
+        "text": "Notre prestataire de modèle de langage indique ne pas utiliser les données envoyées par son API pour l’entraînement. Le prestataire de reconnaissance vocale traite les données selon sa propre politique. Les détails sont dans la politique de confidentialité (en anglais)."
       }
     }
   ]
@@ -148,7 +148,7 @@
     <div class="intro">
       <p class="kicker">Aide</p>
       <h1>Où sont stockés mes enregistrements, et qui peut les voir ?</h1>
-      <p class="lede">Vos enregistrements, transcriptions et résumés sont stockés sur votre téléphone : Verbi fonctionne sans compte et sans synchronisation cloud. Pour la transcription, l’audio passe par notre serveur, qui ne le garde qu’en mémoire, jusqu’à ElevenLabs (OpenAI en secours) ; le texte de la transcription est envoyé à OpenAI pour les résumés, les titres, le chat, la traduction et les packs de révision.</p>
+      <p class="lede">Vos enregistrements, transcriptions et résumés sont stockés sur votre téléphone : Verbi fonctionne sans compte et sans synchronisation cloud. Pour la transcription, l’audio passe par notre serveur, qui ne le garde qu’en mémoire, jusqu’à un prestataire d’IA tiers de reconnaissance vocale (un second en secours) ; le texte de la transcription est envoyé à un prestataire d’IA tiers pour les résumés, les titres, le chat, la traduction et les packs de révision.</p>
       <div class="stores">
         <a class="store" href="https://apps.apple.com/app/apple-store/id6752242891?pt=120605679&amp;ct=site_fr_h_privacy_storage&amp;mt=8" rel="noopener"><img src="/assets/app-store-badge-en.svg" width="144" height="48" alt="Télécharger dans l’App Store"></a>
         <a class="store" href="https://play.google.com/store/apps/details?id=com.monurilgaz.verbi&amp;referrer=utm_source%3Dsite_fr_h_privacy_storage%26utm_medium%3Dlink" rel="noopener"><img src="/assets/google-play-badge-en.png" width="161" height="48" alt="Disponible sur Google Play"></a>
@@ -172,9 +172,9 @@
     <section>
       <h2>Qu’est-ce qui quitte votre téléphone, et pourquoi ?</h2>
       <ul>
-        <li>L’audio, pour la transcription : il passe par notre serveur (Google Cloud, aux États-Unis) jusqu’à ElevenLabs, avec OpenAI en secours.</li>
-        <li>Le texte en direct : sur Android et sur iPhone avec Pro, l’audio est transmis directement à OpenAI ; sur iPhone avec l’offre gratuite, à la reconnaissance vocale d’Apple.</li>
-        <li>Le texte de la transcription, envoyé à OpenAI pour les résumés, les titres et les tags, la correction du vocabulaire, le chat, la traduction et les packs de révision.</li>
+        <li>L’audio, pour la transcription : il passe par notre serveur (Google Cloud, aux États-Unis) jusqu’à un prestataire d’IA tiers de reconnaissance vocale, avec un second en secours.</li>
+        <li>Le texte en direct : sur Android et sur iPhone avec Pro, l’audio est transmis directement à un prestataire d’IA tiers ; sur iPhone avec l’offre gratuite, à la reconnaissance vocale d’Apple.</li>
+        <li>Le texte de la transcription, envoyé à un prestataire d’IA tiers pour les résumés, les titres et les tags, la correction du vocabulaire, le chat, la traduction et les packs de révision.</li>
         <li>Les liens YouTube, envoyés à notre serveur d’import.</li>
       </ul>
     </section>
@@ -185,7 +185,7 @@
         <li>Heures Pro et MAX : le serveur de Verbi tient un compteur lié à un identifiant d’utilisateur anonyme de l’app : les secondes d’audio utilisées pendant la période et votre solde d’heures supplémentaires. Il ne contient ni audio, ni transcription, ni nom de fichier, et il est supprimé si vous nous demandez de supprimer vos données. Voir <a href="/fr/aide/heures-supplementaires/">heures supplémentaires</a>.</li>
         <li>Les journaux de requêtes (adresse IP, agent utilisateur, adresse de la requête, titres des vidéos YouTube) sont conservés 30 jours.</li>
         <li>L’audio d’une vidéo YouTube importée est supprimé au bout d’un jour, puis reste récupérable 7 jours.</li>
-        <li>OpenAI indique ne pas utiliser les données de son API pour l’entraînement et garde des journaux de contrôle des abus 30 jours au plus. ElevenLabs conserve les données selon sa propre politique. Tout est détaillé dans la <a href="https://theverbi.com/privacy-policy/" rel="noopener">politique de confidentialité</a> (en anglais).</li>
+        <li>Notre prestataire de modèle de langage indique ne pas utiliser les données de son API pour l’entraînement et garde des journaux de contrôle des abus 30 jours au plus. Le prestataire de reconnaissance vocale conserve les données selon sa propre politique. Tout est détaillé dans la <a href="https://theverbi.com/privacy-policy/" rel="noopener">politique de confidentialité</a> (en anglais).</li>
       </ul>
     </section>
     <section>
@@ -203,7 +203,7 @@
       <h3>Mes enregistrements sont-ils sauvegardés dans le cloud ?</h3>
       <p>Non, Verbi n’a pas de synchronisation cloud. Ils peuvent être inclus dans les sauvegardes de votre appareil, comme les données des autres apps.</p>
       <h3>Mes enregistrements servent-ils à entraîner une IA ?</h3>
-      <p>OpenAI indique ne pas utiliser les données envoyées par son API pour l’entraînement. ElevenLabs traite les données selon sa propre politique. Les détails sont dans la <a href="https://theverbi.com/privacy-policy/" rel="noopener">politique de confidentialité</a> (en anglais).</p>
+      <p>Notre prestataire de modèle de langage indique ne pas utiliser les données envoyées par son API pour l’entraînement. Le prestataire de reconnaissance vocale traite les données selon sa propre politique. Les détails sont dans la <a href="https://theverbi.com/privacy-policy/" rel="noopener">politique de confidentialité</a> (en anglais).</p>
     </section>
     <nav aria-labelledby="related-title">
       <h2 id="related-title">Autres articles d’aide</h2>
@@ -248,7 +248,7 @@
   // Who sent this visitor (WEB-11). The tag the visit arrived with
   // (?utm_source=…), or else the referring site's host, goes to Google Play
   // as utm_campaign, next to the page's own utm_source=site_…; the install
-  // report can then say "chatgpt.com" beside the page. A site name only:
+  // report can then say "example.com" beside the page. A site name only:
   // lower case, [a-z0-9._-], 40 characters. No cookie, nothing stored; if
   // this does not run the links stay as they were built. build.mjs copies
   // this block onto every generated page.

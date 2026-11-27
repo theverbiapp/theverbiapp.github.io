@@ -174,15 +174,15 @@
       <h2>Che differenza c’è tra gratis e Pro?</h2>
       <ul>
         <li>iPhone, gratis («Basic», di base): il testo dal vivo viene dal riconoscimento vocale di Apple ed è un’anteprima. Dopo lo stop Verbi trascrive di nuovo la registrazione tramite il server; l’anteprima serve solo da riserva se questo non riesce. Con «Auto-detect» l’anteprima ascolta nella lingua dell’app: con l’app in italiano ascolta in italiano, altrimenti imposta «Italiano» in «Settings» → «Transcription Language» («Impostazioni» → «Lingua di trascrizione»).</li>
-        <li>iPhone, Pro («High quality», alta qualità): il testo dal vivo viene da un modello più preciso di OpenAI e diventa direttamente la trascrizione definitiva. Con il riconoscimento di chi parla, dopo lo stop la registrazione viene trascritta di nuovo per separare le voci. Se la sessione Pro non parte, Verbi usa il riconoscimento vocale di Apple.</li>
-        <li>Android: gratis e Pro usano lo stesso modello dal vivo di OpenAI, e un testo dal vivo pulito diventa la trascrizione definitiva. Pro in più, dopo lo stop, trascrive di nuovo con le voci separate.</li>
+        <li>iPhone, Pro («High quality», alta qualità): il testo dal vivo viene da un modello più preciso di un fornitore di AI esterno e diventa direttamente la trascrizione definitiva. Con il riconoscimento di chi parla, dopo lo stop la registrazione viene trascritta di nuovo per separare le voci. Se la sessione Pro non parte, Verbi usa il riconoscimento vocale di Apple.</li>
+        <li>Android: gratis e Pro usano lo stesso modello dal vivo di un fornitore di AI esterno, e un testo dal vivo pulito diventa la trascrizione definitiva. Pro in più, dopo lo stop, trascrive di nuovo con le voci separate.</li>
       </ul>
     </section>
     <section>
       <h2>Serve internet?</h2>
       <ul>
         <li>Per la trascrizione definitiva, sempre.</li>
-        <li>Il testo dal vivo Pro su iPhone e tutto il testo dal vivo su Android vengono inviati in streaming a OpenAI, quindi serve internet.</li>
+        <li>Il testo dal vivo Pro su iPhone e tutto il testo dal vivo su Android vengono inviati in streaming a un fornitore di AI esterno, quindi serve internet.</li>
         <li>L’anteprima gratuita su iPhone usa il riconoscimento vocale di Apple, che a seconda della lingua e del dispositivo lavora sull’iPhone stesso o sui server di Apple.</li>
       </ul>
     </section>
@@ -235,7 +235,7 @@
   // Who sent this visitor (WEB-11). The tag the visit arrived with
   // (?utm_source=…), or else the referring site's host, goes to Google Play
   // as utm_campaign, next to the page's own utm_source=site_…; the install
-  // report can then say "chatgpt.com" beside the page. A site name only:
+  // report can then say "example.com" beside the page. A site name only:
   // lower case, [a-z0-9._-], 40 characters. No cookie, nothing stored; if
   // this does not run the links stay as they were built. build.mjs copies
   // this block onto every generated page.

@@ -173,15 +173,15 @@
       <h2>Was ist der Unterschied zwischen kostenlos und Pro?</h2>
       <ul>
         <li>iPhone, kostenlos („Basis“): Der Live-Text kommt von Apples Spracherkennung und ist eine Vorschau. Nach dem Stopp transkribiert Verbi die Aufnahme noch einmal über den Server; die Vorschau dient nur als Ersatz, wenn das nicht klappt. Bei „Automatisch erkennen“ hört die Vorschau in der Sprache der App zu.</li>
-        <li>iPhone, Pro („Hohe Qualität“): Der Live-Text kommt von einem genaueren Modell von OpenAI und wird direkt zum endgültigen Transkript. Mit Sprechererkennung wird die Aufnahme nach dem Stopp noch einmal transkribiert, damit die Sprecher getrennt werden. Startet die Pro-Sitzung nicht, nutzt Verbi Apples Spracherkennung.</li>
-        <li>Android: Kostenlos und Pro nutzen dasselbe Live-Modell von OpenAI, und ein sauberer Live-Text wird zum endgültigen Transkript. Pro transkribiert nach dem Stopp zusätzlich mit getrennten Sprechern.</li>
+        <li>iPhone, Pro („Hohe Qualität“): Der Live-Text kommt von einem genaueren Modell von einem externen KI-Anbieter und wird direkt zum endgültigen Transkript. Mit Sprechererkennung wird die Aufnahme nach dem Stopp noch einmal transkribiert, damit die Sprecher getrennt werden. Startet die Pro-Sitzung nicht, nutzt Verbi Apples Spracherkennung.</li>
+        <li>Android: Kostenlos und Pro nutzen dasselbe Live-Modell von einem externen KI-Anbieter, und ein sauberer Live-Text wird zum endgültigen Transkript. Pro transkribiert nach dem Stopp zusätzlich mit getrennten Sprechern.</li>
       </ul>
     </section>
     <section>
       <h2>Brauche ich Internet?</h2>
       <ul>
         <li>Für das endgültige Transkript immer.</li>
-        <li>Pro-Live-Text auf dem iPhone und jeder Live-Text auf Android wird an OpenAI gestreamt und braucht Internet.</li>
+        <li>Pro-Live-Text auf dem iPhone und jeder Live-Text auf Android wird an einen externen KI-Anbieter gestreamt und braucht Internet.</li>
         <li>Die kostenlose Vorschau auf dem iPhone nutzt Apples Spracherkennung, die je nach Sprache und Gerät auf dem iPhone selbst oder auf Apples Servern arbeitet.</li>
       </ul>
     </section>
@@ -234,7 +234,7 @@
   // Who sent this visitor (WEB-11). The tag the visit arrived with
   // (?utm_source=…), or else the referring site's host, goes to Google Play
   // as utm_campaign, next to the page's own utm_source=site_…; the install
-  // report can then say "chatgpt.com" beside the page. A site name only:
+  // report can then say "example.com" beside the page. A site name only:
   // lower case, [a-z0-9._-], 40 characters. No cookie, nothing stored; if
   // this does not run the links stay as they were built. build.mjs copies
   // this block onto every generated page.
