@@ -25,6 +25,11 @@
 <link rel="alternate" hreflang="nl" href="https://theverbi.com/nl/">
 <link rel="alternate" hreflang="pl" href="https://theverbi.com/pl/">
 <link rel="alternate" hreflang="zh-Hans" href="https://theverbi.com/zh/">
+<link rel="alternate" hreflang="hi" href="https://theverbi.com/hi/">
+<link rel="alternate" hreflang="sv" href="https://theverbi.com/sv/">
+<link rel="alternate" hreflang="vi" href="https://theverbi.com/vi/">
+<link rel="alternate" hreflang="he" href="https://theverbi.com/he/">
+<link rel="alternate" hreflang="el" href="https://theverbi.com/el/">
 <link rel="alternate" hreflang="x-default" href="https://theverbi.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Verbi">
@@ -43,6 +48,11 @@
 <meta property="og:locale:alternate" content="id_ID">
 <meta property="og:locale:alternate" content="nl_NL">
 <meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="he_IL">
+<meta property="og:locale:alternate" content="el_GR">
 <meta property="og:url" content="https://theverbi.com/pl/">
 <meta property="og:image" content="https://theverbi.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -104,7 +114,7 @@
     "Podsumowania AI z jedenastu szablonów, wierne temu, co padło, pisane w języku aplikacji; w Pro podsumowanie każdej transkrypcji",
     "Czat z transkrypcją (Pro)",
     "Fiszki i quiz z odpowiedziami do wyboru na podstawie nagrania (Pro)",
-    "Tłumaczenie na 15 języków aplikacji (Pro)",
+    "Tłumaczenie na 20 języków aplikacji (Pro)",
     "Własne słownictwo",
     "Przypomnienia o spotkaniach z kalendarza",
     "Wyszukiwanie we wszystkich nagraniach",
@@ -311,7 +321,8 @@ a { color: var(--accent); text-underline-offset: .18em; text-decoration-thicknes
   color: inherit; text-decoration: none;
 }
 /* Real links to /, /tr/ and /de/, so crawlers find every language. */
-.lang { display: flex; gap: 4px; }
+/* Twenty languages: on a narrow desktop window they wrap under each other instead of running off the page. */
+.lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .lang a {
   display: inline-grid; place-items: center;
   font: 600 var(--t-14)/1 var(--font); color: var(--on-stage-2); text-decoration: none;
@@ -324,7 +335,7 @@ a { color: var(--accent); text-underline-offset: .18em; text-decoration-thicknes
 /* Seven languages do not fit beside the wordmark on a phone: they wrap to a row of their own. */
 @media (max-width: 560px) {
   .nav { flex-wrap: wrap; row-gap: 4px; }
-  .lang { flex-wrap: wrap; gap: 2px; margin-inline-start: -10px; }
+  .lang { flex-wrap: wrap; justify-content: flex-start; gap: 2px; margin-inline-start: -10px; }
   .lang a { min-width: 40px; padding: 0 10px; }
 }
 /* German compounds are long; let headings break them properly on a phone. */
@@ -336,8 +347,18 @@ h1, h2, h3, dt, summary { overflow-wrap: break-word; }
 :root:lang(ja) { --font: "Host Grotesk", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", Meiryo, ui-sans-serif, system-ui, sans-serif; }
 :root:lang(ko) { --font: "Host Grotesk", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif; }
 :root:lang(zh) { --font: "Host Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
-/* Tight tracking is a Latin habit: it breaks Arabic's joined letters and crowds CJK. */
-:root:is(:lang(ar), :lang(ja), :lang(ko), :lang(zh)) :is(h1, h2, h3, h4, p, summary, .headline, .headline-measure) { letter-spacing: 0; }
+/* W-2 (D-314). Host Grotesk has no Devanagari, Hebrew or Greek, so those letters fall through to the
+   system fonts after it (Latin words such as "Verbi" or "iPhone" keep Host Grotesk, as in Arabic).
+   It has no Vietnamese either: its Latin subsets lack U+1EA0-1EF1 (ạ, ế, ộ, ư…), so a Vietnamese word
+   would mix two fonts; Vietnamese pages skip it for a system font. */
+:root:lang(hi) { --font: "Host Grotesk", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+:root:lang(he) { --font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Hebrew", Arial, ui-sans-serif, system-ui, sans-serif; }
+:root:lang(el) { --font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", ui-sans-serif, system-ui, sans-serif; }
+:root:lang(vi) { --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif; }
+/* Tight tracking is a Latin habit: it breaks Arabic's joined letters and Devanagari's headline, and crowds CJK and Hebrew. */
+:root:is(:lang(ar), :lang(ja), :lang(ko), :lang(zh), :lang(hi), :lang(he)) :is(h1, h2, h3, h4, p, summary, .headline, .headline-measure) { letter-spacing: 0; }
+/* Devanagari's vowel signs reach above and below the line: tight display leading makes lines collide. */
+:root:lang(hi) :is(h1, h2, .headline, .headline-measure) { line-height: 1.3; }
 :lang(ja) :is(h1, h2, h3, p, li, dd, summary) { word-break: auto-phrase; line-break: strict; }
 :is(:lang(zh), :lang(ko)) :is(h1, h2, h3, p, li, dd, summary) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, p, li, dd, summary) { word-break: keep-all; overflow-wrap: break-word; }
@@ -712,6 +733,11 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
         <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl" aria-label="Nederlands">NL</a>
         <a href="/pl/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski" aria-current="true">PL</a>
         <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-label="简体中文">ZH</a>
+        <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिन्दी">HI</a>
+        <a href="/sv/" hreflang="sv" lang="sv" data-lang="sv" aria-label="Svenska">SV</a>
+        <a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" aria-label="Tiếng Việt">VI</a>
+        <a href="/he/" hreflang="he" lang="he" data-lang="he" aria-label="עברית">HE</a>
+        <a href="/el/" hreflang="el" lang="el" data-lang="el" aria-label="Ελληνικά">EL</a>
       </nav>
     </div>
 
@@ -830,7 +856,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
               <div><dt><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="g2.f1">39 języków</span></dt><dd data-i18n="g2.d1">Polski, angielski, hiszpański, francuski, niemiecki, japoński i inne.</dd></div>
               <div><dt><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="g2.f2">Rozpoznawanie mówców</span></dt><dd data-i18n="g2.d2">Zobacz, kto co powiedział, i nadaj każdemu głosowi imię (Pro).</dd></div>
               <div><dt><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="g2.f3">Własne słownictwo</span></dt><dd data-i18n="g2.d3">Naucz Verbi imion, nazw firm i skrótów, które ciągle myli.</dd></div>
-              <div><dt><svg class="ic" aria-hidden="true"><use href="#i-translate"/></svg><span data-i18n="g2.f4">Tłumaczenie</span></dt><dd data-i18n="g2.d4">Czytaj każdą transkrypcję w jednym z 15 języków aplikacji, także po polsku (Pro).</dd></div>
+              <div><dt><svg class="ic" aria-hidden="true"><use href="#i-translate"/></svg><span data-i18n="g2.f4">Tłumaczenie</span></dt><dd data-i18n="g2.d4">Czytaj każdą transkrypcję w jednym z 20 języków aplikacji, także po polsku (Pro).</dd></div>
             </dl>
           </article>
 
@@ -1090,7 +1116,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Custom vocabulary',
       'g2.d3': 'Teach Verbi the names, companies and acronyms it keeps getting wrong.',
       'g2.f4': 'Translation',
-      'g2.d4': 'Read any transcript in English, Turkish, German, French, Spanish, Portuguese, Italian, Russian, Arabic, Japanese, Korean, Indonesian, Dutch, Polish or Simplified Chinese (Pro).',
+      'g2.d4': 'Read any transcript in English, Turkish, German, French, Spanish, Portuguese, Italian, Russian, Arabic, Japanese, Korean, Indonesian, Dutch, Polish, Simplified Chinese, Hindi, Swedish, Vietnamese, Hebrew or Greek (Pro).',
       'g3.h': 'Get the summary you need',
       'g3.p': 'Pick a template and the summary comes back in that shape, sticking to what was actually said: owners and due dates appear only when someone stated them. With Pro, every transcript gets its summary on its own; the free plan includes 3 summaries a month.',
       'g3.f1': 'Eleven templates',
@@ -1145,7 +1171,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'faq.q2': 'Which languages does Verbi understand?',
       'faq.a2': 'Verbi transcribes 39 languages, including English, Spanish, French, German, Turkish, Italian, Portuguese, Arabic, Japanese and Chinese. You can pick the language or leave it on auto-detect.',
       'faq.q3': 'Can Verbi transcribe Turkish and German?',
-      'faq.a3': 'Yes. Both are among the 39 languages Verbi transcribes, and the app itself is available in 15 languages, Turkish and German included (the eight newest, Russian, Arabic, Japanese, Korean, Indonesian, Dutch, Polish and Chinese, from version 1.5.0 on iPhone and 1.3.0 on Android).',
+      'faq.a3': 'Yes. Both are among the 39 languages Verbi transcribes, and the app itself is available in 20 languages, Turkish and German included (the five newest are Hindi, Swedish, Vietnamese, Hebrew and Greek).',
       'faq.q4': 'How long can a recording be?',
       'faq.a4': 'Pro covers long recordings: an hour-long meeting or a whole lecture is transcribed from start to finish, within your plan’s hours (Pro: 20 hours a month or 5 a week; MAX: 40 hours a month or 10 a week). If you run out, you can add extra hours that never expire. On the free plan, your recordings share 60 minutes a month, and on iPhone a recording stops when they run out. You can leave the app while a long recording transcribes. On Android, and on iPhone with iOS 26 or later, Verbi tells you when it’s ready; on earlier iOS versions the upload carries on in the background and the transcript is waiting when you reopen the app.',
       'faq.q5': 'Where are my recordings stored?',
@@ -1468,7 +1494,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Vocabulário personalizado',
       'g2.d3': 'Ensine ao Verbi os nomes, as empresas e as siglas que ele insiste em errar.',
       'g2.f4': 'Tradução',
-      'g2.d4': 'No Pro, traduza qualquer transcrição para português, inglês, espanhol, francês, alemão, italiano, turco, russo, árabe, japonês, coreano, indonésio, holandês, polonês ou chinês simplificado.',
+      'g2.d4': 'No Pro, traduza qualquer transcrição para português, inglês, espanhol, francês, alemão, italiano, turco, russo, árabe, japonês, coreano, indonésio, holandês, polonês, chinês simplificado, híndi, sueco, vietnamita, hebraico ou grego.',
       'g3.h': 'O resumo do jeito que você precisa',
       'g3.p': 'Você escolhe o modelo do resumo. O plano grátis inclui 3 resumos por mês; no Pro, toda transcrição ganha o seu. O resumo é fiel ao que foi dito: responsável e prazo só aparecem quando alguém os mencionou. Ele sai no idioma do app: em português, com o app em português (a partir da versão 1.4.0 no iPhone e 1.2.0 no Android).',
       'g3.f1': 'Onze modelos',
@@ -1594,7 +1620,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Vocabulario personalizado',
       'g2.d3': 'Enséñale a Verbi los nombres, empresas y siglas que escribe mal.',
       'g2.f4': 'Traducción',
-      'g2.d4': 'Con Pro, traduce cualquier transcripción al español, inglés, francés, alemán, italiano, portugués, turco, ruso, árabe, japonés, coreano, indonesio, neerlandés, polaco o chino simplificado.',
+      'g2.d4': 'Con Pro, traduce cualquier transcripción al español, inglés, francés, alemán, italiano, portugués, turco, ruso, árabe, japonés, coreano, indonesio, neerlandés, polaco, chino simplificado, hindi, sueco, vietnamita, hebreo o griego.',
       'g3.h': 'El resumen que necesitas',
       'g3.p': 'El plan gratuito incluye 3 resúmenes al mes; con Pro, cada transcripción recibe el suyo. Tú eliges la plantilla y el resumen llega con esa estructura, fiel a lo que realmente se dijo: los responsables y las fechas solo aparecen si alguien los mencionó.',
       'g3.f1': 'Once plantillas',
@@ -1846,7 +1872,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Vocabolario personalizzato',
       'g2.d3': 'Insegna a Verbi i nomi, le aziende e le sigle che continua a sbagliare.',
       'g2.f4': 'Traduzione',
-      'g2.d4': 'Con Pro leggi qualsiasi trascrizione in italiano, inglese, spagnolo, francese, tedesco, portoghese, turco, russo, arabo, giapponese, coreano, indonesiano, olandese, polacco o cinese semplificato.',
+      'g2.d4': 'Con Pro leggi qualsiasi trascrizione in italiano, inglese, spagnolo, francese, tedesco, portoghese, turco, russo, arabo, giapponese, coreano, indonesiano, olandese, polacco, cinese semplificato, hindi, svedese, vietnamita, ebraico o greco.',
       'g3.h': 'Il riassunto che ti serve',
       'g3.p': 'Il riassunto arriva nella forma del modello e resta fedele a quello che è stato detto davvero: responsabili e scadenze compaiono solo se qualcuno li ha indicati. Il modello lo scegli tu. Il piano gratuito include 3 riassunti al mese; con Pro ogni trascrizione ha il suo riassunto in automatico. È scritto nella lingua dell’app, in italiano con l’app in italiano.',
       'g3.f1': 'Undici modelli',
@@ -1972,7 +1998,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Свой словарь',
       'g2.d3': 'Научите Verbi именам, названиям компаний и аббревиатурам, которые он всё время путает.',
       'g2.f4': 'Перевод',
-      'g2.d4': 'Читайте любую расшифровку на одном из 15 языков приложения, включая русский (Pro).',
+      'g2.d4': 'Читайте любую расшифровку на одном из 20 языков приложения, включая русский (Pro).',
       'g3.h': 'Резюме в нужном виде',
       'g3.p': 'Выберите шаблон, и резюме придёт в нужной форме, строго по сказанному: ответственные и сроки появятся, только если их назвали. С Pro резюме создаётся для каждой расшифровки само; на бесплатном тарифе есть 3 резюме в месяц.',
       'g3.f1': 'Одиннадцать шаблонов',
@@ -2098,7 +2124,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'مفردات مخصصة',
       'g2.d3': 'علّم Verbi الأسماء والشركات والاختصارات التي يخطئ فيها دائمًا.',
       'g2.f4': 'الترجمة',
-      'g2.d4': 'اقرأ أي نص بإحدى لغات التطبيق الـ 15 ومنها العربية (Pro).',
+      'g2.d4': 'اقرأ أي نص بإحدى لغات التطبيق الـ 20 ومنها العربية (Pro).',
       'g3.h': 'احصل على الملخص الذي تحتاجه',
       'g3.p': 'اختر قالبًا يأتيك الملخص بشكله، ملتزمًا بما قيل فعلًا: لا يظهر المسؤول أو الموعد إلا إذا ذكره أحدهم. ومع Pro يحصل كل نص على ملخصه تلقائيًا، أما الباقة المجانية فتتضمن 3 ملخصات شهريًا.',
       'g3.f1': 'أحد عشر قالبًا',
@@ -2224,7 +2250,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'カスタム語彙',
       'g2.d3': '何度も間違える人名、社名、略語をVerbiに覚えさせられます。',
       'g2.f4': '翻訳',
-      'g2.d4': 'どの文字起こしも、日本語を含むアプリの15言語で読めます（Pro）。',
+      'g2.d4': 'どの文字起こしも、日本語を含むアプリの20言語で読めます（Pro）。',
       'g3.h': '必要な形で要約',
       'g3.p': 'テンプレートを選ぶだけで、その形で要約が返ってきます。内容は実際に話されたことだけに基づき、担当者や期限は誰かが口にしたときだけ載ります。Proではすべての文字起こしに要約が自動で付き、無料プランでは毎月3回まで使えます。',
       'g3.f1': '11のテンプレート',
@@ -2350,7 +2376,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': '사용자 어휘',
       'g2.d3': 'Verbi가 자꾸 틀리는 이름, 회사명, 약어를 알려 주세요.',
       'g2.f4': '번역',
-      'g2.d4': '어떤 텍스트든 한국어를 포함한 앱의 15개 언어로 읽을 수 있습니다(Pro).',
+      'g2.d4': '어떤 텍스트든 한국어를 포함한 앱의 20개 언어로 읽을 수 있습니다(Pro).',
       'g3.h': '필요한 형태의 요약을 받아 보세요',
       'g3.p': '템플릿을 고르면 그 형태로 요약이 나오며, 실제로 말한 내용에 충실합니다. 담당자와 기한은 누군가 말했을 때만 나타납니다. Pro에서는 모든 텍스트에 요약이 자동으로 붙고, 무료 플랜에는 매달 요약 3회가 포함됩니다.',
       'g3.f1': '열한 가지 템플릿',
@@ -2476,7 +2502,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': '自定义词汇',
       'g2.d3': '教会 Verbi 那些总是写错的人名、公司名和缩写。',
       'g2.f4': '翻译',
-      'g2.d4': '把任何转写翻译成 App 的 15 种语言，包括中文（Pro）。',
+      'g2.d4': '把任何转写翻译成 App 的 20 种语言，包括中文（Pro）。',
       'g3.h': '得到你需要的摘要',
       'g3.p': '选一个模板，摘要就按那种形式生成，并严格依据实际说过的内容：只有当有人说出负责人和截止日期时才会出现。Pro 会自动为每份转写生成摘要；免费套餐每月包含 3 份摘要。',
       'g3.f1': '十一种模板',
@@ -2602,7 +2628,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Kosakata khusus',
       'g2.d3': 'Ajari Verbi nama, perusahaan, dan singkatan yang terus salah ia tulis.',
       'g2.f4': 'Terjemahan',
-      'g2.d4': 'Baca transkrip apa pun dalam salah satu dari 15 bahasa aplikasi, termasuk bahasa Indonesia (Pro).',
+      'g2.d4': 'Baca transkrip apa pun dalam salah satu dari 20 bahasa aplikasi, termasuk bahasa Indonesia (Pro).',
       'g3.h': 'Dapatkan ringkasan yang Anda butuhkan',
       'g3.p': 'Pilih template dan ringkasan datang dalam bentuk itu, setia pada yang benar-benar dikatakan: penanggung jawab dan tenggat muncul hanya jika ada yang menyebutkannya. Dengan Pro, setiap transkrip mendapat ringkasannya sendiri; paket gratis mencakup 3 ringkasan sebulan.',
       'g3.f1': 'Sebelas template',
@@ -2728,7 +2754,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Eigen woordenlijst',
       'g2.d3': 'Leer Verbi de namen, bedrijven en afkortingen die het steeds verkeerd schrijft.',
       'g2.f4': 'Vertaling',
-      'g2.d4': 'Lees elk transcript in een van de 15 talen van de app, waaronder Nederlands (Pro).',
+      'g2.d4': 'Lees elk transcript in een van de 20 talen van de app, waaronder Nederlands (Pro).',
       'g3.h': 'Krijg de samenvatting die je nodig hebt',
       'g3.p': 'Je kiest een sjabloon en de samenvatting komt in die vorm terug, trouw aan wat er echt is gezegd: eigenaren en deadlines verschijnen alleen als iemand ze heeft genoemd. Met Pro krijgt elk transcript ook zelf een samenvatting; het gratis abonnement bevat 3 samenvattingen per maand.',
       'g3.f1': 'Elf sjablonen',
@@ -2854,7 +2880,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'g2.f3': 'Własne słownictwo',
       'g2.d3': 'Naucz Verbi imion, nazw firm i skrótów, które ciągle myli.',
       'g2.f4': 'Tłumaczenie',
-      'g2.d4': 'Czytaj każdą transkrypcję w jednym z 15 języków aplikacji, także po polsku (Pro).',
+      'g2.d4': 'Czytaj każdą transkrypcję w jednym z 20 języków aplikacji, także po polsku (Pro).',
       'g3.h': 'Dostań podsumowanie, jakiego potrzebujesz',
       'g3.p': 'Wybierasz szablon, a podsumowanie wraca w tej formie, trzymając się tego, co naprawdę padło: osoby odpowiedzialne i terminy pojawiają się tylko wtedy, gdy ktoś je wypowiedział. Z Pro każda transkrypcja dostaje podsumowanie automatycznie; plan bezpłatny obejmuje 3 podsumowania miesięcznie.',
       'g3.f1': 'Jedenaście szablonów',
@@ -2937,6 +2963,591 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'guide.interview.h': 'Transkrypcja wywiadów',
       'guide.interview.p': 'Cała rozmowa z rozróżnionymi mówcami, gotowa do cytowania.',
       'guide.interview.href': '/pl/transkrypcja-wywiadow/'
+    },
+    hi: {
+      'meta.title': 'Verbi: AI नोट टेकर और वॉइस रिकॉर्डर',
+      'meta.desc': 'Verbi मीटिंग, लेक्चर और इंटरव्यू रिकॉर्ड करता है, उन्हें हिन्दी समेत 39 भाषाओं में लिखता है और आपको टू-डू लिस्ट के साथ सारांश देता है।',
+      'lang.label': 'भाषा',
+      'rec.live': 'रिकॉर्डिंग जारी',
+      'rec.done': 'नोट्स तैयार',
+      'hero.title': 'आप बोलें। Verbi नोट्स लेगा।',
+      'hero.lede': 'मीटिंग, लेक्चर या इंटरव्यू रिकॉर्ड करें। Verbi उसे हिन्दी समेत 39 भाषाओं में लिखता है, वक्ताओं को अलग पहचानता है और आपको टू-डू लिस्ट के साथ सारांश देता है।',
+      'hero.free': 'डाउनलोड मुफ़्त, हर महीने 60 मिनट के ट्रांसक्रिप्शन के साथ।',
+      'badge.apple': 'App Store से डाउनलोड करें',
+      'badge.play': 'Google Play पर पाएँ',
+      'demo.title': 'एक घंटे की मीटिंग एक मिनट में पढ़ें।',
+      'demo.body': 'Verbi हर शब्द लिखता है और वक्ताओं को अलग पहचानता है। फिर फ़ैसले और काम निकालता है, ज़िम्मेदार व्यक्ति और तारीख़ के साथ, जब किसी ने उन्हें बताया हो।',
+      'demo.tabs': 'Verbi ने रिकॉर्डिंग से क्या बनाया',
+      'tab.review': 'साप्ताहिक मीटिंग',
+      'tab.email': 'ईमेल ड्राफ़्ट',
+      'tab.ask': 'AI चैट',
+      'app.title': 'Verbi रिकॉर्डिंग के साथ क्या करता है',
+      'app.body': 'रिकॉर्ड दबाने से लेकर काम बाँटने तक।',
+      'shot.0': 'Verbi लेक्चर रिकॉर्ड कर रहा है, और शब्द लाइव दिख रहे हैं',
+      'shot.1': 'नाम वाले तीन वक्ताओं और टाइमस्टैम्प के साथ मीटिंग का ट्रांसक्रिप्ट',
+      'shot.2': 'Verbi से पूछना कि मीटिंग में कौन-से फ़ैसले हुए',
+      'g1.h': 'पूरी मीटिंग या लेक्चर रिकॉर्ड करें',
+      'g1.p': 'ऐप में या उसके होम स्क्रीन विजेट से रिकॉर्ड दबाएँ, कोई फ़ाइल इम्पोर्ट करें, या किसी दूसरे ऐप से ऑडियो शेयर करें। लंबी रिकॉर्डिंग ट्रांसक्राइब होते समय आप Verbi से बाहर जा सकते हैं: Android पर, और iOS 26 या उसके बाद वाले iPhone पर, नोट्स तैयार होते ही वह आपको बता देता है, और पुराने iOS वर्ज़न पर अपलोड बैकग्राउंड में चलता रहता है।',
+      'g1.f1': 'लंबी रिकॉर्डिंग',
+      'g1.d1': 'एक घंटे की मीटिंग या पूरा लेक्चर, शुरू से आख़िर तक ट्रांसक्राइब, आपके प्लान के घंटों के भीतर।',
+      'g1.f2': 'लाइव ट्रांसक्रिप्शन',
+      'g1.d2': 'बोलते-बोलते शब्दों को आते देखें।',
+      'g1.f3': 'इम्पोर्ट और शेयर',
+      'g1.d3': '“फ़ाइलें” से ऑडियो लाएँ, या किसी भी ऐप से शेयर करें।',
+      'g1.f4': 'मीटिंग रिमाइंडर',
+      'g1.d4': 'Verbi आपका कैलेंडर पढ़ता है और मीटिंग शुरू होने पर रिकॉर्ड करने की याद दिलाता है।',
+      'g1.note': 'मुफ़्त प्लान: हर महीने 60 मिनट का ट्रांसक्रिप्शन (एक लंबा लेक्चर अकेले ही इन्हें ख़त्म कर सकता है) और हर महीने 3 AI सारांश।',
+      'g2.h': 'जानें किसने क्या कहा',
+      'g2.p': 'Verbi हिन्दी समेत 39 भाषाओं में लिखता है और भाषा ख़ुद पहचान सकता है। वह कमरे की आवाज़ों को अलग करता है, ताकि आप हर आवाज़ को नाम दे सकें।',
+      'g2.f1': '39 भाषाएँ',
+      'g2.d1': 'हिन्दी, अंग्रेज़ी, उर्दू, बांग्ला, तमिल और भी कई।',
+      'g2.f2': 'वक्ता पहचान',
+      'g2.d2': 'देखें किसने क्या कहा और हर आवाज़ को नाम दें (Pro)।',
+      'g2.f3': 'कस्टम शब्दावली',
+      'g2.d3': 'Verbi को वे नाम, कंपनियाँ और संक्षिप्त रूप सिखाएँ जिन्हें वह बार-बार ग़लत लिखता है।',
+      'g2.f4': 'अनुवाद',
+      'g2.d4': 'कोई भी ट्रांसक्रिप्ट ऐप की 20 भाषाओं में से किसी में भी पढ़ें, हिन्दी भी (Pro)।',
+      'g3.h': 'वैसा सारांश पाएँ जैसा चाहिए',
+      'g3.p': 'टेम्पलेट चुनें और सारांश उसी रूप में आता है, सिर्फ़ वही लिखते हुए जो सच में कहा गया: ज़िम्मेदार व्यक्ति और तारीख़ तभी आते हैं जब किसी ने उन्हें बताया हो। Pro में हर ट्रांसक्रिप्ट का सारांश अपने-आप बनता है; मुफ़्त प्लान में हर महीने 3 सारांश शामिल हैं।',
+      'g3.f1': 'ग्यारह टेम्पलेट',
+      'g3.d1': 'सरल सारांश, सामान्य मीटिंग, 1:1 मीटिंग, डेली मीटिंग, साप्ताहिक मीटिंग, क्लास नोट्स, डॉक्टर से मुलाक़ात, आइडिया नोट, ईमेल ड्राफ़्ट, एक्शन आइटम, ब्लॉग पोस्ट।',
+      'g3.f2': 'ट्रांसक्रिप्ट से पूछें',
+      'g3.d2': 'सवाल पूछें और जो सच में कहा गया उसी से लिया गया जवाब पाएँ (Pro)।',
+      'g3.f3': 'खोज',
+      'g3.d3': 'किसी रिकॉर्डिंग को उसमें कही गई किसी भी बात से ढूँढें।',
+      'g3.f4': 'एक्सपोर्ट',
+      'g3.d4': 'टेक्स्ट कॉपी करें, या Pro में उसे शेयर करें या TXT, PDF या DOCX के रूप में सेव करें।',
+      'privacy.title': 'आपकी रिकॉर्डिंग आपके फ़ोन पर सेव होती हैं।',
+      'privacy.body': 'Verbi में न कोई खाता है, न क्लाउड सिंक। ट्रांसक्रिप्शन के लिए ऑडियो हमारे स्पीच-टू-टेक्स्ट प्रदाताओं को भेजा जाता है, आम तौर पर हमारे सर्वर से होकर। सारांश, चैट और अनुवाद के लिए ट्रांसक्रिप्ट का टेक्स्ट एक तृतीय-पक्ष AI प्रदाता को भेजा जाता है। उपयोग के आँकड़ों में आपकी रिकॉर्डिंग या ट्रांसक्रिप्ट कभी शामिल नहीं होते, और आप उन्हें सेटिंग्स में बंद कर सकते हैं।',
+      'privacy.link': 'निजता नीति पढ़ें (अंग्रेज़ी में)',
+      'plans.title': 'मुफ़्त में शुरू करें',
+      'plans.body': 'Verbi डाउनलोड करें और हर महीने 60 मिनट मुफ़्त ट्रांसक्राइब करें। ज़्यादा चाहिए, तो Pro और MAX ट्रांसक्रिप्शन के घंटे देते हैं।',
+      'free.name': 'मुफ़्त',
+      'free.sub': 'अपनी रिकॉर्डिंग पर Verbi आज़माएँ।',
+      'pro.sub': 'मुफ़्त प्लान का सब कुछ, साथ में ट्रांसक्रिप्शन के घंटे।',
+      'bar.cta': 'डाउनलोड करें',
+      'free.1': 'हर महीने 60 मिनट का ट्रांसक्रिप्शन',
+      'free.2': 'रिकॉर्डिंग 15 दिन तक रखी जाती हैं',
+      'free.3': 'लाइव ट्रांसक्रिप्शन (iPhone पर बुनियादी)',
+      'free.4': 'हर महीने 3 AI सारांश',
+      'pro.1': 'हर महीने 20 घंटे का ट्रांसक्रिप्शन (साप्ताहिक प्लान में हर हफ़्ते 5)',
+      'pro.2': 'हर ट्रांसक्रिप्ट का AI सारांश',
+      'pro.3': 'वक्ता पहचान',
+      'pro.4': 'अनुवाद',
+      'pro.5': 'iPhone पर हाई क्वालिटी लाइव ट्रांसक्रिप्शन',
+      'pro.6': 'रिकॉर्डिंग 15 दिन बाद नहीं हटतीं',
+      'max.sub': 'Pro से दोगुने घंटे, ज़्यादा इस्तेमाल के लिए।',
+      'max.1': 'हर महीने 40 घंटे का ट्रांसक्रिप्शन (साप्ताहिक प्लान में हर हफ़्ते 10)',
+      'max.2': 'Pro का सब कुछ',
+      'extra.name': 'अतिरिक्त घंटे',
+      'extra.sub': 'उन हफ़्तों के लिए जब काम ज़्यादा हो।',
+      'extra.1': '5 या 15 अतिरिक्त घंटों के पैक',
+      'extra.2': 'कभी ख़त्म नहीं होते',
+      'extra.3': 'प्लान के घंटे ख़त्म होने पर इस्तेमाल होते हैं',
+      'plans.fine': 'Pro और MAX सदस्यताएँ हैं (साप्ताहिक, मासिक या वार्षिक), और अतिरिक्त घंटे सदस्यों के लिए एक बार की ख़रीदारी हैं। प्लान के घंटे साप्ताहिक प्लान में हर हफ़्ते और मासिक व वार्षिक प्लान में हर महीने रीसेट होते हैं, और आगे नहीं जुड़ते। सदस्यता लेने से पहले ऐप क़ीमत आपकी मुद्रा में दिखाता है।',
+      'cta.title': 'अपनी अगली मीटिंग Verbi से रिकॉर्ड करें।',
+      'foot.label': 'क़ानूनी जानकारी और संपर्क',
+      'foot.help': 'सहायता',
+      'foot.help.href': '/hi/help/',
+      'foot.privacy': 'निजता नीति',
+      'foot.terms': 'सेवा की शर्तें',
+      'foot.contact': 'संपर्क',
+      'foot.about': 'theverbi.com पर Verbi मीटिंग, लेक्चर और इंटरव्यू के लिए AI वॉइस रिकॉर्डर और नोट टेकर है, iPhone और Android पर।',
+      'og.desc': 'आप बोलें। Verbi नोट्स लेगा: 39 भाषाओं में ट्रांसक्रिप्ट, अलग पहचाने गए वक्ता, और टू-डू लिस्ट के साथ सारांश।',
+      'og.alt': 'आप बोलें। Verbi नोट्स लेगा।',
+      'faq.title': 'आपके सवाल, हमारे जवाब',
+      'faq.q1': 'क्या Verbi मुफ़्त है?',
+      'faq.a1': 'हाँ, Verbi डाउनलोड करना मुफ़्त है। मुफ़्त प्लान में हर महीने 60 मिनट का ट्रांसक्रिप्शन, लाइव ट्रांसक्रिप्शन (iPhone पर बुनियादी), हर महीने 3 AI सारांश और टेक्स्ट कॉपी करना शामिल है, और रिकॉर्डिंग 15 दिन तक रखी जाती हैं। Verbi Pro (हर महीने 20 घंटे का ट्रांसक्रिप्शन, या साप्ताहिक प्लान में हर हफ़्ते 5) और MAX (दोगुने घंटे) वैकल्पिक सदस्यताएँ हैं; सदस्यता लेने से पहले ऐप उनकी क़ीमत आपकी मुद्रा में दिखाता है।',
+      'faq.q2': 'Verbi कौन-सी भाषाएँ समझता है?',
+      'faq.a2': 'Verbi 39 भाषाएँ ट्रांसक्राइब करता है, जिनमें हिन्दी, अंग्रेज़ी, उर्दू, बांग्ला, तमिल, स्पेनिश, फ़्रेंच, जर्मन, अरबी और जापानी शामिल हैं। आप भाषा चुन सकते हैं या उसे अपने-आप पहचानने पर छोड़ सकते हैं।',
+      'faq.q3': 'क्या Verbi हिन्दी ट्रांसक्राइब करता है?',
+      'faq.a3': 'हाँ। हिन्दी उन 39 भाषाओं में है जिन्हें Verbi ट्रांसक्राइब करता है, और बार-बार आने वाले नाम और शब्द आप कस्टम शब्दावली में जोड़ सकते हैं। iPhone पर वर्ज़न 1.7.0 और Android पर 1.5.0 से ऐप ख़ुद भी हिन्दी में है, और तब सारांश और चैट के जवाब भी हिन्दी में आते हैं। Pro में हिन्दी में अनुवाद भी किया जा सकता है।',
+      'faq.q4': 'रिकॉर्डिंग कितनी लंबी हो सकती है?',
+      'faq.a4': 'Pro लंबी रिकॉर्डिंग कवर करता है: एक घंटे की मीटिंग या पूरा लेक्चर शुरू से आख़िर तक ट्रांसक्राइब होता है, आपके प्लान के घंटों के भीतर (Pro: हर महीने 20 घंटे या हर हफ़्ते 5; MAX: हर महीने 40 घंटे या हर हफ़्ते 10)। घंटे ख़त्म होने पर आप अतिरिक्त घंटे जोड़ सकते हैं, जो कभी ख़त्म नहीं होते। मुफ़्त प्लान में आपकी रिकॉर्डिंग हर महीने 60 मिनट साझा करती हैं, और iPhone पर मिनट ख़त्म होने पर रिकॉर्डिंग रुक जाती है। लंबी रिकॉर्डिंग ट्रांसक्राइब होते समय आप ऐप से बाहर जा सकते हैं। Android पर, और iOS 26 या उसके बाद वाले iPhone पर, तैयार होते ही Verbi आपको बता देता है; पुराने iOS वर्ज़न पर अपलोड बैकग्राउंड में चलता रहता है और ऐप दोबारा खोलने पर ट्रांसक्रिप्ट तैयार मिलता है।',
+      'faq.q5': 'मेरी रिकॉर्डिंग कहाँ सेव होती हैं?',
+      'faq.a5': 'आपके फ़ोन पर। Verbi में न कोई खाता है, न क्लाउड सिंक, इसलिए रिकॉर्डिंग और ट्रांसक्रिप्ट आपके डिवाइस पर सेव होते हैं। ट्रांसक्रिप्शन के लिए ऑडियो हमारे स्पीच-टू-टेक्स्ट प्रदाताओं को भेजा जाता है, आम तौर पर हमारे सर्वर से होकर; सारांश, चैट और अनुवाद के लिए ट्रांसक्रिप्ट का टेक्स्ट एक तृतीय-पक्ष AI प्रदाता को भेजा जाता है। निजता नीति बताती है कि क्या भेजा जाता है, कहाँ और कितने समय के लिए।',
+      'faq.q6': 'क्या Verbi रिकॉर्डिंग का सारांश बनाता है?',
+      'faq.a6': 'हाँ। कोई टेम्पलेट चुनें (सरल सारांश, सामान्य मीटिंग, 1:1 मीटिंग, डेली या साप्ताहिक मीटिंग, क्लास नोट्स, डॉक्टर से मुलाक़ात, आइडिया नोट, एक्शन आइटम, ईमेल ड्राफ़्ट या ब्लॉग पोस्ट) और सारांश उसी रूप में आता है; Pro हर ट्रांसक्रिप्ट का सारांश अपने-आप भी बनाता है। सारांश वही लिखते हैं जो कहा गया: ज़िम्मेदार व्यक्ति और तारीख़ तभी आते हैं जब किसी ने उन्हें बताया हो। Pro में आप ट्रांसक्रिप्ट से सवाल भी पूछ सकते हैं। मुफ़्त प्लान में हर महीने 3 सारांश शामिल हैं: अपने-आप बनने वाला सारांश आपका डिफ़ॉल्ट टेम्पलेट इस्तेमाल करता है, और जब आप ख़ुद सारांश माँगते हैं, तो टेम्पलेट आप चुनते हैं।',
+      'faq.q7': 'क्या Verbi Android पर उपलब्ध है?',
+      'faq.a7': 'हाँ। Verbi Android फ़ोन के लिए Google Play पर और iPhone के लिए App Store पर है।',
+      'faq.q8': 'क्या मैं पहले से मौजूद ऑडियो फ़ाइलें और वीडियो ट्रांसक्राइब कर सकता हूँ?',
+      'faq.a8': 'हाँ। कोई ऑडियो फ़ाइल इम्पोर्ट करें, किसी दूसरे ऐप से ऑडियो Verbi में शेयर करें, या YouTube लिंक पेस्ट करें, और Verbi उसे ऐप में बनी रिकॉर्डिंग की तरह ट्रांसक्राइब करता है। इम्पोर्ट की गई फ़ाइलें मुफ़्त प्लान के हर महीने के 60 मिनटों में गिनी जाती हैं, और मुफ़्त प्लान में वीडियो इम्पोर्ट की कोई भी सीमा ऐप दिखा देता है।',
+      'guides.title': 'गाइड',
+      'guides.body': 'क़दम-दर-क़दम: वॉइस मेमो और वीडियो।',
+      'guide.voice.h': 'वॉइस रिकॉर्डिंग को टेक्स्ट में बदलें',
+      'guide.voice.p': 'वॉइस मेमो और ऑडियो फ़ाइलें, साफ़ और खोजे जा सकने वाले टेक्स्ट के रूप में।',
+      'guide.voice.href': '/hi/voice-to-text/',
+      'guide.video.h': 'YouTube वीडियो को टेक्स्ट में बदलें',
+      'guide.video.p': 'वीडियो का लिंक पेस्ट करें और ट्रांसक्रिप्ट पाएँ।',
+      'guide.video.href': '/hi/video-to-text/'
+    },
+    sv: {
+      'meta.title': 'Verbi: AI-diktafon som antecknar åt dig',
+      'meta.desc': 'Verbi spelar in möten, föreläsningar och intervjuer, skriver ut dem på 39 språk, svenska inräknat, och ger dig en sammanfattning med en att göra-lista.',
+      'lang.label': 'Språk',
+      'rec.live': 'Spelar in',
+      'rec.done': 'Anteckningarna är klara',
+      'hero.title': 'Du pratar. Verbi antecknar.',
+      'hero.lede': 'Spela in ett möte, en föreläsning eller en intervju. Verbi skriver ut det på 39 språk, svenska inräknat, håller isär talarna och ger dig en sammanfattning med en att göra-lista.',
+      'hero.free': 'Gratis att ladda ner, med 60 minuters transkribering varje månad.',
+      'badge.apple': 'Hämta i App Store',
+      'badge.play': 'Ladda ned på Google Play',
+      'demo.title': 'Läs ett timslångt möte på en minut.',
+      'demo.body': 'Verbi skriver ner varje ord och håller isär talarna. Sedan plockar den ut besluten och uppgifterna, med ansvariga och slutdatum när någon har nämnt dem.',
+      'demo.tabs': 'Det här gjorde Verbi av inspelningen',
+      'tab.review': 'Veckomöte',
+      'tab.email': 'E-postutkast',
+      'tab.ask': 'AI-chatt',
+      'app.title': 'Vad Verbi gör med en inspelning',
+      'app.body': 'Från att du trycker på inspelning till att du delar ut uppgifterna.',
+      'shot.0': 'Verbi spelar in en föreläsning och orden dyker upp live',
+      'shot.1': 'En mötestranskription med tre namngivna talare och tidsstämplar',
+      'shot.2': 'Någon frågar Verbi vilka beslut som fattades på ett möte',
+      'g1.h': 'Spela in hela mötet eller föreläsningen',
+      'g1.p': 'Tryck på inspelning i appen eller i dess widget på hemskärmen, importera en fil eller dela in ljud från en annan app. Du kan lämna Verbi medan en lång inspelning transkriberas: på Android och på iPhone med iOS 26 eller senare säger appen till när dina anteckningar är klara, och på äldre iOS-versioner fortsätter uppladdningen i bakgrunden.',
+      'g1.f1': 'Långa inspelningar',
+      'g1.d1': 'Ett timslångt möte eller en hel föreläsning, transkriberad från början till slut, inom din plans timmar.',
+      'g1.f2': 'Live-transkribering',
+      'g1.d2': 'Se orden dyka upp medan du pratar.',
+      'g1.f3': 'Importera och dela',
+      'g1.d3': 'Hämta ljud från Filer, eller dela in det från vilken app som helst.',
+      'g1.f4': 'Mötespåminnelser',
+      'g1.d4': 'Verbi läser din kalender och påminner dig om att spela in när ett möte börjar.',
+      'g1.note': 'Gratisplanen: 60 minuters transkribering varje månad (en lång föreläsning kan räcka för att använda upp dem) och 3 AI-sammanfattningar i månaden.',
+      'g2.h': 'Vet vem som sa vad',
+      'g2.p': 'Verbi skriver ut 39 språk, svenska inräknat, och kan identifiera språket själv. Den skiljer rösterna i rummet åt så att du kan sätta ett namn på var och en.',
+      'g2.f1': '39 språk',
+      'g2.d1': 'Svenska, engelska, spanska, franska, tyska, japanska och fler.',
+      'g2.f2': 'Talarigenkänning',
+      'g2.d2': 'Se vem som sa vad och ge varje röst ett namn (Pro).',
+      'g2.f3': 'Egen ordlista',
+      'g2.d3': 'Lär Verbi de namn, företag och förkortningar som den annars stavar fel.',
+      'g2.f4': 'Översättning',
+      'g2.d4': 'Läs vilken transkription som helst på något av appens 20 språk, svenska inräknat (Pro).',
+      'g3.h': 'Få den sammanfattning du behöver',
+      'g3.p': 'Välj en mall så får sammanfattningen den formen och håller sig till det som faktiskt sades: ansvariga och slutdatum visas bara när någon har nämnt dem. Med Pro får varje transkription sin sammanfattning automatiskt; gratisplanen ger 3 sammanfattningar i månaden.',
+      'g3.f1': 'Elva mallar',
+      'g3.d1': 'Enkel sammanfattning, allmänt möte, enskilt samtal, dagligt möte, veckomöte, lektionsanteckningar, läkarbesök, idéanteckning, e-postutkast, åtgärdspunkter, blogginlägg.',
+      'g3.f2': 'Fråga transkriptionen',
+      'g3.d2': 'Ställ en fråga och få ett svar som bygger på det som faktiskt sades (Pro).',
+      'g3.f3': 'Sök',
+      'g3.d3': 'Hitta en inspelning via vad som helst som sades i den.',
+      'g3.f4': 'Export',
+      'g3.d4': 'Kopiera texten, eller dela den eller spara den som TXT, PDF eller DOCX med Pro.',
+      'privacy.title': 'Dina inspelningar sparas på din telefon.',
+      'privacy.body': 'Verbi har inget konto och ingen molnsynkning. För transkribering skickas ljudet till våra leverantörer av taligenkänning, oftast via vår server. Sammanfattningar, chatt och översättning skickar transkriptionens text till en extern AI-leverantör. Användningsstatistiken innehåller aldrig dina inspelningar eller transkriptioner, och du kan stänga av den i Inställningar.',
+      'privacy.link': 'Läs integritetspolicyn (på engelska)',
+      'plans.title': 'Börja gratis',
+      'plans.body': 'Ladda ner Verbi och transkribera 60 minuter varje månad utan kostnad. När du behöver mer ger Pro och MAX dig timmar av transkribering.',
+      'free.name': 'Gratis',
+      'free.sub': 'Prova Verbi på dina egna inspelningar.',
+      'pro.sub': 'Allt i Gratis, plus timmar av transkribering.',
+      'bar.cta': 'Ladda ner',
+      'free.1': '60 minuters transkribering i månaden',
+      'free.2': 'Inspelningar sparas i 15 dagar',
+      'free.3': 'Live-transkribering (grundläggande på iPhone)',
+      'free.4': '3 AI-sammanfattningar i månaden',
+      'pro.1': '20 timmars transkribering i månaden (5 i veckan med veckoplanen)',
+      'pro.2': 'En AI-sammanfattning för varje transkription',
+      'pro.3': 'Talarigenkänning',
+      'pro.4': 'Översättning',
+      'pro.5': 'Live-transkribering med hög kvalitet på iPhone',
+      'pro.6': 'Inspelningar raderas inte efter 15 dagar',
+      'max.sub': 'Dubbelt så många timmar som Pro, för den som använder mycket.',
+      'max.1': '40 timmars transkribering i månaden (10 i veckan med veckoplanen)',
+      'max.2': 'Allt i Pro',
+      'extra.name': 'Extra timmar',
+      'extra.sub': 'För veckorna då det blir mer än vanligt.',
+      'extra.1': 'Paket med 5 eller 15 extra timmar',
+      'extra.2': 'De går aldrig ut',
+      'extra.3': 'Används när planens timmar är slut',
+      'plans.fine': 'Pro och MAX är prenumerationer (vecka, månad eller år), och extra timmar är ett engångsköp för prenumeranter. Planens timmar nollställs varje vecka med veckoplaner och varje månad med månads- och årsplaner, och förs inte över. Appen visar priset i din valuta innan du prenumererar.',
+      'cta.title': 'Spela in ditt nästa möte med Verbi.',
+      'foot.label': 'Juridik och kontakt',
+      'foot.help': 'Hjälp',
+      'foot.help.href': '/sv/hjalp/',
+      'foot.privacy': 'Integritetspolicy',
+      'foot.terms': 'Användarvillkor',
+      'foot.contact': 'Kontakt',
+      'foot.about': 'Verbi på theverbi.com är AI-diktafonen och anteckningsappen för möten, föreläsningar och intervjuer, på iPhone och Android.',
+      'og.desc': 'Du pratar. Verbi antecknar: en transkription på 39 språk, talarna hållna isär och en sammanfattning med en att göra-lista.',
+      'og.alt': 'Du pratar. Verbi antecknar.',
+      'faq.title': 'Frågor och svar',
+      'faq.q1': 'Är Verbi gratis?',
+      'faq.a1': 'Ja, Verbi är gratis att ladda ner. Gratisplanen innehåller 60 minuters transkribering i månaden, live-transkribering (grundläggande på iPhone), 3 AI-sammanfattningar i månaden och kopiering av texten, och den sparar inspelningar i 15 dagar. Verbi Pro (20 timmars transkribering i månaden, eller 5 i veckan med veckoplanen) och MAX (dubbelt så många timmar) är frivilliga prenumerationer; appen visar priset i din valuta innan du prenumererar.',
+      'faq.q2': 'Vilka språk förstår Verbi?',
+      'faq.a2': 'Verbi transkriberar 39 språk, bland andra svenska, engelska, spanska, franska, tyska, turkiska, italienska, portugisiska, arabiska, japanska och kinesiska. Du kan välja språket eller låta det identifieras automatiskt.',
+      'faq.q3': 'Transkriberar Verbi svenska?',
+      'faq.a3': 'Ja. Svenska är ett av de 39 språk som Verbi transkriberar, och du kan lägga till namn och termer som återkommer i ”Egen ordlista”. Sedan version 1.7.0 på iPhone och 1.5.0 på Android finns själva appen också på svenska, och då får du även sammanfattningar och chattsvar på svenska. Med Pro kan du dessutom översätta till svenska.',
+      'faq.q4': 'Hur lång kan en inspelning vara?',
+      'faq.a4': 'Pro klarar långa inspelningar: ett timslångt möte eller en hel föreläsning transkriberas från början till slut, inom din plans timmar (Pro: 20 timmar i månaden eller 5 i veckan; MAX: 40 timmar i månaden eller 10 i veckan). Om de tar slut kan du lägga till extra timmar som aldrig går ut. I gratisplanen delar dina inspelningar på 60 minuter i månaden, och på iPhone stoppas en inspelning när de tar slut. Du kan lämna appen medan en lång inspelning transkriberas. På Android, och på iPhone med iOS 26 eller senare, säger Verbi till när den är klar; på äldre iOS-versioner fortsätter uppladdningen i bakgrunden och transkriptionen väntar när du öppnar appen igen.',
+      'faq.q5': 'Var sparas mina inspelningar?',
+      'faq.a5': 'På din telefon. Verbi har inget konto och ingen molnsynkning, så inspelningar och transkriptioner sparas på din enhet. För transkribering skickas ljudet till våra leverantörer av taligenkänning, oftast via vår server; sammanfattningar, chatt och översättning skickar transkriptionens text till en extern AI-leverantör. Integritetspolicyn förklarar vad som skickas, vart och hur länge det sparas.',
+      'faq.q6': 'Sammanfattar Verbi inspelningar?',
+      'faq.a6': 'Ja. Välj en mall (enkel sammanfattning, allmänt möte, enskilt samtal, dagligt möte eller veckomöte, lektionsanteckningar, läkarbesök, idéanteckning, åtgärdspunkter, e-postutkast eller blogginlägg) så får sammanfattningen den formen; Pro sammanfattar också varje transkription automatiskt. Sammanfattningarna håller sig till det som sades: ansvariga och slutdatum visas bara när någon har nämnt dem. Med Pro kan du också ställa frågor till transkriptionen. Gratisplanen ger 3 sammanfattningar i månaden: en automatisk använder din standardmall, och när du själv ber om en väljer du mall.',
+      'faq.q7': 'Finns Verbi för Android?',
+      'faq.a7': 'Ja. Verbi finns på Google Play för Android-telefoner och i App Store för iPhone.',
+      'faq.q8': 'Kan jag transkribera ljudfiler och videor som jag redan har?',
+      'faq.a8': 'Ja. Importera en ljudfil, dela ljud till Verbi från en annan app eller klistra in en YouTube-länk, så transkriberar Verbi det som en inspelning gjord i appen. Importerade filer räknas mot gratisplanens 60 minuter i månaden, och appen visar gratisplanens gränser för videoimport.',
+      'guides.title': 'Guider',
+      'guides.body': 'Steg för steg: röstmemon och videor.',
+      'guide.voice.h': 'Gör om en röstinspelning till text',
+      'guide.voice.p': 'Röstmemon och ljudfiler som ren, sökbar text.',
+      'guide.voice.href': '/sv/tal-till-text/',
+      'guide.video.h': 'Gör om en YouTube-video till text',
+      'guide.video.p': 'Klistra in videons länk och få transkriptionen.',
+      'guide.video.href': '/sv/youtube-video-till-text/'
+    },
+    vi: {
+      'meta.title': 'Verbi: ứng dụng ghi âm và ghi chú bằng AI',
+      'meta.desc': 'Verbi ghi âm cuộc họp, bài giảng và phỏng vấn, chép lời bằng 39 ngôn ngữ, trong đó có tiếng Việt, và đưa bạn bản tóm tắt kèm danh sách việc cần làm.',
+      'lang.label': 'Ngôn ngữ',
+      'rec.live': 'Đang ghi âm',
+      'rec.done': 'Ghi chú đã sẵn sàng',
+      'hero.title': 'Bạn nói. Verbi ghi chép.',
+      'hero.lede': 'Ghi âm một cuộc họp, bài giảng hay buổi phỏng vấn. Verbi chép lời bằng 39 ngôn ngữ, phân biệt từng người nói và đưa bạn bản tóm tắt kèm danh sách việc cần làm.',
+      'hero.free': 'Tải về miễn phí, với 60 phút chép lời mỗi tháng.',
+      'badge.apple': 'Tải về trên App Store',
+      'badge.play': 'Tải về trên Google Play',
+      'demo.title': 'Đọc một cuộc họp dài một giờ chỉ trong một phút.',
+      'demo.body': 'Verbi ghi lại từng lời và phân biệt từng người nói. Sau đó, Verbi rút ra các quyết định và việc cần làm, kèm người phụ trách và hạn chót khi có người nêu ra.',
+      'demo.tabs': 'Những gì Verbi tạo ra từ bản ghi âm',
+      'tab.review': 'Họp hằng tuần',
+      'tab.email': 'Bản nháp email',
+      'tab.ask': 'Trò chuyện AI',
+      'app.title': 'Verbi làm gì với một bản ghi âm',
+      'app.body': 'Từ lúc bạn bấm ghi âm đến lúc bạn giao việc cho mọi người.',
+      'shot.0': 'Verbi đang ghi âm một bài giảng, chữ hiện ra trực tiếp',
+      'shot.1': 'Bản chép lời cuộc họp với ba người nói đã được đặt tên và mốc thời gian',
+      'shot.2': 'Hỏi Verbi cuộc họp đã đưa ra những quyết định nào',
+      'g1.h': 'Ghi âm trọn vẹn cuộc họp hay bài giảng',
+      'g1.p': 'Bấm ghi âm trong ứng dụng hoặc trên tiện ích ở Màn hình chính, nhập một tệp, hoặc chia sẻ âm thanh từ ứng dụng khác. Bạn có thể rời Verbi trong lúc một bản ghi âm dài đang được chép lời: trên Android và trên iPhone chạy iOS 26 trở lên, Verbi báo cho bạn khi ghi chú đã sẵn sàng, còn trên các phiên bản iOS cũ hơn, việc tải lên tiếp tục ở chế độ nền.',
+      'g1.f1': 'Bản ghi âm dài',
+      'g1.d1': 'Cuộc họp dài một giờ hay cả buổi giảng, được chép lời từ đầu đến cuối, trong phạm vi số giờ của gói.',
+      'g1.f2': 'Chép lời trực tiếp',
+      'g1.d2': 'Xem chữ hiện ra ngay khi bạn nói.',
+      'g1.f3': 'Nhập và chia sẻ',
+      'g1.d3': 'Lấy âm thanh từ ứng dụng Tệp, hoặc chia sẻ sang từ bất kỳ ứng dụng nào.',
+      'g1.f4': 'Nhắc cuộc họp',
+      'g1.d4': 'Verbi đọc lịch của bạn và nhắc bạn ghi âm khi cuộc họp bắt đầu.',
+      'g1.note': 'Gói miễn phí: 60 phút chép lời mỗi tháng (một bài giảng dài có thể dùng hết số phút này) và 3 bản tóm tắt bằng AI mỗi tháng.',
+      'g2.h': 'Biết ai đã nói gì',
+      'g2.p': 'Verbi chép lời bằng 39 ngôn ngữ và có thể tự nhận diện ngôn ngữ. Verbi tách các giọng nói trong phòng để bạn đặt tên cho từng người.',
+      'g2.f1': '39 ngôn ngữ',
+      'g2.d1': 'Tiếng Việt, tiếng Anh, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật và nhiều ngôn ngữ khác.',
+      'g2.f2': 'Nhận diện người nói',
+      'g2.d2': 'Xem ai đã nói gì và đặt tên cho từng giọng nói (Pro).',
+      'g2.f3': 'Từ vựng tùy chỉnh',
+      'g2.d3': 'Dạy Verbi những tên người, tên công ty và từ viết tắt mà ứng dụng hay viết sai.',
+      'g2.f4': 'Dịch',
+      'g2.d4': 'Đọc mọi bản chép lời bằng một trong 20 ngôn ngữ của ứng dụng, trong đó có tiếng Việt (Pro).',
+      'g3.h': 'Nhận bản tóm tắt bạn cần',
+      'g3.p': 'Chọn một mẫu và bản tóm tắt sẽ theo đúng dạng đó, bám sát những gì thực sự đã nói: người phụ trách và hạn chót chỉ xuất hiện khi có người nêu ra. Với Pro, mọi bản chép lời đều tự có bản tóm tắt; gói miễn phí có 3 bản tóm tắt mỗi tháng.',
+      'g3.f1': 'Mười một mẫu',
+      'g3.d1': 'Tóm tắt đơn giản, cuộc họp chung, họp 1:1, họp hằng ngày, họp hằng tuần, ghi chép bài học, buổi khám bác sĩ, ghi lại ý tưởng, bản nháp email, việc cần làm, bài blog.',
+      'g3.f2': 'Hỏi bản chép lời',
+      'g3.d2': 'Đặt câu hỏi và nhận câu trả lời lấy từ những gì thực sự đã nói (Pro).',
+      'g3.f3': 'Tìm kiếm',
+      'g3.d3': 'Tìm một bản ghi âm theo bất kỳ điều gì đã được nói trong đó.',
+      'g3.f4': 'Xuất tệp',
+      'g3.d4': 'Sao chép văn bản, hoặc với Pro, chia sẻ hay lưu dưới dạng TXT, PDF hoặc DOCX.',
+      'privacy.title': 'Bản ghi âm của bạn được lưu trên điện thoại.',
+      'privacy.body': 'Verbi không có tài khoản và không đồng bộ đám mây. Để chép lời, âm thanh được gửi đến các nhà cung cấp dịch vụ chuyển giọng nói thành văn bản của chúng tôi, thường qua máy chủ của chúng tôi. Tóm tắt, trò chuyện và dịch gửi nội dung bản chép lời đến một nhà cung cấp AI bên thứ ba. Thống kê sử dụng không bao giờ chứa bản ghi âm hay bản chép lời của bạn, và bạn có thể tắt chúng trong Cài đặt.',
+      'privacy.link': 'Đọc chính sách quyền riêng tư',
+      'plans.title': 'Bắt đầu miễn phí',
+      'plans.body': 'Tải Verbi và chép lời 60 phút mỗi tháng mà không mất phí. Khi cần nhiều hơn, Pro và MAX cho bạn nhiều giờ chép lời.',
+      'free.name': 'Miễn phí',
+      'free.sub': 'Dùng thử Verbi với chính bản ghi âm của bạn.',
+      'pro.sub': 'Mọi thứ trong gói Miễn phí, thêm nhiều giờ chép lời.',
+      'bar.cta': 'Tải về',
+      'free.1': '60 phút chép lời mỗi tháng',
+      'free.2': 'Bản ghi âm được lưu 15 ngày',
+      'free.3': 'Chép lời trực tiếp (cơ bản trên iPhone)',
+      'free.4': '3 bản tóm tắt bằng AI mỗi tháng',
+      'pro.1': '20 giờ chép lời mỗi tháng (5 giờ mỗi tuần với gói hằng tuần)',
+      'pro.2': 'Bản tóm tắt bằng AI cho mọi bản chép lời',
+      'pro.3': 'Nhận diện người nói',
+      'pro.4': 'Dịch',
+      'pro.5': 'Chép lời trực tiếp chất lượng cao trên iPhone',
+      'pro.6': 'Bản ghi âm không bị xóa sau 15 ngày',
+      'max.sub': 'Gấp đôi số giờ của Pro, cho người dùng nhiều.',
+      'max.1': '40 giờ chép lời mỗi tháng (10 giờ mỗi tuần với gói hằng tuần)',
+      'max.2': 'Mọi thứ trong Pro',
+      'extra.name': 'Giờ mua thêm',
+      'extra.sub': 'Cho những tuần bận rộn hơn dự kiến.',
+      'extra.1': 'Gói 5 hoặc 15 giờ mua thêm',
+      'extra.2': 'Không bao giờ hết hạn',
+      'extra.3': 'Được dùng khi số giờ của gói đã hết',
+      'plans.fine': 'Pro và MAX là gói đăng ký (hằng tuần, hằng tháng hoặc hằng năm), còn giờ mua thêm là giao dịch mua một lần dành cho người đăng ký. Số giờ của gói được làm mới mỗi tuần với gói hằng tuần và mỗi tháng với gói hằng tháng và hằng năm, và không được chuyển sang kỳ sau. Ứng dụng hiển thị giá bằng đơn vị tiền tệ của bạn trước khi bạn đăng ký.',
+      'cta.title': 'Ghi âm cuộc họp tiếp theo với Verbi.',
+      'foot.label': 'Pháp lý và liên hệ',
+      'foot.help': 'Trợ giúp',
+      'foot.help.href': '/vi/tro-giup/',
+      'foot.privacy': 'Chính sách quyền riêng tư',
+      'foot.terms': 'Điều khoản dịch vụ',
+      'foot.contact': 'Liên hệ',
+      'foot.about': 'Verbi tại theverbi.com là ứng dụng ghi âm và ghi chú bằng AI cho cuộc họp, bài giảng và phỏng vấn, trên iPhone và Android.',
+      'og.desc': 'Bạn nói. Verbi ghi chép: bản chép lời bằng 39 ngôn ngữ, phân biệt từng người nói, và bản tóm tắt kèm danh sách việc cần làm.',
+      'og.alt': 'Bạn nói. Verbi ghi chép.',
+      'faq.title': 'Câu hỏi thường gặp',
+      'faq.q1': 'Verbi có miễn phí không?',
+      'faq.a1': 'Có, Verbi tải về miễn phí. Gói miễn phí gồm 60 phút chép lời mỗi tháng, chép lời trực tiếp (cơ bản trên iPhone), 3 bản tóm tắt bằng AI mỗi tháng và sao chép văn bản, và lưu bản ghi âm trong 15 ngày. Verbi Pro (20 giờ chép lời mỗi tháng, hoặc 5 giờ mỗi tuần với gói hằng tuần) và MAX (gấp đôi số giờ) là các gói đăng ký tùy chọn; ứng dụng hiển thị giá bằng đơn vị tiền tệ của bạn trước khi bạn đăng ký.',
+      'faq.q2': 'Verbi hiểu những ngôn ngữ nào?',
+      'faq.a2': 'Verbi chép lời 39 ngôn ngữ, trong đó có tiếng Việt, tiếng Anh, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Thổ Nhĩ Kỳ, tiếng Ý, tiếng Bồ Đào Nha, tiếng Nhật và tiếng Trung. Bạn có thể chọn ngôn ngữ hoặc để tự động nhận diện.',
+      'faq.q3': 'Verbi có chép lời tiếng Việt không?',
+      'faq.a3': 'Có. Tiếng Việt là một trong 39 ngôn ngữ Verbi chép lời, và bạn có thể thêm những tên riêng và thuật ngữ hay dùng vào Từ vựng tùy chỉnh. Từ phiên bản 1.7.0 trên iPhone và 1.5.0 trên Android, bản thân ứng dụng cũng có tiếng Việt, và khi đó bản tóm tắt và câu trả lời trò chuyện cũng bằng tiếng Việt. Với Pro, bạn còn có thể dịch sang tiếng Việt.',
+      'faq.q4': 'Một bản ghi âm dài được bao lâu?',
+      'faq.a4': 'Pro bao quát các bản ghi âm dài: một cuộc họp dài một giờ hay cả buổi giảng được chép lời từ đầu đến cuối, trong phạm vi số giờ của gói (Pro: 20 giờ mỗi tháng hoặc 5 giờ mỗi tuần; MAX: 40 giờ mỗi tháng hoặc 10 giờ mỗi tuần). Nếu hết giờ, bạn có thể mua thêm giờ không bao giờ hết hạn. Với gói miễn phí, các bản ghi âm của bạn dùng chung 60 phút mỗi tháng, và trên iPhone bản ghi âm sẽ dừng khi hết số phút đó. Bạn có thể rời ứng dụng trong lúc một bản ghi âm dài đang được chép lời. Trên Android, và trên iPhone chạy iOS 26 trở lên, Verbi báo cho bạn khi xong; trên các phiên bản iOS cũ hơn, việc tải lên tiếp tục ở chế độ nền và bản chép lời sẽ chờ bạn khi bạn mở lại ứng dụng.',
+      'faq.q5': 'Bản ghi âm của tôi được lưu ở đâu?',
+      'faq.a5': 'Trên điện thoại của bạn. Verbi không có tài khoản và không đồng bộ đám mây, nên bản ghi âm và bản chép lời được lưu trên thiết bị của bạn. Để chép lời, âm thanh được gửi đến các nhà cung cấp dịch vụ chuyển giọng nói thành văn bản của chúng tôi, thường qua máy chủ của chúng tôi; tóm tắt, trò chuyện và dịch gửi nội dung bản chép lời đến một nhà cung cấp AI bên thứ ba. Chính sách quyền riêng tư giải thích những gì được gửi đi, gửi đến đâu và được giữ bao lâu.',
+      'faq.q6': 'Verbi có tóm tắt bản ghi âm không?',
+      'faq.a6': 'Có. Chọn một mẫu (tóm tắt đơn giản, cuộc họp chung, họp 1:1, họp hằng ngày hoặc hằng tuần, ghi chép bài học, buổi khám bác sĩ, ghi lại ý tưởng, việc cần làm, bản nháp email hoặc bài blog) và bản tóm tắt sẽ theo đúng dạng đó; Pro còn tự tóm tắt mọi bản chép lời. Bản tóm tắt bám sát những gì đã nói: người phụ trách và hạn chót chỉ xuất hiện khi có người nêu ra. Với Pro, bạn cũng có thể đặt câu hỏi cho bản chép lời. Gói miễn phí có 3 bản tóm tắt mỗi tháng: bản tự động dùng mẫu mặc định của bạn, và bạn chọn mẫu khi tự yêu cầu tóm tắt.',
+      'faq.q7': 'Verbi có trên Android không?',
+      'faq.a7': 'Có. Verbi có trên Google Play cho điện thoại Android và trên App Store cho iPhone.',
+      'faq.q8': 'Tôi có thể chép lời tệp âm thanh và video có sẵn không?',
+      'faq.a8': 'Có. Nhập một tệp âm thanh, chia sẻ âm thanh sang Verbi từ ứng dụng khác, hoặc dán liên kết YouTube, và Verbi sẽ chép lời giống như bản ghi âm làm trong ứng dụng. Tệp đã nhập được tính vào 60 phút mỗi tháng của gói miễn phí, và ứng dụng sẽ cho bạn biết mọi giới hạn của gói miễn phí đối với việc nhập video.',
+      'guides.title': 'Hướng dẫn',
+      'guides.body': 'Từng bước một: bản ghi nhớ giọng nói và video.',
+      'guide.voice.h': 'Chuyển bản ghi âm giọng nói thành văn bản',
+      'guide.voice.p': 'Bản ghi nhớ giọng nói và tệp âm thanh thành văn bản rõ ràng, dễ tìm kiếm.',
+      'guide.voice.href': '/vi/chuyen-giong-noi-thanh-van-ban/',
+      'guide.video.h': 'Chuyển video YouTube thành văn bản',
+      'guide.video.p': 'Dán liên kết video và nhận bản chép lời.',
+      'guide.video.href': '/vi/chuyen-video-youtube-thanh-van-ban/'
+    },
+    he: {
+      'meta.title': 'Verbi: רישום הערות ומקליט קול מבוססי AI',
+      'meta.desc': 'Verbi מקליטה פגישות, הרצאות וראיונות, מתמללת אותם ב-39 שפות, ובהן עברית, ונותנת לכם סיכום עם רשימת משימות.',
+      'lang.label': 'שפה',
+      'rec.live': 'מקליט',
+      'rec.done': 'ההערות מוכנות',
+      'hero.title': 'אתם מדברים. Verbi רושמת את ההערות.',
+      'hero.lede': 'הקליטו פגישה, הרצאה או ראיון. Verbi מתמללת אותם ב-39 שפות, ובהן עברית, מבחינה בין הדוברים ונותנת לכם סיכום עם רשימת משימות.',
+      'hero.free': 'ההורדה בחינם, עם 60 דקות תמלול בכל חודש.',
+      'badge.apple': 'הורדה מה-App Store',
+      'badge.play': 'זמינה ב-Google Play',
+      'demo.title': 'קוראים פגישה של שעה בדקה.',
+      'demo.body': 'Verbi רושמת כל מילה ומבחינה בין הדוברים. אחר כך היא מוציאה את ההחלטות והמשימות, עם אחראים ומועדי יעד רק כשמישהו אמר אותם.',
+      'demo.tabs': 'מה Verbi יצרה מההקלטה',
+      'tab.review': 'פגישה שבועית',
+      'tab.email': 'טיוטת אימייל',
+      'tab.ask': 'צ׳אט AI',
+      'app.title': 'מה Verbi עושה עם הקלטה',
+      'app.body': 'מהרגע שלוחצים על הקלטה ועד הרגע שמחלקים את המשימות.',
+      'shot.0': 'Verbi מקליטה הרצאה, והמילים מופיעות בזמן אמת',
+      'shot.1': 'תמלול של פגישה עם שלושה דוברים בשמותיהם וחותמות זמן',
+      'shot.2': 'שואלים את Verbi אילו החלטות התקבלו בפגישה',
+      'g1.h': 'מקליטים את כל הפגישה או ההרצאה',
+      'g1.p': 'לחצו על הקלטה באפליקציה או בווידג׳ט שלה במסך הבית, ייבאו קובץ, או שתפו שמע מאפליקציה אחרת. אפשר לצאת מ-Verbi בזמן שהקלטה ארוכה מתומללת: ב-Android וב-iPhone עם iOS 26 ואילך היא מודיעה לכם כשההערות מוכנות, ובגרסאות iOS ישנות יותר ההעלאה ממשיכה ברקע.',
+      'g1.f1': 'הקלטות ארוכות',
+      'g1.d1': 'פגישה של שעה או הרצאה שלמה, מתומללות מתחילתן ועד סופן, במסגרת השעות של התוכנית.',
+      'g1.f2': 'תמלול חי',
+      'g1.d2': 'רואים את המילים מופיעות בזמן שמדברים.',
+      'g1.f3': 'ייבוא ושיתוף',
+      'g1.d3': 'מביאים שמע מ"קבצים", או משתפים אותו מכל אפליקציה.',
+      'g1.f4': 'תזכורות לפגישות',
+      'g1.d4': 'Verbi קוראת את היומן שלכם ומזכירה לכם להקליט כשפגישה מתחילה.',
+      'g1.note': 'התוכנית החינמית: 60 דקות תמלול בכל חודש (הרצאה ארוכה אחת יכולה לנצל את כולן) ו-3 סיכומי AI בחודש.',
+      'g2.h': 'יודעים מי אמר מה',
+      'g2.p': 'Verbi מתמללת 39 שפות, ובהן עברית, ויכולה לזהות את השפה בעצמה. היא מפרידה בין הקולות בחדר כדי שתוכלו לתת שם לכל אחד.',
+      'g2.f1': '39 שפות',
+      'g2.d1': 'עברית, אנגלית, ספרדית, צרפתית, גרמנית, ערבית ועוד.',
+      'g2.f2': 'זיהוי דוברים',
+      'g2.d2': 'רואים מי אמר מה ונותנים שם לכל קול (Pro).',
+      'g2.f3': 'מילון מותאם אישית',
+      'g2.d3': 'מלמדים את Verbi את השמות, החברות וראשי התיבות שהיא מתבלבלת בהם.',
+      'g2.f4': 'תרגום',
+      'g2.d4': 'קוראים כל תמלול בכל אחת מ-20 שפות האפליקציה, ובהן עברית (Pro).',
+      'g3.h': 'מקבלים את הסיכום שאתם צריכים',
+      'g3.p': 'בחרו תבנית, והסיכום חוזר בצורה הזו ונצמד למה שנאמר בפועל: אחראים ומועדי יעד מופיעים רק כשמישהו אמר אותם. עם Pro כל תמלול מקבל סיכום מעצמו; התוכנית החינמית כוללת 3 סיכומים בחודש.',
+      'g3.f1': 'אחת־עשרה תבניות',
+      'g3.d1': 'סיכום פשוט, פגישה כללית, פגישת 1:1, פגישה יומית, פגישה שבועית, סיכום שיעור, ביקור אצל רופא, תיעוד רעיון, טיוטת אימייל, משימות לביצוע, פוסט לבלוג.',
+      'g3.f2': 'שואלים את התמלול',
+      'g3.d2': 'שאלו שאלה וקבלו תשובה מתוך מה שנאמר בפועל (Pro).',
+      'g3.f3': 'חיפוש',
+      'g3.d3': 'מוצאים הקלטה לפי כל דבר שנאמר בה.',
+      'g3.f4': 'ייצוא',
+      'g3.d4': 'מעתיקים את הטקסט, או עם Pro משתפים אותו או שומרים אותו כ-TXT, PDF או DOCX.',
+      'privacy.title': 'ההקלטות שלכם נשמרות בטלפון שלכם.',
+      'privacy.body': 'ל-Verbi אין חשבון ואין סנכרון לענן. לתמלול, השמע נשלח לספקי זיהוי הדיבור שלנו, בדרך כלל דרך השרת שלנו. סיכומים, צ׳אט ותרגום שולחים את טקסט התמלול לספק AI חיצוני. סטטיסטיקות השימוש אף פעם לא כוללות את ההקלטות או התמלולים שלכם, ואפשר לכבות אותן ב"הגדרות".',
+      'privacy.link': 'למדיניות הפרטיות (באנגלית)',
+      'plans.title': 'מתחילים בחינם',
+      'plans.body': 'הורידו את Verbi ותמללו 60 דקות בכל חודש בלי לשלם. כשצריך יותר, Pro ו-MAX נותנות שעות תמלול.',
+      'free.name': 'חינם',
+      'free.sub': 'נסו את Verbi על ההקלטות שלכם.',
+      'pro.sub': 'כל מה שיש בחינם, ועוד שעות תמלול.',
+      'bar.cta': 'הורדה',
+      'free.1': '60 דקות תמלול בחודש',
+      'free.2': 'הקלטות נשמרות 15 יום',
+      'free.3': 'תמלול חי (בסיסי ב-iPhone)',
+      'free.4': '3 סיכומי AI בחודש',
+      'pro.1': '20 שעות תמלול בחודש (5 בשבוע בתוכנית השבועית)',
+      'pro.2': 'סיכום AI לכל תמלול',
+      'pro.3': 'זיהוי דוברים',
+      'pro.4': 'תרגום',
+      'pro.5': 'תמלול חי באיכות גבוהה ב-iPhone',
+      'pro.6': 'הקלטות לא נמחקות אחרי 15 יום',
+      'max.sub': 'פי שניים שעות מ-Pro, לשימוש אינטנסיבי.',
+      'max.1': '40 שעות תמלול בחודש (10 בשבוע בתוכנית השבועית)',
+      'max.2': 'כל מה שיש ב-Pro',
+      'extra.name': 'שעות נוספות',
+      'extra.sub': 'לשבועות שבהם צריך יותר.',
+      'extra.1': 'חבילות של 5 או 15 שעות נוספות',
+      'extra.2': 'אף פעם לא פגות',
+      'extra.3': 'מנוצלות אחרי ששעות התוכנית נגמרות',
+      'plans.fine': 'Pro ו-MAX הן מינויים (שבועיים, חודשיים או שנתיים), ושעות נוספות הן רכישה חד־פעמית למנויים. שעות התוכנית מתאפסות כל שבוע בתוכניות שבועיות וכל חודש בתוכניות חודשיות ושנתיות, ולא עוברות הלאה. האפליקציה מציגה את המחיר במטבע שלכם לפני שנרשמים למינוי.',
+      'cta.title': 'הקליטו את הפגישה הבאה שלכם עם Verbi.',
+      'foot.label': 'מידע משפטי ויצירת קשר',
+      'foot.help': 'עזרה',
+      'foot.help.href': '/he/help/',
+      'foot.privacy': 'מדיניות פרטיות',
+      'foot.terms': 'תנאי שימוש',
+      'foot.contact': 'צרו קשר',
+      'foot.about': 'Verbi ב-theverbi.com היא מקליט הקול ואפליקציית רישום ההערות מבוססת ה-AI לפגישות, להרצאות ולראיונות, ב-iPhone וב-Android.',
+      'og.desc': 'אתם מדברים. Verbi רושמת את ההערות: תמלול ב-39 שפות, הבחנה בין הדוברים וסיכום עם רשימת משימות.',
+      'og.alt': 'אתם מדברים. Verbi רושמת את ההערות.',
+      'faq.title': 'שאלות ותשובות',
+      'faq.q1': 'Verbi בחינם?',
+      'faq.a1': 'כן, ההורדה של Verbi בחינם. התוכנית החינמית כוללת 60 דקות תמלול בחודש, תמלול חי (בסיסי ב-iPhone), 3 סיכומי AI בחודש והעתקת הטקסט, ושומרת הקלטות 15 יום. Verbi Pro (20 שעות תמלול בחודש, או 5 בשבוע בתוכנית השבועית) ו-MAX (פי שניים שעות) הן מינויים אופציונליים; האפליקציה מציגה את המחיר שלהן במטבע שלכם לפני שנרשמים.',
+      'faq.q2': 'אילו שפות Verbi מבינה?',
+      'faq.a2': 'Verbi מתמללת 39 שפות, ביניהן עברית, אנגלית, ספרדית, צרפתית, גרמנית, טורקית, איטלקית, פורטוגזית, ערבית, יפנית וסינית. אפשר לבחור את השפה או להשאיר זיהוי אוטומטי.',
+      'faq.q3': 'Verbi מתמללת עברית?',
+      'faq.a3': 'כן. עברית היא אחת מ-39 השפות ש-Verbi מתמללת, ואפשר להוסיף שמות ומונחים חוזרים למילון המותאם אישית. מגרסה 1.7.0 ב-iPhone ומגרסה 1.5.0 ב-Android גם האפליקציה עצמה זמינה בעברית, ואז הסיכומים ותשובות הצ׳אט מגיעים בעברית. עם Pro אפשר גם לתרגם לעברית.',
+      'faq.q4': 'כמה זמן יכולה להימשך הקלטה?',
+      'faq.a4': 'Pro מכסה הקלטות ארוכות: פגישה של שעה או הרצאה שלמה מתומללות מתחילתן ועד סופן, במסגרת השעות של התוכנית (Pro: 20 שעות בחודש או 5 בשבוע; MAX: 40 שעות בחודש או 10 בשבוע). אם השעות נגמרות, אפשר להוסיף שעות נוספות שאף פעם לא פגות. בתוכנית החינמית ההקלטות שלכם חולקות 60 דקות בחודש, וב-iPhone הקלטה נעצרת כשהן נגמרות. אפשר לצאת מהאפליקציה בזמן שהקלטה ארוכה מתומללת. ב-Android, וב-iPhone עם iOS 26 ואילך, Verbi מודיעה לכם כשהתמלול מוכן; בגרסאות iOS ישנות יותר ההעלאה ממשיכה ברקע והתמלול מחכה לכם כשפותחים שוב את האפליקציה.',
+      'faq.q5': 'איפה ההקלטות שלי נשמרות?',
+      'faq.a5': 'בטלפון שלכם. ל-Verbi אין חשבון ואין סנכרון לענן, כך שההקלטות והתמלולים נשמרים במכשיר שלכם. לתמלול, השמע נשלח לספקי זיהוי הדיבור שלנו, בדרך כלל דרך השרת שלנו; סיכומים, צ׳אט ותרגום שולחים את טקסט התמלול לספק AI חיצוני. מדיניות הפרטיות מסבירה מה נשלח, לאן ולכמה זמן.',
+      'faq.q6': 'Verbi מסכמת הקלטות?',
+      'faq.a6': 'כן. בחרו תבנית (סיכום פשוט, פגישה כללית, פגישת 1:1, פגישה יומית או שבועית, סיכום שיעור, ביקור אצל רופא, תיעוד רעיון, משימות לביצוע, טיוטת אימייל או פוסט לבלוג) והסיכום חוזר בצורה הזו; Pro גם מסכמת כל תמלול מעצמה. הסיכומים נצמדים למה שנאמר: אחראים ומועדי יעד מופיעים רק כשמישהו אמר אותם. עם Pro אפשר גם לשאול את התמלול שאלות. התוכנית החינמית כוללת 3 סיכומים בחודש: סיכום אוטומטי משתמש בתבנית ברירת המחדל שלכם, וכשמבקשים סיכום בעצמכם בוחרים את התבנית.',
+      'faq.q7': 'Verbi זמינה ב-Android?',
+      'faq.a7': 'כן. Verbi נמצאת ב-Google Play לטלפוני Android וב-App Store ל-iPhone.',
+      'faq.q8': 'אפשר לתמלל קובצי שמע וסרטונים שכבר יש לי?',
+      'faq.a8': 'כן. ייבאו קובץ שמע, שתפו שמע ל-Verbi מאפליקציה אחרת או הדביקו קישור ל-YouTube, ו-Verbi תתמלל אותו כמו הקלטה שנעשתה באפליקציה. קבצים מיובאים נספרים מ-60 הדקות החודשיות של התוכנית החינמית, והאפליקציה מציגה כל מגבלה של התוכנית החינמית על ייבוא סרטונים.',
+      'guides.title': 'מדריכים',
+      'guides.body': 'צעד אחר צעד: תזכורות קוליות וסרטונים.',
+      'guide.voice.h': 'הופכים הקלטה קולית לטקסט',
+      'guide.voice.p': 'תזכורות קוליות וקובצי שמע כטקסט נקי שאפשר לחפש בו.',
+      'guide.voice.href': '/he/voice-to-text/',
+      'guide.video.h': 'הופכים סרטון YouTube לטקסט',
+      'guide.video.p': 'מדביקים את הקישור לסרטון ומקבלים את התמלול.',
+      'guide.video.href': '/he/video-to-text/'
+    },
+    el: {
+      'meta.title': 'Verbi: σημειώσεις με AI και εφαρμογή ηχογράφησης',
+      'meta.desc': 'Το Verbi ηχογραφεί συσκέψεις, διαλέξεις και συνεντεύξεις, τις γράφει σε 39 γλώσσες, μεταξύ τους και στα Ελληνικά, και σας δίνει μια σύνοψη με λίστα εργασιών.',
+      'lang.label': 'Γλώσσα',
+      'rec.live': 'Ηχογραφεί',
+      'rec.done': 'Οι σημειώσεις είναι έτοιμες',
+      'hero.title': 'Εσείς μιλάτε. Το Verbi κρατά σημειώσεις.',
+      'hero.lede': 'Ηχογραφήστε μια σύσκεψη, μια διάλεξη ή μια συνέντευξη. Το Verbi τη γράφει σε 39 γλώσσες, ξεχωρίζει τους ομιλητές και σας δίνει μια σύνοψη με λίστα εργασιών.',
+      'hero.free': 'Δωρεάν λήψη, με 60 λεπτά μεταγραφής κάθε μήνα.',
+      'badge.apple': 'Λήψη από το App Store',
+      'badge.play': 'Διαθέσιμο στο Google Play',
+      'demo.title': 'Διαβάστε μια ωριαία σύσκεψη σε ένα λεπτό.',
+      'demo.body': 'Το Verbi γράφει κάθε λέξη και ξεχωρίζει τους ομιλητές. Μετά βγάζει τις αποφάσεις και τις εργασίες, με υπεύθυνους και προθεσμίες όταν κάποιος τα είπε.',
+      'demo.tabs': 'Τι έφτιαξε το Verbi από την ηχογράφηση',
+      'tab.review': 'Εβδομαδιαία σύσκεψη',
+      'tab.email': 'Πρόχειρο email',
+      'tab.ask': 'Συνομιλία AI',
+      'app.title': 'Τι κάνει το Verbi με μια ηχογράφηση',
+      'app.body': 'Από τη στιγμή που πατάτε ηχογράφηση μέχρι τη στιγμή που μοιράζετε τις εργασίες.',
+      'shot.0': 'Το Verbi ηχογραφεί μια διάλεξη και οι λέξεις εμφανίζονται ζωντανά',
+      'shot.1': 'Μεταγραφή σύσκεψης με τρεις ομιλητές με ονόματα και χρονοσημάνσεις',
+      'shot.2': 'Ερώτηση στο Verbi για τις αποφάσεις μιας σύσκεψης',
+      'g1.h': 'Ηχογραφήστε όλη τη σύσκεψη ή τη διάλεξη',
+      'g1.p': 'Πατήστε ηχογράφηση στην εφαρμογή ή στο widget της στην οθόνη αφετηρίας, εισαγάγετε ένα αρχείο ή κοινοποιήστε ήχο από άλλη εφαρμογή. Μπορείτε να φύγετε από το Verbi όσο μεταγράφεται μια μεγάλη ηχογράφηση: στο Android και στο iPhone με iOS 26 ή νεότερο σας ειδοποιεί όταν οι σημειώσεις σας είναι έτοιμες, και σε παλαιότερες εκδόσεις iOS η αποστολή συνεχίζεται στο παρασκήνιο.',
+      'g1.f1': 'Μεγάλες ηχογραφήσεις',
+      'g1.d1': 'Μια ωριαία σύσκεψη ή μια ολόκληρη διάλεξη, μεταγραμμένη από την αρχή ως το τέλος, μέσα στις ώρες του προγράμματός σας.',
+      'g1.f2': 'Ζωντανή μεταγραφή',
+      'g1.d2': 'Δείτε τις λέξεις να εμφανίζονται καθώς μιλάτε.',
+      'g1.f3': 'Εισαγωγή και κοινοποίηση',
+      'g1.d3': 'Φέρτε ήχο από τα Αρχεία ή κοινοποιήστε τον από οποιαδήποτε εφαρμογή.',
+      'g1.f4': 'Υπενθυμίσεις συσκέψεων',
+      'g1.d4': 'Το Verbi διαβάζει το ημερολόγιό σας και σας θυμίζει να ηχογραφήσετε όταν ξεκινά μια σύσκεψη.',
+      'g1.note': 'Δωρεάν πρόγραμμα: 60 λεπτά μεταγραφής κάθε μήνα (μία μεγάλη διάλεξη μπορεί να τα εξαντλήσει μόνη της) και 3 συνόψεις AI τον μήνα.',
+      'g2.h': 'Μάθετε ποιος είπε τι',
+      'g2.p': 'Το Verbi γράφει σε 39 γλώσσες και μπορεί να αναγνωρίσει μόνο του τη γλώσσα. Ξεχωρίζει τις φωνές στον χώρο, ώστε να δώσετε όνομα σε καθεμία.',
+      'g2.f1': '39 γλώσσες',
+      'g2.d1': 'Ελληνικά, Αγγλικά, Ισπανικά, Γαλλικά, Γερμανικά, Ιαπωνικά και πολλές ακόμη.',
+      'g2.f2': 'Αναγνώριση ομιλητών',
+      'g2.d2': 'Δείτε ποιος είπε τι και δώστε όνομα σε κάθε φωνή (Pro).',
+      'g2.f3': 'Προσαρμοσμένο λεξιλόγιο',
+      'g2.d3': 'Μάθετε στο Verbi τα ονόματα, τις εταιρείες και τα ακρωνύμια που γράφει λάθος.',
+      'g2.f4': 'Μετάφραση',
+      'g2.d4': 'Διαβάστε κάθε μεταγραφή σε οποιαδήποτε από τις 20 γλώσσες της εφαρμογής, μεταξύ τους και τα Ελληνικά (Pro).',
+      'g3.h': 'Πάρτε τη σύνοψη που χρειάζεστε',
+      'g3.p': 'Επιλέξτε ένα πρότυπο και η σύνοψη έρχεται σε αυτή τη μορφή, μένοντας σε όσα πραγματικά ειπώθηκαν: υπεύθυνοι και προθεσμίες εμφανίζονται μόνο όταν κάποιος τα είπε. Με το Pro, κάθε μεταγραφή παίρνει μόνη της τη σύνοψή της· το δωρεάν πρόγραμμα περιλαμβάνει 3 συνόψεις τον μήνα.',
+      'g3.f1': 'Έντεκα πρότυπα',
+      'g3.d1': 'Απλή σύνοψη, γενική σύσκεψη, συνάντηση 1:1, καθημερινή σύσκεψη, εβδομαδιαία σύσκεψη, σημειώσεις μαθήματος, επίσκεψη στον γιατρό, καταγραφή ιδέας, πρόχειρο email, ενέργειες, ανάρτηση ιστολογίου.',
+      'g3.f2': 'Ρωτήστε τη μεταγραφή',
+      'g3.d2': 'Κάντε μια ερώτηση και πάρτε απάντηση από όσα πραγματικά ειπώθηκαν (Pro).',
+      'g3.f3': 'Αναζήτηση',
+      'g3.d3': 'Βρείτε μια ηχογράφηση με οτιδήποτε ειπώθηκε σε αυτήν.',
+      'g3.f4': 'Εξαγωγή',
+      'g3.d4': 'Αντιγράψτε το κείμενο ή, με το Pro, κοινοποιήστε το ή αποθηκεύστε το ως TXT, PDF ή DOCX.',
+      'privacy.title': 'Οι ηχογραφήσεις σας αποθηκεύονται στο κινητό σας.',
+      'privacy.body': 'Το Verbi δεν έχει λογαριασμό ούτε συγχρονισμό στο cloud. Για τη μεταγραφή, ο ήχος στέλνεται στους παρόχους μετατροπής ομιλίας σε κείμενο που χρησιμοποιούμε, συνήθως μέσω του διακομιστή μας. Οι συνόψεις, η συνομιλία και η μετάφραση στέλνουν το κείμενο της μεταγραφής σε τρίτο πάροχο AI. Τα στατιστικά χρήσης δεν περιλαμβάνουν ποτέ τις ηχογραφήσεις ή τις μεταγραφές σας, και μπορείτε να τα απενεργοποιήσετε στις Ρυθμίσεις.',
+      'privacy.link': 'Διαβάστε την πολιτική απορρήτου',
+      'plans.title': 'Ξεκινήστε δωρεάν',
+      'plans.body': 'Κατεβάστε το Verbi και μεταγράψτε 60 λεπτά κάθε μήνα χωρίς κόστος. Όταν χρειάζεστε περισσότερα, το Pro και το MAX σάς δίνουν ώρες μεταγραφής.',
+      'free.name': 'Δωρεάν',
+      'free.sub': 'Δοκιμάστε το Verbi στις δικές σας ηχογραφήσεις.',
+      'pro.sub': 'Ό,τι έχει το Δωρεάν, συν ώρες μεταγραφής.',
+      'bar.cta': 'Λήψη',
+      'free.1': '60 λεπτά μεταγραφής τον μήνα',
+      'free.2': 'Οι ηχογραφήσεις μένουν 15 ημέρες',
+      'free.3': 'Ζωντανή μεταγραφή (βασική στο iPhone)',
+      'free.4': '3 συνόψεις AI τον μήνα',
+      'pro.1': '20 ώρες μεταγραφής τον μήνα (5 την εβδομάδα στο εβδομαδιαίο πρόγραμμα)',
+      'pro.2': 'Σύνοψη AI για κάθε μεταγραφή',
+      'pro.3': 'Αναγνώριση ομιλητών',
+      'pro.4': 'Μετάφραση',
+      'pro.5': 'Ζωντανή μεταγραφή υψηλής ποιότητας στο iPhone',
+      'pro.6': 'Οι ηχογραφήσεις δεν διαγράφονται μετά από 15 ημέρες',
+      'max.sub': 'Διπλάσιες ώρες από το Pro, για εντατική χρήση.',
+      'max.1': '40 ώρες μεταγραφής τον μήνα (10 την εβδομάδα στο εβδομαδιαίο πρόγραμμα)',
+      'max.2': 'Ό,τι έχει το Pro',
+      'extra.name': 'Επιπλέον ώρες',
+      'extra.sub': 'Για τις εβδομάδες που ξεφεύγουν.',
+      'extra.1': 'Πακέτα 5 ή 15 επιπλέον ωρών',
+      'extra.2': 'Δεν λήγουν ποτέ',
+      'extra.3': 'Χρησιμοποιούνται όταν τελειώσουν οι ώρες του προγράμματός σας',
+      'plans.fine': 'Το Pro και το MAX είναι συνδρομές (εβδομαδιαίες, μηνιαίες ή ετήσιες), και οι επιπλέον ώρες είναι εφάπαξ αγορά για συνδρομητές. Οι ώρες του προγράμματος ανανεώνονται κάθε εβδομάδα στα εβδομαδιαία προγράμματα και κάθε μήνα στα μηνιαία και ετήσια, και δεν μεταφέρονται. Η εφαρμογή δείχνει την τιμή στο νόμισμά σας πριν εγγραφείτε.',
+      'cta.title': 'Ηχογραφήστε την επόμενη σύσκεψή σας με το Verbi.',
+      'foot.label': 'Νομικά και επικοινωνία',
+      'foot.help': 'Βοήθεια',
+      'foot.help.href': '/el/help/',
+      'foot.privacy': 'Πολιτική απορρήτου',
+      'foot.terms': 'Όροι χρήσης',
+      'foot.contact': 'Επικοινωνία',
+      'foot.about': 'Το Verbi στο theverbi.com είναι η εφαρμογή ηχογράφησης και σημειώσεων με AI για συσκέψεις, διαλέξεις και συνεντεύξεις, σε iPhone και Android.',
+      'og.desc': 'Εσείς μιλάτε. Το Verbi κρατά σημειώσεις: μεταγραφή σε 39 γλώσσες, οι ομιλητές ξεχωριστά και μια σύνοψη με λίστα εργασιών.',
+      'og.alt': 'Εσείς μιλάτε. Το Verbi κρατά σημειώσεις.',
+      'faq.title': 'Ερωτήσεις και απαντήσεις',
+      'faq.q1': 'Είναι δωρεάν το Verbi;',
+      'faq.a1': 'Ναι, η λήψη του Verbi είναι δωρεάν. Το δωρεάν πρόγραμμα περιλαμβάνει 60 λεπτά μεταγραφής τον μήνα, ζωντανή μεταγραφή (βασική στο iPhone), 3 συνόψεις AI τον μήνα και αντιγραφή του κειμένου, και κρατά τις ηχογραφήσεις για 15 ημέρες. Το Verbi Pro (20 ώρες μεταγραφής τον μήνα ή 5 την εβδομάδα στο εβδομαδιαίο πρόγραμμα) και το MAX (διπλάσιες ώρες) είναι προαιρετικές συνδρομές· η εφαρμογή δείχνει την τιμή τους στο νόμισμά σας πριν εγγραφείτε.',
+      'faq.q2': 'Ποιες γλώσσες καταλαβαίνει το Verbi;',
+      'faq.a2': 'Το Verbi μεταγράφει 39 γλώσσες, μεταξύ τους Ελληνικά, Αγγλικά, Ισπανικά, Γαλλικά, Γερμανικά, Τουρκικά, Ιταλικά, Πορτογαλικά, Αραβικά, Ιαπωνικά και Κινέζικα. Μπορείτε να επιλέξετε τη γλώσσα ή να την αφήσετε στην αυτόματη αναγνώριση.',
+      'faq.q3': 'Μεταγράφει το Verbi Ελληνικά;',
+      'faq.a3': 'Ναι. Τα Ελληνικά είναι μία από τις 39 γλώσσες που μεταγράφει το Verbi, και μπορείτε να προσθέσετε ονόματα και όρους που επαναλαμβάνονται στο προσαρμοσμένο λεξιλόγιο. Από την έκδοση 1.7.0 στο iPhone και 1.5.0 στο Android, η ίδια η εφαρμογή είναι και στα Ελληνικά, μία από τις 20 γλώσσες της, οπότε οι συνόψεις και οι απαντήσεις της συνομιλίας έρχονται κι αυτές στα Ελληνικά. Με το Pro μπορείτε επίσης να μεταφράσετε στα Ελληνικά.',
+      'faq.q4': 'Πόσο μπορεί να διαρκέσει μια ηχογράφηση;',
+      'faq.a4': 'Το Pro καλύπτει μεγάλες ηχογραφήσεις: μια ωριαία σύσκεψη ή μια ολόκληρη διάλεξη μεταγράφεται από την αρχή ως το τέλος, μέσα στις ώρες του προγράμματός σας (Pro: 20 ώρες τον μήνα ή 5 την εβδομάδα· MAX: 40 ώρες τον μήνα ή 10 την εβδομάδα). Αν τελειώσουν, μπορείτε να προσθέσετε επιπλέον ώρες που δεν λήγουν ποτέ. Στο δωρεάν πρόγραμμα, οι ηχογραφήσεις σας μοιράζονται 60 λεπτά τον μήνα, και στο iPhone μια ηχογράφηση σταματά όταν τελειώσουν. Μπορείτε να φύγετε από την εφαρμογή όσο μεταγράφεται μια μεγάλη ηχογράφηση. Στο Android, και στο iPhone με iOS 26 ή νεότερο, το Verbi σάς ειδοποιεί όταν είναι έτοιμη· σε παλαιότερες εκδόσεις iOS η αποστολή συνεχίζεται στο παρασκήνιο και η μεταγραφή σάς περιμένει όταν ανοίξετε ξανά την εφαρμογή.',
+      'faq.q5': 'Πού αποθηκεύονται οι ηχογραφήσεις μου;',
+      'faq.a5': 'Στο κινητό σας. Το Verbi δεν έχει λογαριασμό ούτε συγχρονισμό στο cloud, οπότε οι ηχογραφήσεις και οι μεταγραφές αποθηκεύονται στη συσκευή σας. Για τη μεταγραφή, ο ήχος στέλνεται στους παρόχους μετατροπής ομιλίας σε κείμενο που χρησιμοποιούμε, συνήθως μέσω του διακομιστή μας· οι συνόψεις, η συνομιλία και η μετάφραση στέλνουν το κείμενο της μεταγραφής σε τρίτο πάροχο AI. Η πολιτική απορρήτου εξηγεί τι στέλνεται, πού και για πόσο.',
+      'faq.q6': 'Κάνει το Verbi σύνοψη των ηχογραφήσεων;',
+      'faq.a6': 'Ναι. Επιλέξτε ένα πρότυπο (απλή σύνοψη, γενική σύσκεψη, συνάντηση 1:1, καθημερινή ή εβδομαδιαία σύσκεψη, σημειώσεις μαθήματος, επίσκεψη στον γιατρό, καταγραφή ιδέας, ενέργειες, πρόχειρο email ή ανάρτηση ιστολογίου) και η σύνοψη έρχεται σε αυτή τη μορφή· το Pro συνοψίζει επίσης μόνο του κάθε μεταγραφή. Οι συνόψεις μένουν σε όσα ειπώθηκαν: υπεύθυνοι και προθεσμίες εμφανίζονται μόνο όταν κάποιος τα είπε. Με το Pro μπορείτε επίσης να κάνετε ερωτήσεις στη μεταγραφή. Το δωρεάν πρόγραμμα περιλαμβάνει 3 συνόψεις τον μήνα: μια αυτόματη χρησιμοποιεί το προεπιλεγμένο σας πρότυπο, και επιλέγετε εσείς το πρότυπο όταν ζητάτε μία μόνοι σας.',
+      'faq.q7': 'Είναι διαθέσιμο το Verbi στο Android;',
+      'faq.a7': 'Ναι. Το Verbi είναι στο Google Play για κινητά Android και στο App Store για iPhone.',
+      'faq.q8': 'Μπορώ να μεταγράψω αρχεία ήχου και βίντεο που ήδη έχω;',
+      'faq.a8': 'Ναι. Εισαγάγετε ένα αρχείο ήχου, κοινοποιήστε ήχο στο Verbi από άλλη εφαρμογή ή επικολλήστε έναν σύνδεσμο YouTube, και το Verbi το μεταγράφει όπως μια ηχογράφηση που έγινε στην εφαρμογή. Τα εισαγόμενα αρχεία μετρούν στα 60 λεπτά τον μήνα του δωρεάν προγράμματος, και η εφαρμογή δείχνει κάθε όριο του δωρεάν προγράμματος για τις εισαγωγές βίντεο.',
+      'guides.title': 'Οδηγοί',
+      'guides.body': 'Βήμα βήμα: φωνητικά μηνύματα και βίντεο.',
+      'guide.voice.h': 'Κάντε μια ηχογράφηση κείμενο',
+      'guide.voice.p': 'Φωνητικά σημειώματα και αρχεία ήχου ως καθαρό κείμενο με δυνατότητα αναζήτησης.',
+      'guide.voice.href': '/el/voice-to-text/',
+      'guide.video.h': 'Κάντε ένα βίντεο YouTube κείμενο',
+      'guide.video.p': 'Επικολλήστε τον σύνδεσμο του βίντεο και πάρτε τη μεταγραφή.',
+      'guide.video.href': '/el/video-to-text/'
     }
   };
 
@@ -2956,7 +3567,12 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
     zh: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
     id: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
     nl: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
-    pl: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] }
+    pl: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
+    hi: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
+    sv: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
+    vi: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
+    he: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] },
+    el: { apple: ['/assets/app-store-badge-en.svg', 144, 48], play: ['/assets/google-play-badge-en.png', 161, 48] }
   };
 
   /* Each phrase is heard word by word (interim: lower case, no punctuation),
@@ -3112,6 +3728,41 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       phrases: [
         [['ty', 'Ty'], ['mówisz', 'mówisz.']],
         [['verbi', 'Verbi'], ['notuje', 'notuje.']]
+      ]
+    },
+    hi: {
+      lines: [[0, 1], [2], [3, 4]],
+      phrases: [
+        [['आप', 'आप'], ['बोलें', 'बोलें।']],
+        [['verbi', 'Verbi'], ['नोट्स', 'नोट्स'], ['लेगा', 'लेगा।']]
+      ]
+    },
+    sv: {
+      lines: [[0, 1], [2, 3]],
+      phrases: [
+        [['du', 'Du'], ['pratar', 'pratar.']],
+        [['verbi', 'Verbi'], ['antecknar', 'antecknar.']]
+      ]
+    },
+    vi: {
+      lines: [[0, 1], [2], [3, 4]],
+      phrases: [
+        [['bạn', 'Bạn'], ['nói', 'nói.']],
+        [['verbi', 'Verbi'], ['ghi', 'ghi'], ['chép', 'chép.']]
+      ]
+    },
+    he: {
+      lines: [[0, 1], [2, 3], [4, 5]],
+      phrases: [
+        [['אתם', 'אתם'], ['מדברים', 'מדברים.']],
+        [['verbi', 'Verbi'], ['רושמת', 'רושמת'], ['את', 'את'], ['ההערות', 'ההערות.']]
+      ]
+    },
+    el: {
+      lines: [[0, 1], [2, 3], [4, 5]],
+      phrases: [
+        [['εσείς', 'Εσείς'], ['μιλάτε', 'μιλάτε.']],
+        [['το', 'Το'], ['verbi', 'Verbi'], ['κρατά', 'κρατά'], ['σημειώσεις', 'σημειώσεις.']]
       ]
     }
   };
@@ -3877,6 +4528,231 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
         ['q', 'Kiedy mamy premierę?'],
         ['a', 'We wtorek, 14 października. Kuba przygotuje kandydata do wydania do 10 października.']
       ]
+    },
+    hi: {
+      title: 'साप्ताहिक प्रोडक्ट मीटिंग',
+      meta: 'उदाहरण रिकॉर्डिंग, 52 मिनट',
+      transcript: [
+        ['प्रिया', '00:00', 'ठीक है सब लोग, शुरू करते हैं। आज एजेंडा पर तीन बातें हैं: लॉन्च की तारीख़, बीटा और मार्केटिंग बजट। अर्जुन, रिलीज़ बिल्ड कहाँ तक पहुँचा?'],
+        ['अर्जुन', '00:12', 'हालत अच्छी है। नया सर्च फ़ीचर पूरा हो गया है, और पुराने फ़ोन पर सिंक वाला क्रैश कल ठीक कर दिया गया। {rc|रिलीज़ कैंडिडेट मैं 10 अक्टूबर तक तैयार कर दूँगा}, इसलिए मेरा सुझाव है कि हम मंगलवार, 14 अक्टूबर को लॉन्च करें।'],
+        ['प्रिया', '00:27', '14 अक्टूबर मेरे लिए ठीक है। नेहा, क्या यह कैंपेन के हिसाब से ठीक बैठता है?'],
+        ['नेहा', '00:33', 'हाँ, बैठता है। {shots|App Store पेज तैयार करने के लिए मुझे फ़ाइनल स्क्रीनशॉट 6 अक्टूबर तक चाहिए।} बजट के लिए मैं बारह लाख रुपये माँग रही हूँ: आठ लाख पेड सोशल के लिए और चार लाख क्रिएटर पार्टनरशिप के लिए।'],
+        ['प्रिया', '00:48', 'अभी के लिए दस लाख मंज़ूर करते हैं, और लॉन्च के पहले हफ़्ते के बाद क्रिएटर बजट पर फिर से बात करेंगे।'],
+        ['नेहा', '01:02', 'ठीक है। {survey|मैं शुक्रवार को बीटा सर्वे भेज दूँगी।}'],
+        ['प्रिया', '01:09', 'बढ़िया। {finance|बजट का फ़ैसला मैं सोमवार को फ़ाइनेंस टीम को बता दूँगी।}']
+      ],
+      review: {
+        topicsH: 'विषय', topics: 'लॉन्च की तारीख़, बीटा, मार्केटिंग बजट',
+        decisionsH: 'फ़ैसले',
+        decisions: ['मंगलवार, 14 अक्टूबर को लॉन्च।', 'अभी 10 लाख रुपये मंज़ूर। लॉन्च के पहले हफ़्ते के बाद क्रिएटर बजट की फिर से समीक्षा होगी।'],
+        tasksH: 'टू-डू लिस्ट',
+        tasks: [
+          ['अर्जुन', 'रिलीज़ कैंडिडेट तैयार करना', '10 अक्टूबर', 'rc'],
+          ['नेहा', 'फ़ाइनल स्क्रीनशॉट देना', '6 अक्टूबर', 'shots'],
+          ['नेहा', 'बीटा सर्वे भेजना', 'शुक्रवार', 'survey'],
+          ['प्रिया', 'बजट का फ़ैसला फ़ाइनेंस टीम को बताना', 'सोमवार', 'finance']
+        ],
+        hint: 'कोई काम चुनें और देखें कि वह कहाँ कहा गया।',
+        at: (who, ts) => `${who}, ${ts} पर`,
+        quotes: ['“', '”']
+      },
+      email: {
+        subjectLabel: 'विषय',
+        subject: 'साप्ताहिक प्रोडक्ट मीटिंग: लॉन्च की तारीख़ और बजट',
+        body: [
+          'नमस्ते टीम,',
+          'हम मंगलवार, 14 अक्टूबर को लॉन्च कर रहे हैं। अर्जुन 10 अक्टूबर तक रिलीज़ कैंडिडेट तैयार कर देंगे, और App Store पेज के लिए नेहा को फ़ाइनल स्क्रीनशॉट 6 अक्टूबर तक चाहिए।',
+          'अभी के लिए हमने मार्केटिंग के लिए 10 लाख रुपये मंज़ूर किए हैं। लॉन्च के पहले हफ़्ते के बाद हम क्रिएटर बजट की फिर से समीक्षा करेंगे।',
+          'नेहा शुक्रवार को बीटा सर्वे भेजेंगी, और मैं सोमवार को बजट का फ़ैसला फ़ाइनेंस टीम को बता दूँगी।',
+          'धन्यवाद,\nप्रिया'
+        ]
+      },
+      ask: [
+        ['q', 'बजट के बारे में हमने क्या तय किया?'],
+        ['a', 'प्रिया ने अभी के लिए 10 लाख रुपये मंज़ूर किए। नेहा ने 12 लाख माँगे थे, और क्रिएटर पार्टनरशिप के बजट की समीक्षा लॉन्च के पहले हफ़्ते के बाद होगी।'],
+        ['q', 'हम लॉन्च कब कर रहे हैं?'],
+        ['a', 'मंगलवार, 14 अक्टूबर को। अर्जुन 10 अक्टूबर तक रिलीज़ कैंडिडेट तैयार कर देंगे।']
+      ]
+    },
+    sv: {
+      title: 'Veckovis produktavstämning',
+      meta: 'Exempelinspelning, 52 min',
+      transcript: [
+        ['Linnea', '00:00', 'Okej allihop, då kör vi. Tre punkter på dagordningen i dag: lanseringsdatumet, betan och marknadsföringsbudgeten. Erik, hur ligger vi till med releasebygget?'],
+        ['Erik', '00:12', 'Det ser bra ut. Den nya sökfunktionen är klar, och synkkraschen på äldre telefoner fixades i går. {rc|Jag har releasekandidaten klar till den 10 oktober}, så jag föreslår att vi lanserar tisdagen den 14 oktober.'],
+        ['Linnea', '00:27', 'Den 14 oktober funkar för mig. Sara, passar det kampanjen?'],
+        ['Sara', '00:33', 'Ja. {shots|Jag behöver de slutliga skärmbilderna senast den 6 oktober} för att förbereda sidan i App Store. När det gäller budgeten ber jag om tolv tusen kronor: åtta till betald annonsering i sociala medier och fyra till samarbeten med kreatörer.'],
+        ['Linnea', '00:48', 'Vi godkänner tio tusen tills vidare och ser över kreatörsbudgeten efter första veckan av lanseringen.'],
+        ['Sara', '01:02', 'Det funkar för mig. {survey|Jag skickar ut betaenkäten på fredag.}'],
+        ['Linnea', '01:09', 'Toppen. {finance|Jag meddelar ekonomi budgetbeslutet på måndag.}']
+      ],
+      review: {
+        topicsH: 'Ämnen', topics: 'Lanseringsdatum, beta, marknadsföringsbudget',
+        decisionsH: 'Beslut',
+        decisions: ['Lansering tisdagen den 14 oktober.', '10 000 kr godkänt tills vidare. Kreatörsbudgeten ses över efter första veckan av lanseringen.'],
+        tasksH: 'Att göra-lista',
+        tasks: [
+          ['Erik', 'Leverera releasekandidaten', '10 okt', 'rc'],
+          ['Sara', 'Leverera de slutliga skärmbilderna', '6 okt', 'shots'],
+          ['Sara', 'Skicka ut betaenkäten', 'Fredag', 'survey'],
+          ['Linnea', 'Meddela ekonomi budgetbeslutet', 'Måndag', 'finance']
+        ],
+        hint: 'Välj en uppgift för att se var den sades.',
+        at: (who, ts) => `${who} vid ${ts}`,
+        quotes: ['”', '”']
+      },
+      email: {
+        subjectLabel: 'Ämne',
+        subject: 'Veckovis produktavstämning: lanseringsdatum och budget',
+        body: [
+          'Hej allihop,',
+          'Vi lanserar tisdagen den 14 oktober. Erik har releasekandidaten klar till den 10 oktober, och Sara behöver de slutliga skärmbilderna senast den 6 oktober till sidan i App Store.',
+          'Vi har godkänt 10 000 kr till marknadsföring tills vidare. Kreatörsbudgeten ser vi över efter första veckan av lanseringen.',
+          'Sara skickar ut betaenkäten på fredag, och jag meddelar ekonomi budgetbeslutet på måndag.',
+          'Tack,\nLinnea'
+        ]
+      },
+      ask: [
+        ['q', 'Vad bestämde vi om budgeten?'],
+        ['a', 'Linnea godkände 10 000 kr tills vidare. Sara hade bett om 12 000 kr, och budgeten för samarbeten med kreatörer ses över efter första veckan av lanseringen.'],
+        ['q', 'När lanserar vi?'],
+        ['a', 'Tisdagen den 14 oktober. Erik har releasekandidaten klar till den 10 oktober.']
+      ]
+    },
+    vi: {
+      title: 'Họp sản phẩm hằng tuần',
+      meta: 'Bản ghi âm mẫu, 52 phút',
+      transcript: [
+        ['Mai', '00:00', 'Mọi người ơi, mình bắt đầu nhé. Hôm nay có ba việc: ngày ra mắt, bản beta và ngân sách marketing. Long ơi, bản phát hành đến đâu rồi em?'],
+        ['Long', '00:12', 'Ổn chị ạ. Tính năng tìm kiếm mới đã xong, lỗi đồng bộ bị treo trên điện thoại đời cũ cũng sửa xong hôm qua. {rc|Em sẽ có bản ứng viên phát hành trước ngày 10/10}, nên em đề xuất mình ra mắt vào thứ Ba, ngày 14/10.'],
+        ['Mai', '00:27', 'Ngày 14/10 thì chị thấy được. Lan ơi, có khớp với chiến dịch không em?'],
+        ['Lan', '00:33', 'Khớp chị ạ. {shots|Em cần ảnh chụp màn hình bản cuối trước ngày 6/10} để chuẩn bị trang App Store. Về ngân sách, em xin ba trăm triệu đồng: hai trăm triệu cho quảng cáo mạng xã hội và một trăm triệu cho hợp tác với nhà sáng tạo nội dung.'],
+        ['Mai', '00:48', 'Trước mắt mình duyệt hai trăm rưỡi triệu, còn ngân sách cho nhà sáng tạo nội dung thì xem lại sau tuần đầu ra mắt.'],
+        ['Lan', '01:02', 'Vâng, em đồng ý. {survey|Thứ Sáu em sẽ gửi khảo sát bản beta.}'],
+        ['Mai', '01:09', 'Tốt quá. {finance|Thứ Hai chị sẽ báo quyết định ngân sách cho bộ phận tài chính.}']
+      ],
+      review: {
+        topicsH: 'Chủ đề', topics: 'Ngày ra mắt, bản beta, ngân sách marketing',
+        decisionsH: 'Quyết định',
+        decisions: ['Ra mắt vào thứ Ba, ngày 14/10.', 'Trước mắt duyệt 250 triệu đồng. Ngân sách cho nhà sáng tạo nội dung sẽ được xem lại sau tuần đầu ra mắt.'],
+        tasksH: 'Việc cần làm',
+        tasks: [
+          ['Long', 'Hoàn thành bản ứng viên phát hành', '10/10', 'rc'],
+          ['Lan', 'Gửi ảnh chụp màn hình bản cuối', '6/10', 'shots'],
+          ['Lan', 'Gửi khảo sát bản beta', 'Thứ Sáu', 'survey'],
+          ['Mai', 'Báo quyết định ngân sách cho bộ phận tài chính', 'Thứ Hai', 'finance']
+        ],
+        hint: 'Chọn một việc để xem việc đó được nhắc đến ở đâu.',
+        at: (who, ts) => `${who} lúc ${ts}`,
+        quotes: ['“', '”']
+      },
+      email: {
+        subjectLabel: 'Tiêu đề',
+        subject: 'Họp sản phẩm hằng tuần: ngày ra mắt và ngân sách',
+        body: [
+          'Chào cả nhóm,',
+          'Chúng ta sẽ ra mắt vào thứ Ba, ngày 14/10. Long sẽ hoàn thành bản ứng viên phát hành trước ngày 10/10, và Lan cần ảnh chụp màn hình bản cuối trước ngày 6/10 cho trang App Store.',
+          'Trước mắt, chúng ta đã duyệt 250 triệu đồng cho marketing. Ngân sách cho nhà sáng tạo nội dung sẽ được xem lại sau tuần đầu ra mắt.',
+          'Lan sẽ gửi khảo sát bản beta vào thứ Sáu, và mình sẽ báo quyết định ngân sách cho bộ phận tài chính vào thứ Hai.',
+          'Cảm ơn mọi người,\nMai'
+        ]
+      },
+      ask: [
+        ['q', 'Chúng ta đã quyết định gì về ngân sách?'],
+        ['a', 'Chị Mai duyệt trước 250 triệu đồng. Lan đã đề xuất 300 triệu đồng, và ngân sách hợp tác với nhà sáng tạo nội dung sẽ được xem lại sau tuần đầu ra mắt.'],
+        ['q', 'Khi nào chúng ta ra mắt?'],
+        ['a', 'Vào thứ Ba, ngày 14/10. Long sẽ hoàn thành bản ứng viên phát hành trước ngày 10/10.']
+      ]
+    },
+    he: {
+      title: 'פגישת מוצר שבועית',
+      meta: 'הקלטה לדוגמה, 52 דק׳',
+      transcript: [
+        ['נועה', '00:00', 'טוב, כולם, בואו נתחיל. שלושה נושאים על סדר היום: תאריך ההשקה, הבטא ותקציב השיווק. איתי, איפה אנחנו עם גרסת השחרור?'],
+        ['איתי', '00:12', 'אנחנו במצב טוב. פיצ׳ר החיפוש החדש מוכן, והקריסה בסנכרון בטלפונים ישנים תוקנה אתמול. {rc|גרסת המועמדת לשחרור תהיה מוכנה עד 10 באוקטובר}, אז אני מציע שנשיק ביום שלישי, 14 באוקטובר.'],
+        ['נועה', '00:27', '14 באוקטובר מתאים לי. שירה, זה מסתדר עם הקמפיין?'],
+        ['שירה', '00:33', 'כן. {shots|אני צריכה את צילומי המסך הסופיים עד 6 באוקטובר} כדי להכין את הדף ב-App Store. לגבי התקציב, אני מבקשת שנים־עשר אלף דולר: שמונה לפרסום ממומן ברשתות וארבעה לשיתופי פעולה עם יוצרי תוכן.'],
+        ['נועה', '00:48', 'בואו נאשר עשרת אלפים בינתיים, ונבחן מחדש את תקציב היוצרים אחרי השבוע הראשון של ההשקה.'],
+        ['שירה', '01:02', 'מקובל עליי. {survey|אשלח את סקר הבטא ביום שישי.}'],
+        ['נועה', '01:09', 'מצוין. {finance|אעדכן את הכספים בהחלטה על התקציב ביום שני.}']
+      ],
+      review: {
+        topicsH: 'נושאים', topics: 'תאריך ההשקה, בטא, תקציב השיווק',
+        decisionsH: 'החלטות',
+        decisions: ['ההשקה ביום שלישי, 14 באוקטובר.', 'אושרו 10,000 דולר בינתיים. תקציב היוצרים ייבחן מחדש אחרי השבוע הראשון של ההשקה.'],
+        tasksH: 'רשימת משימות',
+        tasks: [
+          ['איתי', 'למסור את גרסת המועמדת לשחרור', '10 באוק׳', 'rc'],
+          ['שירה', 'להעביר את צילומי המסך הסופיים', '6 באוק׳', 'shots'],
+          ['שירה', 'לשלוח את סקר הבטא', 'יום שישי', 'survey'],
+          ['נועה', 'לעדכן את הכספים בהחלטה על התקציב', 'יום שני', 'finance']
+        ],
+        hint: 'בחרו משימה כדי לראות איפה היא נאמרה.',
+        at: (who, ts) => `${who}, ${ts}`,
+        quotes: ['"', '"']
+      },
+      email: {
+        subjectLabel: 'נושא',
+        subject: 'פגישת מוצר שבועית: תאריך ההשקה והתקציב',
+        body: [
+          'היי צוות,',
+          'אנחנו משיקים ביום שלישי, 14 באוקטובר. איתי יכין את גרסת המועמדת לשחרור עד 10 באוקטובר, ושירה צריכה את צילומי המסך הסופיים עד 6 באוקטובר בשביל הדף ב-App Store.',
+          'אישרנו בינתיים 10,000 דולר לשיווק. את תקציב היוצרים נבחן מחדש אחרי השבוע הראשון של ההשקה.',
+          'שירה שולחת את סקר הבטא ביום שישי, ואני אעדכן את הכספים בהחלטה על התקציב ביום שני.',
+          'תודה,\nנועה'
+        ]
+      },
+      ask: [
+        ['q', 'מה החלטנו לגבי התקציב?'],
+        ['a', 'נועה אישרה 10,000 דולר בינתיים. שירה ביקשה 12,000, ותקציב שיתופי הפעולה עם יוצרי תוכן ייבחן מחדש אחרי השבוע הראשון של ההשקה.'],
+        ['q', 'מתי משיקים?'],
+        ['a', 'ביום שלישי, 14 באוקטובר. איתי יכין את גרסת המועמדת לשחרור עד 10 באוקטובר.']
+      ]
+    },
+    el: {
+      title: 'Εβδομαδιαία σύσκεψη προϊόντος',
+      meta: 'Παράδειγμα ηχογράφησης, 52 λεπ.',
+      transcript: [
+        ['Μαρία', '00:00', 'Λοιπόν, παιδιά, ας ξεκινήσουμε. Τρία θέματα σήμερα: η ημερομηνία κυκλοφορίας, η beta και ο προϋπολογισμός του marketing. Νίκο, πού βρισκόμαστε με την έκδοση κυκλοφορίας;'],
+        ['Νίκος', '00:12', 'Είμαστε σε καλό δρόμο. Η νέα αναζήτηση είναι έτοιμη, και το crash του συγχρονισμού στα παλιά κινητά διορθώθηκε χθες. {rc|Θα έχω έτοιμο το release candidate έως τις 10 Οκτωβρίου}, οπότε προτείνω να κυκλοφορήσουμε την Τρίτη 14 Οκτωβρίου.'],
+        ['Μαρία', '00:27', 'Η 14η Οκτωβρίου με βολεύει. Ελένη, ταιριάζει με την καμπάνια;'],
+        ['Ελένη', '00:33', 'Ναι. {shots|Χρειάζομαι τα τελικά στιγμιότυπα οθόνης έως τις 6 Οκτωβρίου} για να ετοιμάσω τη σελίδα στο App Store. Για τον προϋπολογισμό, ζητάω δώδεκα χιλιάδες ευρώ: οκτώ για διαφήμιση στα social και τέσσερις για συνεργασίες με creators.'],
+        ['Μαρία', '00:48', 'Ας εγκρίνουμε δέκα χιλιάδες προς το παρόν και ας ξαναδούμε τον προϋπολογισμό για τους creators μετά την πρώτη εβδομάδα της κυκλοφορίας.'],
+        ['Ελένη', '01:02', 'Εντάξει για μένα. {survey|Θα στείλω το ερωτηματολόγιο της beta την Παρασκευή.}'],
+        ['Μαρία', '01:09', 'Τέλεια. {finance|Θα ενημερώσω το οικονομικό τμήμα για την απόφαση του προϋπολογισμού τη Δευτέρα.}']
+      ],
+      review: {
+        topicsH: 'Θέματα', topics: 'Ημερομηνία κυκλοφορίας, beta, προϋπολογισμός marketing',
+        decisionsH: 'Αποφάσεις',
+        decisions: ['Κυκλοφορία την Τρίτη 14 Οκτωβρίου.', 'Εγκρίθηκαν 10.000 ευρώ προς το παρόν. Ο προϋπολογισμός για τους creators θα επανεξεταστεί μετά την πρώτη εβδομάδα της κυκλοφορίας.'],
+        tasksH: 'Λίστα εργασιών',
+        tasks: [
+          ['Νίκος', 'Παράδοση του release candidate', '10 Οκτ.', 'rc'],
+          ['Ελένη', 'Παράδοση των τελικών στιγμιότυπων οθόνης', '6 Οκτ.', 'shots'],
+          ['Ελένη', 'Αποστολή του ερωτηματολογίου της beta', 'Παρασκευή', 'survey'],
+          ['Μαρία', 'Ενημέρωση του οικονομικού τμήματος για τον προϋπολογισμό', 'Δευτέρα', 'finance']
+        ],
+        hint: 'Επιλέξτε μια εργασία για να δείτε πού ειπώθηκε.',
+        at: (who, ts) => `${who} στο ${ts}`,
+        quotes: ['«', '»']
+      },
+      email: {
+        subjectLabel: 'Θέμα',
+        subject: 'Εβδομαδιαία σύσκεψη προϊόντος: ημερομηνία κυκλοφορίας και προϋπολογισμός',
+        body: [
+          'Γεια σε όλους,',
+          'Κυκλοφορούμε την Τρίτη 14 Οκτωβρίου. Ο Νίκος θα έχει έτοιμο το release candidate έως τις 10 Οκτωβρίου, και η Ελένη χρειάζεται τα τελικά στιγμιότυπα οθόνης έως τις 6 Οκτωβρίου για τη σελίδα στο App Store.',
+          'Εγκρίναμε προς το παρόν 10.000 ευρώ για το marketing. Τον προϋπολογισμό για τους creators θα τον ξαναδούμε μετά την πρώτη εβδομάδα της κυκλοφορίας.',
+          'Η Ελένη στέλνει το ερωτηματολόγιο της beta την Παρασκευή, και εγώ θα ενημερώσω το οικονομικό τμήμα για την απόφαση του προϋπολογισμού τη Δευτέρα.',
+          'Ευχαριστώ,\nΜαρία'
+        ]
+      },
+      ask: [
+        ['q', 'Τι αποφασίσαμε για τον προϋπολογισμό;'],
+        ['a', 'Η Μαρία ενέκρινε 10.000 ευρώ προς το παρόν. Η Ελένη είχε ζητήσει 12.000, και ο προϋπολογισμός για τις συνεργασίες με creators θα επανεξεταστεί μετά την πρώτη εβδομάδα της κυκλοφορίας.'],
+        ['q', 'Πότε κυκλοφορούμε;'],
+        ['a', 'Την Τρίτη 14 Οκτωβρίου. Ο Νίκος θα έχει έτοιμο το release candidate έως τις 10 Οκτωβρίου.']
+      ]
     }
   };
 
@@ -3901,14 +4777,15 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
     const first = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
     if (/^zh-(hant|tw|hk|mo)/i.test(first)) return 'en';   // only Simplified Chinese is written
     const m = /^([a-z]{2})\b/i.exec(first);
-    return m && I18N[m[1].toLowerCase()] ? m[1].toLowerCase() : 'en';
+    const code = m && (m[1].toLowerCase() === 'iw' ? 'he' : m[1].toLowerCase());   // iw: the old code for Hebrew
+    return code && I18N[code] ? code : 'en';
   }
   let lang = pickLang();
 
   function applyCopy() {
     const t = I18N[lang];
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = lang === 'ar' || lang === 'he' ? 'rtl' : 'ltr';
     document.title = t['meta.title'];
     const md = $('meta[name="description"]');
     if (md) md.setAttribute('content', t['meta.desc']);

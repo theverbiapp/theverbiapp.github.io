@@ -62,8 +62,18 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; -webkit-hyphens: man
 :root:lang(ja) { --font: "Host Grotesk", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", Meiryo, ui-sans-serif, system-ui, sans-serif; }
 :root:lang(ko) { --font: "Host Grotesk", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif; }
 :root:lang(zh) { --font: "Host Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
-/* Tight tracking is a Latin habit: it breaks Arabic's joined letters and crowds CJK. */
-:root:is(:lang(ar), :lang(ja), :lang(ko), :lang(zh)) :is(h1, h2, h3, h4, p, summary, .headline, .headline-measure) { letter-spacing: 0; }
+/* W-2 (D-314). Host Grotesk has no Devanagari, Hebrew or Greek, so those letters fall through to the
+   system fonts after it (Latin words such as "Verbi" or "iPhone" keep Host Grotesk, as in Arabic).
+   It has no Vietnamese either: its Latin subsets lack U+1EA0-1EF1 (ạ, ế, ộ, ư…), so a Vietnamese word
+   would mix two fonts; Vietnamese pages skip it for a system font. */
+:root:lang(hi) { --font: "Host Grotesk", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+:root:lang(he) { --font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Hebrew", Arial, ui-sans-serif, system-ui, sans-serif; }
+:root:lang(el) { --font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", ui-sans-serif, system-ui, sans-serif; }
+:root:lang(vi) { --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif; }
+/* Tight tracking is a Latin habit: it breaks Arabic's joined letters and Devanagari's headline, and crowds CJK and Hebrew. */
+:root:is(:lang(ar), :lang(ja), :lang(ko), :lang(zh), :lang(hi), :lang(he)) :is(h1, h2, h3, h4, p, summary, .headline, .headline-measure) { letter-spacing: 0; }
+/* Devanagari's vowel signs reach above and below the line: tight display leading makes lines collide. */
+:root:lang(hi) :is(h1, h2, .headline, .headline-measure) { line-height: 1.3; }
 :lang(ja) :is(h1, h2, h3, p, li, dd, summary) { word-break: auto-phrase; line-break: strict; }
 :is(:lang(zh), :lang(ko)) :is(h1, h2, h3, p, li, dd, summary) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, p, li, dd, summary) { word-break: keep-all; overflow-wrap: break-word; }
@@ -81,7 +91,8 @@ a { color: var(--accent); text-underline-offset: .18em; text-decoration-thicknes
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
 .wordmark { font-size: var(--t-24); font-weight: 760; letter-spacing: -.035em; color: inherit; text-decoration: none; }
-.lang { display: flex; gap: 4px; }
+/* Twenty languages: on a narrow desktop window they wrap under each other instead of running off the page. */
+.lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .lang a {
   display: inline-grid; place-items: center;
   font: 600 var(--t-14)/1 var(--font); color: var(--on-stage-2); text-decoration: none;
@@ -94,7 +105,7 @@ a { color: var(--accent); text-underline-offset: .18em; text-decoration-thicknes
 /* Seven languages do not fit beside the wordmark on a phone: they wrap to a row of their own. */
 @media (max-width: 560px) {
   .nav { flex-wrap: wrap; row-gap: 4px; }
-  .lang { flex-wrap: wrap; gap: 2px; margin-inline-start: -10px; }
+  .lang { flex-wrap: wrap; justify-content: flex-start; gap: 2px; margin-inline-start: -10px; }
   .lang a { min-width: 40px; padding: 0 10px; }
 }
 
