@@ -1,0 +1,24 @@
+/* The founder portrait sits in the waveform, like the playhead in Verbi. */
+.wrap { --max: 1120px; }
+.intro { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 40px; max-width: none; padding-block: clamp(24px, 4vw, 56px) clamp(44px, 6vw, 80px); }
+.lede { margin-bottom: 0; max-width: 48ch; }
+.voice { display: grid; place-items: center; position: relative; isolation: isolate; margin: 0; }
+.voice svg { position: absolute; inset: 0; margin: auto; width: 100%; z-index: -1; color: #c3b2ff; }
+.portrait { width: clamp(168px, 19vw, 234px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 9px var(--stage); }
+.portrait img { max-width: none; width: 148%; height: auto; margin: -9% 0 0 -34%; }
+.story { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(36px, 7vw, 100px); padding-block: clamp(36px, 5vw, 72px); }
+.story h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 1rem; letter-spacing: -.025em; line-height: 1.12; }
+.story p { margin: 0 0 1em; }
+.story .role { color: var(--accent); font-weight: 650; margin-top: -.65rem; }
+.story address { display: flex; flex-wrap: wrap; gap: 0 1.5em; font-style: normal; font-weight: 600; }
+.story address a { display: inline-flex; align-items: center; min-height: 44px; }
+.stores { margin-top: 1.5em; }
+.foot { border-top: 1px solid var(--rule); }
+@media (max-width: 760px) {
+  .intro, .story { grid-template-columns: 1fr; gap: 32px; }
+  .intro { padding-block: 22px 32px; }
+  .intro h1 { font-size: clamp(2.35rem, 10vw, 3.5rem); }
+  .lede { margin-top: 14px; }
+  .voice { width: min(100%, 390px); margin-inline: auto; }
+  .portrait { width: 46%; }
+}

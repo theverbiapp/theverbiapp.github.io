@@ -19,6 +19,60 @@ Several unrelated language-learning apps are also called Verbi. This Verbi is th
 
 ---
 
+URL: https://theverbi.com/about/
+Language: en
+
+# About Verbi
+
+Verbi is an independent software startup founded in Türkiye in 2025. Our app turns recordings of lectures, meetings and interviews into searchable notes on iPhone and Android.
+
+## Mustafa Onur Ilgaz
+Founder & Developer
+
+Mustafa Onur Ilgaz is Verbi’s sole founder and developer. He decides what to build, develops the mobile apps and runs the services behind them. You can reach him directly at the address below.
+
+Onur has been building mobile apps since 2016. His work spans iOS engineering, mobile banking and leading an iOS team.
+
+https://www.linkedin.com/in/monurilgaz/
+onur@theverbi.com
+
+## Why Onur built Verbi
+
+Onur kept recording lectures and meetings, then rarely listened to them again. He would remember one detail and have no idea where to find it in an hour of audio. His first goal was to turn long lectures in Turkish into text he could search.
+
+Today, Verbi can transcribe speech in 39 languages. You can search for a phrase in the transcript and use speaker labels to see who said it. An AI summary brings the decisions and next steps together.
+
+Verbi is free to download. Pro and MAX subscriptions give people who record more often extra transcription time.
+
+---
+
+URL: https://theverbi.com/tr/hakkimizda/
+Language: tr
+
+# Verbi hakkında
+
+Verbi, 2025’te Türkiye’de kurulan bağımsız bir yazılım girişimi. iPhone ve Android uygulamamız ders, toplantı ve röportaj kayıtlarını içinde arama yapabileceğiniz notlara dönüştürüyor.
+
+## Mustafa Onur Ilgaz
+Kurucu ve geliştirici
+
+Mustafa Onur Ilgaz, Verbi’nin tek kurucusu ve geliştiricisi. Hangi özelliklerin ekleneceğine karar veriyor, mobil uygulamaları geliştiriyor ve arka planda çalışan servisleri yönetiyor. Aşağıdaki adresten doğrudan Onur’a ulaşabilirsiniz.
+
+Onur, 2016’dan beri mobil uygulamalar geliştiriyor. Mobil bankacılık uygulamalarında iOS geliştiricisi olarak çalıştı ve bir iOS ekibine liderlik etti.
+
+https://www.linkedin.com/in/monurilgaz/
+onur@theverbi.com
+
+## Verbi nasıl başladı?
+
+Onur dersleri ve toplantıları kaydediyor ama bu kayıtları nadiren tekrar dinliyordu. Aklında kalan bir cümleyi bir saatlik kaydın neresinde arayacağını bilmiyordu. Verbi’yi geliştirirken ilk olarak uzun Türkçe ders kayıtlarını yazıya dökmeye odaklandı.
+
+Bugün Verbi, konuşmaları 39 dilde yazıya döküyor. Metinde bir cümleyi arayabilir, konuşmacı etiketlerinden kimin söylediğini görebilirsiniz. Yapay zekâ özeti de kararları ve yapılacak işleri bir araya getiriyor.
+
+Verbi’yi ücretsiz indirebilirsiniz. Daha sık kayıt alanlar Pro ve MAX abonelikleriyle ek transkripsiyon süresi alabilir.
+
+---
+
 URL: https://theverbi.com/
 Language: en
 

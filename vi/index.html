@@ -109,19 +109,35 @@
   "@id": "https://theverbi.com/#organization",
   "name": "Verbi",
   "url": "https://theverbi.com",
+  "email": "onur@theverbi.com",
+  "foundingDate": "2025",
+  "foundingLocation": {
+    "@type": "Country",
+    "name": "Türkiye"
+  },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://theverbi.com/about/#founder",
+    "url": "https://theverbi.com/about/#founder",
+    "name": "Mustafa Onur Ilgaz",
+    "jobTitle": "Founder & Developer",
+    "image": "https://theverbi.com/assets/mustafa-onur-ilgaz.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/monurilgaz/"
+    ]
+  },
+  "sameAs": [
+    "https://apps.apple.com/app/verbi/id6752242891",
+    "https://play.google.com/store/apps/details?id=com.monurilgaz.verbi",
+    "https://www.instagram.com/verbi.app/"
+  ],
   "logo": {
     "@type": "ImageObject",
     "url": "https://theverbi.com/assets/icon-512.webp",
     "width": 520,
     "height": 520
   },
-  "email": "theverbiapp@gmail.com",
-  "description": "Ứng dụng ghi âm và ghi chú bằng AI cho cuộc họp, bài giảng và phỏng vấn, trên iPhone và Android, chép lời cả tiếng Việt. Không phải ứng dụng học ngoại ngữ.",
-  "sameAs": [
-    "https://apps.apple.com/app/verbi/id6752242891",
-    "https://play.google.com/store/apps/details?id=com.monurilgaz.verbi",
-    "https://www.instagram.com/verbi.app/"
-  ]
+  "description": "Ứng dụng ghi âm và ghi chú bằng AI cho cuộc họp, bài giảng và phỏng vấn, trên iPhone và Android, chép lời cả tiếng Việt. Không phải ứng dụng học ngoại ngữ."
 }
 </script>
 <script type="application/ld+json">
@@ -1038,10 +1054,11 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
   <div class="wrap foot-inner">
     <span>© 2026 Verbi</span>
     <nav data-i18n-aria="foot.label" aria-label="Pháp lý và liên hệ">
+      <a href="/about/" data-i18n="foot.company" data-i18n-href="foot.company.href">Giới thiệu về Verbi</a>
       <a href="/vi/tro-giup/" data-i18n="foot.help" data-i18n-href="foot.help.href">Trợ giúp</a>
       <a href="https://theverbi.com/privacy-policy/" rel="noopener" data-i18n="foot.privacy">Chính sách quyền riêng tư</a>
       <a href="https://theverbi.com/terms-of-service/" rel="noopener" data-i18n="foot.terms">Điều khoản dịch vụ</a>
-      <span><span data-i18n="foot.contact">Liên hệ</span>: <a href="mailto:theverbiapp@gmail.com">theverbiapp@gmail.com</a></span>
+      <span><span data-i18n="foot.contact">Liên hệ</span>: <a href="mailto:onur@theverbi.com">onur@theverbi.com</a></span>
     </nav>
   </div>
 </footer>
@@ -1188,6 +1205,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro and MAX are subscriptions (weekly, monthly or yearly), and extra hours are a one-time purchase for subscribers. Plan hours reset every week on weekly plans and every month on monthly and yearly plans, and don’t carry over. The app shows the price in your currency before you subscribe.',
       'cta.title': 'Record your next meeting with Verbi.',
       'foot.label': 'Legal and contact',
+      'foot.company': 'About Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Help',
       'foot.help.href': '/help/',
       'foot.privacy': 'Privacy Policy',
@@ -1314,6 +1333,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro ve MAX aboneliktir (haftalık, aylık ya da yıllık); ek saat, abonelere tek seferlik satın alma olarak sunulur. Plan saatleri haftalık planlarda her hafta, aylık ve yıllık planlarda her ay yenilenir, devretmez. Uygulama, abone olmadan önce fiyatı kendi para biriminizde gösterir.',
       'cta.title': 'Bir sonraki toplantınızı Verbi ile kaydedin.',
       'foot.label': 'Yasal bilgiler ve iletişim',
+      'foot.company': 'Verbi hakkında',
+      'foot.company.href': '/tr/hakkimizda/',
       'foot.help': 'Yardım',
       'foot.help.href': '/tr/yardim/',
       'foot.privacy': 'Gizlilik Politikası',
@@ -1440,6 +1461,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro und MAX sind Abos (wöchentlich, monatlich oder jährlich); Zusatzstunden kaufen Abonnenten einmalig. Bei Wochenplänen werden die Stunden jede Woche zurückgesetzt, bei Monats- und Jahresplänen jeden Monat; sie werden nicht übertragen. Die App zeigt dir den Preis in deiner Währung, bevor du abschließt.',
       'cta.title': 'Nimm dein nächstes Meeting mit Verbi auf.',
       'foot.label': 'Rechtliches und Kontakt',
+      'foot.company': 'Über Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Hilfe',
       'foot.help.href': '/de/hilfe/',
       'foot.privacy': 'Datenschutzerklärung',
@@ -1566,6 +1589,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'O Pro e o MAX são assinaturas (semanais, mensais ou anuais), e as horas adicionais são uma compra única para assinantes. As horas do plano renovam toda semana nos planos semanais e todo mês nos planos mensais e anuais, e não acumulam. O app mostra o preço na sua moeda antes de você assinar.',
       'cta.title': 'Grave sua próxima reunião com o Verbi.',
       'foot.label': 'Informações legais e contato',
+      'foot.company': 'Sobre a Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Ajuda',
       'foot.help.href': '/pt/ajuda/',
       'foot.privacy': 'Política de Privacidade',
@@ -1692,6 +1717,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro y MAX son suscripciones (semanales, mensuales o anuales), y las horas extra son una compra única para suscriptores. Las horas del plan se reinician cada semana en los planes semanales y cada mes en los mensuales y anuales, y no se acumulan. La app te muestra el precio en tu moneda antes de suscribirte.',
       'cta.title': 'Graba tu próxima reunión con Verbi.',
       'foot.label': 'Legal y contacto',
+      'foot.company': 'Acerca de Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Ayuda',
       'foot.help.href': '/es/ayuda/',
       'foot.privacy': 'Política de privacidad',
@@ -1818,6 +1845,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro et MAX sont des abonnements (hebdomadaires, mensuels ou annuels), et les heures supplémentaires sont un achat unique réservé aux abonnés. Les heures de l’offre sont remises à zéro chaque semaine avec les offres hebdomadaires et chaque mois avec les offres mensuelles et annuelles, et ne sont pas reportées. L’app affiche le prix dans votre devise avant que vous ne vous abonniez.',
       'cta.title': 'Enregistrez votre prochaine réunion avec Verbi.',
       'foot.label': 'Mentions légales et contact',
+      'foot.company': 'À propos de Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Aide',
       'foot.help.href': '/fr/aide/',
       'foot.privacy': 'Politique de confidentialité',
@@ -1944,6 +1973,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro e MAX sono abbonamenti (settimanali, mensili o annuali), e le ore extra sono un acquisto una tantum per gli abbonati. Le ore del piano si azzerano ogni settimana nei piani settimanali e ogni mese in quelli mensili e annuali, e non si accumulano. Prima che ti abboni, l’app ti mostra il prezzo nella tua valuta.',
       'cta.title': 'Registra la tua prossima riunione con Verbi.',
       'foot.label': 'Note legali e contatti',
+      'foot.company': 'Informazioni su Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Assistenza',
       'foot.help.href': '/it/assistenza/',
       'foot.privacy': 'Informativa sulla privacy',
@@ -2070,6 +2101,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro и MAX оформляются по подписке (на неделю, месяц или год), а дополнительные часы подписчики покупают один раз. Часы тарифа обновляются каждую неделю при недельной подписке и каждый месяц при месячной и годовой и не переносятся. Перед оформлением подписки приложение покажет стоимость в вашей валюте.',
       'cta.title': 'Запишите следующую встречу в Verbi.',
       'foot.label': 'Правовая информация и контакты',
+      'foot.company': 'О Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Справка',
       'foot.help.href': '/ru/help/',
       'foot.privacy': 'Политика конфиденциальности',
@@ -2196,6 +2229,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro وMAX اشتراكان (أسبوعي أو شهري أو سنوي)، والساعات الإضافية شراء لمرة واحدة للمشتركين. تتجدد ساعات الباقة كل أسبوع في الباقات الأسبوعية وكل شهر في الباقات الشهرية والسنوية، ولا تُرحَّل. يعرض لك التطبيق السعر بعملتك قبل الاشتراك.',
       'cta.title': 'سجّل اجتماعك القادم مع Verbi.',
       'foot.label': 'الجوانب القانونية والتواصل',
+      'foot.company': 'عن Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'المساعدة',
       'foot.help.href': '/ar/help/',
       'foot.privacy': 'سياسة الخصوصية',
@@ -2322,6 +2357,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'ProとMAXはサブスクリプション（週・月・年）で、追加の時間は購読者向けの1回限りの購入です。プランの時間は、週額プランでは毎週、月額・年額プランでは毎月リセットされ、繰り越されません。購読する前に、アプリがお使いの通貨で価格を表示します。',
       'cta.title': '次の会議は、Verbiで録音しましょう。',
       'foot.label': '法的情報とお問い合わせ',
+      'foot.company': 'Verbi について',
+      'foot.company.href': '/about/',
       'foot.help': 'ヘルプ',
       'foot.help.href': '/ja/help/',
       'foot.privacy': 'プライバシーポリシー',
@@ -2448,6 +2485,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro와 MAX는 구독(주간, 월간, 연간)이며, 추가 시간은 구독자를 위한 1회 구매입니다. 플랜 시간은 주간 플랜에서는 매주, 월간·연간 플랜에서는 매달 초기화되며 이월되지 않습니다. 구독하기 전에 앱이 내 통화로 가격을 보여 줍니다.',
       'cta.title': '다음 회의는 Verbi로 녹음하세요.',
       'foot.label': '법적 고지 및 문의',
+      'foot.company': 'Verbi 소개',
+      'foot.company.href': '/about/',
       'foot.help': '도움말',
       'foot.help.href': '/ko/help/',
       'foot.privacy': '개인정보 처리방침',
@@ -2574,6 +2613,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro 和 MAX 为订阅（每周、每月或每年），额外时长是面向订阅用户的一次性购买。套餐时长在每周套餐中每周重置，在每月和每年套餐中每月重置，不会累计到下一期。订阅前，App 会以你所在地区的货币显示价格。',
       'cta.title': '下一场会议，用 Verbi 来录。',
       'foot.label': '法律信息与联系方式',
+      'foot.company': '关于 Verbi',
+      'foot.company.href': '/about/',
       'foot.help': '帮助',
       'foot.help.href': '/zh/help/',
       'foot.privacy': '隐私政策',
@@ -2700,6 +2741,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro dan MAX adalah langganan (mingguan, bulanan, atau tahunan), dan jam ekstra adalah pembelian satu kali untuk pelanggan. Jam paket direset setiap minggu pada paket mingguan dan setiap bulan pada paket bulanan dan tahunan, serta tidak terbawa ke periode berikutnya. Aplikasi menampilkan harga dalam mata uang Anda sebelum Anda berlangganan.',
       'cta.title': 'Rekam rapat berikutnya dengan Verbi.',
       'foot.label': 'Hukum dan kontak',
+      'foot.company': 'Tentang Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Bantuan',
       'foot.help.href': '/id/bantuan/',
       'foot.privacy': 'Kebijakan Privasi',
@@ -2826,6 +2869,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro en MAX zijn abonnementen (wekelijks, maandelijks of jaarlijks), en extra uren zijn een eenmalige aankoop voor abonnees. De uren van je abonnement worden bij wekelijkse abonnementen elke week en bij maandelijkse en jaarlijkse abonnementen elke maand gereset, en worden niet meegenomen. De app toont de prijs in jouw valuta voordat je je abonneert.',
       'cta.title': 'Neem je volgende vergadering op met Verbi.',
       'foot.label': 'Juridisch en contact',
+      'foot.company': 'Over Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Hulp',
       'foot.help.href': '/nl/hulp/',
       'foot.privacy': 'Privacybeleid',
@@ -2952,6 +2997,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro i MAX to subskrypcje (tygodniowe, miesięczne lub roczne), a dodatkowe godziny to jednorazowy zakup dla subskrybentów. Godziny planu odnawiają się co tydzień w planach tygodniowych i co miesiąc w planach miesięcznych i rocznych oraz nie przechodzą na kolejny okres. Aplikacja pokazuje cenę w Twojej walucie przed zakupem subskrypcji.',
       'cta.title': 'Nagraj następne spotkanie z Verbi.',
       'foot.label': 'Informacje prawne i kontakt',
+      'foot.company': 'O Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Pomoc',
       'foot.help.href': '/pl/pomoc/',
       'foot.privacy': 'Polityka prywatności',
@@ -3078,6 +3125,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro और MAX सदस्यताएँ हैं (साप्ताहिक, मासिक या वार्षिक), और अतिरिक्त घंटे सदस्यों के लिए एक बार की ख़रीदारी हैं। प्लान के घंटे साप्ताहिक प्लान में हर हफ़्ते और मासिक व वार्षिक प्लान में हर महीने रीसेट होते हैं, और आगे नहीं जुड़ते। सदस्यता लेने से पहले ऐप क़ीमत आपकी मुद्रा में दिखाता है।',
       'cta.title': 'अपनी अगली मीटिंग Verbi से रिकॉर्ड करें।',
       'foot.label': 'क़ानूनी जानकारी और संपर्क',
+      'foot.company': 'Verbi के बारे में',
+      'foot.company.href': '/about/',
       'foot.help': 'सहायता',
       'foot.help.href': '/hi/help/',
       'foot.privacy': 'निजता नीति',
@@ -3195,6 +3244,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro och MAX är prenumerationer (vecka, månad eller år), och extra timmar är ett engångsköp för prenumeranter. Planens timmar nollställs varje vecka med veckoplaner och varje månad med månads- och årsplaner, och förs inte över. Appen visar priset i din valuta innan du prenumererar.',
       'cta.title': 'Spela in ditt nästa möte med Verbi.',
       'foot.label': 'Juridik och kontakt',
+      'foot.company': 'Om Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Hjälp',
       'foot.help.href': '/sv/hjalp/',
       'foot.privacy': 'Integritetspolicy',
@@ -3312,6 +3363,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro và MAX là gói đăng ký (hằng tuần, hằng tháng hoặc hằng năm), còn giờ mua thêm là giao dịch mua một lần dành cho người đăng ký. Số giờ của gói được làm mới mỗi tuần với gói hằng tuần và mỗi tháng với gói hằng tháng và hằng năm, và không được chuyển sang kỳ sau. Ứng dụng hiển thị giá bằng đơn vị tiền tệ của bạn trước khi bạn đăng ký.',
       'cta.title': 'Ghi âm cuộc họp tiếp theo với Verbi.',
       'foot.label': 'Pháp lý và liên hệ',
+      'foot.company': 'Giới thiệu về Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Trợ giúp',
       'foot.help.href': '/vi/tro-giup/',
       'foot.privacy': 'Chính sách quyền riêng tư',
@@ -3429,6 +3482,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Pro ו-MAX הן מינויים (שבועיים, חודשיים או שנתיים), ושעות נוספות הן רכישה חד־פעמית למנויים. שעות התוכנית מתאפסות כל שבוע בתוכניות שבועיות וכל חודש בתוכניות חודשיות ושנתיות, ולא עוברות הלאה. האפליקציה מציגה את המחיר במטבע שלכם לפני שנרשמים למינוי.',
       'cta.title': 'הקליטו את הפגישה הבאה שלכם עם Verbi.',
       'foot.label': 'מידע משפטי ויצירת קשר',
+      'foot.company': 'על Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'עזרה',
       'foot.help.href': '/he/help/',
       'foot.privacy': 'מדיניות פרטיות',
@@ -3546,6 +3601,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'plans.fine': 'Το Pro και το MAX είναι συνδρομές (εβδομαδιαίες, μηνιαίες ή ετήσιες), και οι επιπλέον ώρες είναι εφάπαξ αγορά για συνδρομητές. Οι ώρες του προγράμματος ανανεώνονται κάθε εβδομάδα στα εβδομαδιαία προγράμματα και κάθε μήνα στα μηνιαία και ετήσια, και δεν μεταφέρονται. Η εφαρμογή δείχνει την τιμή στο νόμισμά σας πριν εγγραφείτε.',
       'cta.title': 'Ηχογραφήστε την επόμενη σύσκεψή σας με το Verbi.',
       'foot.label': 'Νομικά και επικοινωνία',
+      'foot.company': 'Σχετικά με το Verbi',
+      'foot.company.href': '/about/',
       'foot.help': 'Βοήθεια',
       'foot.help.href': '/el/help/',
       'foot.privacy': 'Πολιτική απορρήτου',

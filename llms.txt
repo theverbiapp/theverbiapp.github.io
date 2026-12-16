@@ -17,6 +17,9 @@ Several unrelated language-learning apps are also called Verbi. This Verbi is th
 - Study pack (Pro; from iOS version 1.6.0 and Android version 1.4.0; switched on remotely, so it may not be in every app yet): the Study tab of a recording turns its transcript into flashcards and a multiple-choice quiz. Creating a pack needs a connection; studying works offline, and the pack is stored on the phone with the recording. Cards and questions are written by AI, and each one quotes a passage from the recording.
 - Verbi does not join video calls as a bot; it records through the phone’s microphone.
 
+- [About Verbi](https://theverbi.com/about/): Meet Mustafa Onur Ilgaz, the founder and developer of Verbi, an independent voice recording and transcription app for iPhone and Android.
+- [Verbi hakkında](https://theverbi.com/tr/hakkimizda/): iPhone ve Android için ses kaydı ve transkripsiyon uygulaması Verbi’nin kurucusu ve geliştiricisi Mustafa Onur Ilgaz ile tanışın.
+
 ## Home pages
 
 - [Verbi (English)](https://theverbi.com/): Verbi records meetings, lectures and interviews, writes them down in 39 languages and gives you a summary with a to-do list.
@@ -203,4 +206,4 @@ Facts about other apps come only from their own official pages, each linked on t
 - [Full text of these pages](https://theverbi.com/llms-full.txt)
 - [Privacy Policy](https://theverbi.com/privacy-policy/)
 - [Terms of Service](https://theverbi.com/terms-of-service/)
-- Contact: theverbiapp@gmail.com
+- Contact: onur@theverbi.com
