@@ -12,7 +12,7 @@ Several unrelated language-learning apps are also called Verbi. This Verbi is th
 - Summaries: eleven templates, for a plain summary with no fixed sections (the default until the user picks another, changed under Settings → Summary → Default summary template), general meeting, 1:1 meeting, daily meeting, weekly meeting, lesson notes, doctor’s visit, idea capture, action items, email draft and blog post. Summaries contain only what was said; owners and due dates appear only when someone stated them; suggestions are kept apart from decisions. A summary appears on screen while it is being written. Under a finished summary, one tap has it rewritten shorter, in more detail or with another template, the text can be edited by hand, and a thumbs up or thumbs down rates it.
 - Also: chat with a transcript (Pro), translation into the 20 interface languages (Pro), custom vocabulary, speaker detection with names (Pro), meeting reminders from the calendar, search, copying the text, sharing and export as TXT, PDF, DOCX (Word) or SRT subtitles (Pro), and a notification when a transcription finishes in the background (Android, and iPhone with iOS 26 or later; on older iOS versions the upload continues in the background and the transcription is ready when the app is reopened).
 - Free plan: 60 minutes a month for recordings and imports, recordings kept for 15 days and then deleted, live transcription (basic on iPhone), 3 AI summaries every calendar month (renewed on the 1st; written automatically with the default template, or on request with a template the user picks), and copying the text. On iPhone, a recording stops when the free minutes run out. The app shows any free-plan limit on video-link imports.
-- Verbi Pro and MAX (optional subscriptions, price shown in the app): Pro includes 5 hours of transcription a week or 20 hours a month, MAX twice that (10 hours a week or 40 hours a month); plan hours reset every week on weekly plans and every month on monthly and yearly plans, and do not carry over. Both include an automatic AI summary for every transcript with no monthly limit, speaker detection, translation, chat with the transcript, sharing and export (TXT, PDF, DOCX, SRT, audio), high-quality live transcription on iPhone, and recordings kept past 15 days. Extra hours: packs of 5 or 15 hours for subscribers, which never expire.
+- Verbi Pro and MAX (optional subscriptions, price shown in the app): Pro includes 5 hours of transcription a week or 20 hours a month, MAX twice that (10 hours a week or 40 hours a month); plan hours reset every week on weekly plans and every month on monthly and yearly plans, and do not carry over. Both include AI summaries on request with no monthly limit and an optional automatic summary setting, speaker detection, translation, chat with the transcript, sharing and export (TXT, PDF, DOCX, SRT, audio), high-quality live transcription on iPhone, and recordings kept past 15 days. Extra hours: packs of 5 or 15 hours for subscribers, which never expire.
 - Privacy: no account and no cloud sync; recordings and transcripts are stored on the phone. For transcription, audio is sent to our speech-to-text providers, usually through Verbi’s server; summaries, chat and translation send the transcript text to a third-party AI provider. Usage analytics (Firebase) never include recordings or transcripts and can be turned off in Settings. Details: https://theverbi.com/privacy-policy/
 - Study pack (Pro; from iOS version 1.6.0 and Android version 1.4.0; switched on remotely, so it may not be in every app yet): the Study tab of a recording turns its transcript into flashcards and a multiple-choice quiz. Creating a pack needs a connection; studying works offline, and the pack is stored on the phone with the recording. Cards and questions are written by AI, and each one quotes a passage from the recording.
 - Verbi does not join video calls as a bot; it records through the phone’s microphone.
@@ -1215,11 +1215,17 @@ MAX: 40 ώρες μεταγραφής τον μήνα (10 την εβδομάδ�
 
 URL: https://theverbi.com/voice-to-text/
 Language: en
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
-# Turn a voice recording into text
+# How to record, transcribe and summarize a voice memo
 
-Verbi is a voice to text app for iPhone and Android: record in the app or import an audio file, and Verbi turns the speech into clean, punctuated text in any of 39 languages. It’s free to start, with 60 minutes of transcription every month, and you can search and copy the text, or export it as TXT or PDF with Pro.
+Verbi is a voice recorder for iPhone and Android that transcribes speech in 39 languages and can summarize the recording. Record in the app, import an audio file or share a voice memo. The free plan includes 60 minutes of transcription and 3 AI summaries each month.
+
+## Can I turn an iPhone voice memo into a summary?
+
+Yes. Select a recording in Voice Memos and share it to Verbi. Open Verbi to start the import. You can also [import a saved audio file](/help/transcribe-audio-file/) on either phone.
+
+For the main points, choose Plain Summary. For a class, choose Lesson Notes. Tap Generate Summary if a summary is not already there. [Changing the template](/help/summary-templates/) after generation can use another free summary.
 
 ## How do I turn a voice recording into text?
 
@@ -1248,7 +1254,7 @@ Verbi is a voice to text app for iPhone and Android: record in the app or import
 
 Verbi is free to download. The free plan gives you 60 minutes of transcription a month, live transcription (basic on iPhone) and 3 AI summaries a month. Recordings are kept for 15 days, so copy the text you want to keep, or go Pro to export TXT or PDF and keep everything. Imported files count toward the same 60 minutes.
 
-Verbi Pro adds hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), an AI summary for every transcript, speaker detection, translation, chat with the transcript, export, high-quality live transcription on iPhone and recordings kept past 15 days. The app shows the price in your currency before you subscribe.
+Verbi Pro adds hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), AI summaries without a monthly limit, speaker detection, translation, chat with the transcript, export, high-quality live transcription on iPhone and recordings kept past 15 days. The app shows the price in your currency before you subscribe.
 
 Recordings and transcripts are stored on your phone. To transcribe, the audio is sent to our speech-to-text providers, usually through our server, and summaries and chat send the transcript text to a third-party AI provider. The [privacy policy](https://theverbi.com/privacy-policy/) lists what is sent and where.
 
@@ -1392,22 +1398,30 @@ Auf deinem Handy; Verbi hat kein Konto und keine Cloud-Synchronisierung. Zum Tra
 
 URL: https://theverbi.com/pt/transcrever-audio-em-texto/
 Language: pt
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
-# Transcrever áudio em texto no celular
+# Como gravar, transcrever e resumir um áudio no celular
 
-O Verbi é um app para iPhone e Android que transforma gravações de áudio em texto: grave no app, importe um arquivo ou compartilhe um áudio do WhatsApp, e o Verbi transcreve a fala em português, ou em qualquer um dos 39 idiomas, com a pontuação no lugar. Você começa grátis, com 60 minutos de transcrição por mês, e pode buscar e copiar o texto, ou exportá-lo em TXT ou PDF no Pro.
+O Verbi é um gravador de voz para iPhone e Android que transcreve entrevistas, aulas e reuniões em português e gera resumos com IA. Você pode gravar no app ou importar um áudio. O plano grátis inclui 60 minutos de transcrição e 3 resumos por mês.
+
+## Como receber o resumo em português do Brasil?
+
+1. Em Ajustes, abra Idioma e escolha Português (Brasil). O resumo segue o idioma do app. A transcrição segue o idioma falado.
+2. Grave a conversa ou use [Importar arquivo](/pt/ajuda/transcrever-arquivo-de-audio/). Quando a transcrição ficar pronta, abra Resumo.
+3. Escolha Resumo simples para os pontos principais ou Lista de tarefas para os próximos passos. Se ainda não houver resumo, toque em Gerar resumo.
+
+Alterar o modelo depois que o resumo estiver pronto pode usar outro resumo do mês. [Veja como escolher o modelo padrão](/pt/ajuda/modelos-de-resumo/).
 
 ## Qual app transforma áudio em texto no iPhone?
 
-O Verbi transcreve gravações em português e coloca a pontuação no lugar. Ele funciona no iPhone e no Android, com áudios gravados no próprio app, arquivos importados e mensagens de voz compartilhadas de outros apps, como o WhatsApp e o Telegram. A partir da versão 1.4.0 no iPhone e 1.2.0 no Android, o app também está em português ([veja os idiomas do app](/pt/ajuda/idiomas/)). A transcrição sai no idioma em que se falou, então fala em português vira texto em português; os resumos, os títulos e as respostas do chat saem no idioma do app, em português com o app em português. Para comparar a transcrição que já vem no iPhone com outros apps, veja [apps para transcrever áudio em português](/pt/apps-para-transcrever-audio-em-portugues/).
+O Verbi transcreve em 39 idiomas, incluindo o português. Também aceita mensagens de voz compartilhadas do WhatsApp e do Telegram. Para comparar com o Gravador do iPhone, veja [apps para transcrever áudio em português](/pt/apps-para-transcrever-audio-em-portugues/).
 
 ## Como transformar uma gravação de áudio em texto?
 
 1. Baixe o Verbi na App Store ou no Google Play e abra o app. Para começar, você não precisa de assinatura. Com o celular em português, o app abre em português a partir da versão 1.4.0 no iPhone e 1.2.0 no Android; se não abrir, escolha Português (Brasil) em Ajustes → Idioma.
-2. Para gravar algo novo, toque em Record & Transcribe (gravar e transcrever). Se quiser ver as palavras aparecendo enquanto fala, escolha Live Transcription (transcrição ao vivo).
-3. Para um áudio que você já tem, toque em Upload File (enviar arquivo) ou compartilhe o áudio com o Verbi a partir do app onde ele está.
-4. Escolha Português como idioma da transcrição ou deixe em Auto-detect (detecção automática) para o Verbi descobrir sozinho.
+2. Para gravar algo novo, toque em Gravar e transcrever. Se quiser ver as palavras aparecendo enquanto fala, escolha Transcrição ao vivo.
+3. Para um áudio que você já tem, toque em Importar arquivo ou compartilhe o áudio com o Verbi a partir do app onde ele está.
+4. Escolha Português como idioma da transcrição ou deixe em Detecção automática para o Verbi descobrir sozinho.
 5. Quando o texto ficar pronto, leia, busque ou copie; no Pro, também dá para exportar em TXT ou PDF. No Android e no iPhone com iOS 26 ou posterior, você pode sair do app enquanto uma gravação longa é transcrita e recebe uma notificação quando terminar; em versões anteriores do iOS, o envio continua em segundo plano e a transcrição está pronta quando você abre o app de novo.
 
 ## Dá para transcrever e resumir áudios longos do WhatsApp?
@@ -1428,14 +1442,14 @@ Com o texto pronto, o Verbi pode resumir o áudio: você escolhe o modelo, o pla
 
 - Grave perto de quem está falando. Um celular na sua frente ouve muito melhor do que um do outro lado da sala.
 - Diminua o barulho de fundo: fique longe de ventilador, trânsito e música.
-- Ensine palavras incomuns ao Verbi. Antes de gravar, adicione nomes, marcas e siglas em Custom Vocabulary (vocabulário personalizado), nos ajustes do app (Settings); a lista vale para as novas gravações.
+- Ensine palavras incomuns ao Verbi. Antes de gravar, adicione nomes, marcas e siglas em Vocabulário personalizado, em Ajustes; a lista vale para as novas gravações.
 - Se você sabe o idioma, escolha-o. A detecção automática existe para quando você não sabe.
 
 ## Existe app gratuito para transcrever áudio?
 
 O Verbi é grátis para baixar. O plano grátis dá 60 minutos de transcrição por mês, transcrição ao vivo (básica no iPhone) e 3 resumos de IA por mês. As gravações ficam guardadas por 15 dias: copie o texto, ou passe para o Pro para exportar em TXT ou PDF e guardar tudo. Arquivos importados contam nos mesmos 60 minutos.
 
-O Verbi Pro oferece horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), um resumo de IA para cada transcrição, identificação de quem fala, tradução, chat com a transcrição, exportação em TXT ou PDF, transcrição ao vivo de alta qualidade no iPhone e gravações mantidas além de 15 dias. O app mostra o preço na sua moeda antes de você assinar.
+O Verbi Pro oferece horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), resumos de IA sem limite mensal, identificação de quem fala, tradução, chat com a transcrição, exportação em TXT ou PDF, transcrição ao vivo de alta qualidade no iPhone e gravações mantidas além de 15 dias. O app mostra o preço na sua moeda antes de você assinar.
 
 Gravações e transcrições ficam salvas no seu celular. Para transcrever, o áudio é enviado aos nossos provedores de reconhecimento de fala, geralmente pelo nosso servidor, e resumos e chat enviam o texto da transcrição para um provedor de IA terceirizado. A política de privacidade do Verbi, em inglês, detalha o que é enviado e para onde.
 
@@ -2433,15 +2447,31 @@ Last updated: 2026-11-29
 
 URL: https://theverbi.com/lecture-recorder-transcription/
 Language: en
-Last updated: 2026-11-19
+Last updated: 2026-12-17
 
-# Lecture recorder app: record, transcribe and summarize your classes
+# Turn a lecture recording into study notes
 
-Verbi Lecture Recorder & Notes is a lecture recorder app for iPhone and Android. Record the whole class on your phone, or import a recording you already have, and Verbi writes the full transcript in any of 39 languages, then turns it into lesson notes that stick to what the lecturer said. It’s free to start, with 60 minutes of transcription every month.
+Verbi is a lecture recorder for iPhone and Android. Record a college class or import an audio file you already have. It transcribes speech in 39 languages. Choose Lesson Notes to organize the lecturer’s explanations, worked examples and assignments. The free plan includes 60 minutes of transcription and 3 AI summaries per month.
+
+## Can I turn a voice memo into lecture notes on iPhone?
+
+Yes. Share the recording from Voice Memos to Verbi, then open Verbi. For a recording in Files or on Android, tap Upload File. Open Summary and choose [Lesson Notes](/help/summary-templates/) before generating your notes.
+
+If you plan to record several classes, set Lesson Notes as your default in Settings under Summary. Changing the template after a summary is ready can use another free summary.
+
+## What would a set of lecture notes look like?
+
+Here is an example written for this guide. Imagine a lecturer says, “With an odd number of values, the median is the middle one after you sort them. Take 9, 2 and 4. Put them in order and you get 2, 4, 9, so the median is 4. For Thursday, try five numbers.”
+
+- Definition — The median is the middle value in a sorted list with an odd number of entries.
+- Worked example — Sort 9, 2 and 4 into 2, 4, 9. The middle value is 4.
+- Assignment — Try five numbers by Thursday.
+
+Use the transcript to check the wording of an assignment. Replay the passage to verify dates and formulas, especially when the lecturer refers to a slide.
 
 ## What does the Verbi lecture recorder app do?
 
-- Records the whole class. Verbi has no maximum recording length, and it keeps recording with the screen locked, on iPhone and Android.
+- Keeps recording with the screen locked on iPhone and Android. Check your remaining minutes before class. A free iPhone recording stops when they run out.
 - Imports a lecture you already have: an audio or video file, a recording shared from another app, or a YouTube link.
 - Transcribes it from the first minute to the last, in any of 39 languages, with automatic language detection.
 - Turns the transcript into lesson notes with the Lesson Notes template, keeping to what was taught.
@@ -2465,7 +2495,7 @@ Verbi Lecture Recorder & Notes is a lecture recorder app for iPhone and Android.
 ## How do I get lecture notes from an audio recording?
 
 1. Open the recording and go to its Summary tab.
-2. Tap the template button, choose Lesson Notes and tap Generate Summary. Pro writes a summary on its own after every transcript, with your default template.
+2. If a summary is not already there, tap the template button, choose Lesson Notes and tap Generate Summary. Pro users can turn on automatic summaries in Settings.
 3. On the free plan, you get 3 AI summaries a month.
 4. With Pro, ask the lecture what you missed, such as “What did she say about the exam?”, and export your notes as PDF or TXT. On the free plan, copy the text.
 
@@ -2489,7 +2519,7 @@ Verbi Lecture Recorder & Notes is a lecture recorder app for iPhone and Android.
 
 Yes. The free plan includes 60 minutes of transcription a month, live transcription (basic on iPhone), recordings kept for 15 days and 3 AI summaries a month. That’s enough to try Verbi in one class, though a lecture longer than an hour uses up the month’s free minutes on its own, and on iPhone the recording stops when they run out.
 
-For a full term, with lesson notes after every class, Verbi Pro gives you hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), an AI summary for every transcript, speaker detection, translation, chat with the transcript, export, high-quality live transcription on iPhone and recordings kept past 15 days. The app shows the price in your currency before you subscribe.
+For a full term, with lesson notes after every class, Verbi Pro gives you hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), AI summaries without a monthly limit, speaker detection, translation, chat with the transcript, export, high-quality live transcription on iPhone and recordings kept past 15 days. The app shows the price in your currency before you subscribe.
 
 Recordings and transcripts are stored on your phone; Verbi has no account and no cloud sync. The [privacy policy](https://theverbi.com/privacy-policy/) explains what is sent for transcription and summaries.
 
@@ -2631,19 +2661,23 @@ Ja. Verbi transkribiert 39 Sprachen, und mit Pro kannst du das Transkript ins De
 
 URL: https://theverbi.com/pt/gravar-aula-e-transcrever/
 Language: pt
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
-# Gravar aula e transcrever no celular
+# Como transformar uma aula gravada em notas de estudo
 
-O Verbi é um app para iPhone e Android que grava a aula e escreve a transcrição por você: grave a aula da faculdade no celular, e o Verbi transcreve tudo em português, ou em qualquer um dos 39 idiomas, e transforma o texto em notas de aula que se atêm ao que o professor disse (as notas saem no idioma da interface do app). Você começa grátis, com 60 minutos de transcrição por mês.
+Grave a aula no Verbi ou importe o áudio que o professor compartilhou. O app transcreve a fala e o modelo Notas de aula organiza conceitos, exemplos e tarefas. No iPhone e no Android, o plano grátis inclui 60 minutos de transcrição e 3 resumos por mês.
+
+## Já tenho uma aula em MP3. Preciso gravar de novo?
+
+Basta tocar em [Importar arquivo](/pt/ajuda/transcrever-arquivo-de-audio/) e selecionar o MP3. Para uma aula de 50 minutos, confira se ainda tem 50 minutos no plano e um resumo disponível. Se usa o Verbi para estudar, escolha Notas de aula como [modelo padrão](/pt/ajuda/modelos-de-resumo/) antes de importar.
 
 ## Como transformar a gravação de uma aula em resumo?
 
 1. Confirme que a gravação é permitida na disciplina. Se tiver dúvida, pergunte ao professor.
-2. Antes da aula, adicione termos da matéria, nomes e siglas em Custom Vocabulary (vocabulário personalizado), nos ajustes do app (Settings), para que saiam escritos corretamente.
-3. Quando a aula começar, toque em Record & Transcribe (gravar e transcrever) e deixe o celular onde ele ouça bem o professor. Se quiser acompanhar o texto enquanto ele fala, escolha Live Transcription (transcrição ao vivo).
-4. Pare a gravação quando a aula terminar e toque em Convert to Text (converter em texto). No Android e no iPhone com iOS 26 ou posterior, uma aula longa continua sendo transcrita se você sair do app, e o Verbi avisa quando ela estiver pronta; em versões anteriores do iOS, o envio continua em segundo plano e a transcrição está pronta quando você abre o app de novo.
-5. Abra a gravação, escolha o modelo Lesson Notes (notas de aula) e toque em Gerar resumo. O plano grátis inclui 3 resumos por mês; o automático usa o modelo padrão.
+2. Antes da aula, adicione termos da matéria, nomes e siglas em Vocabulário personalizado, em Ajustes, para que saiam escritos corretamente.
+3. Quando a aula começar, toque em Gravar e transcrever e deixe o celular onde ele ouça bem o professor. Se quiser acompanhar o texto enquanto ele fala, escolha Transcrição ao vivo.
+4. Ao terminar a aula, pare a gravação para iniciar a transcrição. Se aparecer a opção de escolher o número de participantes, confirme a escolha.
+5. Abra a área Resumo. Se ainda não houver resumo, escolha Notas de aula e toque em Gerar resumo. Confira as datas e os exercícios na gravação.
 6. No Pro, pergunte à transcrição o que você perdeu, como “O que o professor falou sobre a prova?”, e exporte suas notas em PDF ou TXT.
 
 ## Em que idioma saem a transcrição e as notas de aula?
@@ -2669,7 +2703,7 @@ A transcrição sai no idioma da aula: uma aula em português vira texto em port
 
 Sim. O plano grátis inclui 60 minutos de transcrição por mês, transcrição ao vivo (básica no iPhone), gravações guardadas por 15 dias e 3 resumos de IA por mês. Dá para testar o Verbi em uma aula, mas uma aula de mais de uma hora consome sozinha os minutos grátis do mês.
 
-Para o semestre inteiro, com notas depois de cada aula, o Verbi Pro oferece horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas) e um resumo de IA para cada transcrição, tradução, chat com a transcrição, exportação em TXT ou PDF, transcrição ao vivo de alta qualidade no iPhone e gravações mantidas além de 15 dias. Gravações e transcrições ficam salvas no seu celular; a política de privacidade (em inglês) explica o que é enviado para a transcrição e os resumos.
+Para o semestre inteiro, com notas depois de cada aula, o Verbi Pro oferece horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas) e resumos de IA sem limite mensal, tradução, chat com a transcrição, exportação em TXT ou PDF, transcrição ao vivo de alta qualidade no iPhone e gravações mantidas além de 15 dias. Gravações e transcrições ficam salvas no seu celular; a política de privacidade (em inglês) explica o que é enviado para a transcrição e os resumos.
 
 ## Perguntas frequentes
 
@@ -3577,11 +3611,15 @@ Verbi 是适用于 iPhone 和 Android 的课堂录音应用。用手机录下整
 
 URL: https://theverbi.com/ai-meeting-notes/
 Language: en
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
-# AI meeting notes that stick to what was said
+# AI meeting notes for in-person conversations
 
-Verbi is an AI meeting notes app for iPhone and Android: record the meeting on your phone, and Verbi gives you the full transcript and a summary with the decisions and to-dos, where owners and due dates appear only when someone said them. It’s free to start, with 60 minutes of transcription a month, and nothing joins your call.
+Verbi is an AI note taker for in-person meetings on iPhone and Android. Record the room with your phone or import an audio file. Use General Meeting for decisions and discussion, or Action Items for tasks, owners and deadlines mentioned in the recording. Speaker detection requires Pro.
+
+## Do I need a meeting bot?
+
+No. Verbi uses the phone microphone and works without a calendar invitation. Ask everyone before recording and make sure you can send the audio for processing. [Compare five ways to take notes in the room](/in-person-meeting-note-takers/).
 
 ## How do I get AI meeting notes from a recording?
 
@@ -3613,7 +3651,7 @@ Verbi is an AI meeting notes app for iPhone and Android: record the meeting on y
 
 Yes. The free plan gives you 60 minutes of transcription a month, recordings kept for 15 days, live transcription (basic on iPhone) and 3 AI summaries a month, enough to try Verbi on a real meeting.
 
-Verbi Pro adds a summary to every transcript, hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), speaker detection, translation, chat with the transcript, sharing and export, high-quality live transcription on iPhone and recordings kept past 15 days. Recordings and transcripts are stored on your phone; to transcribe and summarize, audio and transcript text are sent to our AI providers, as the [privacy policy](https://theverbi.com/privacy-policy/) explains.
+Verbi Pro adds AI summaries without a monthly limit, hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), speaker detection, translation, chat with the transcript, sharing and export, high-quality live transcription on iPhone and recordings kept past 15 days. Recordings and transcripts are stored on your phone; to transcribe and summarize, audio and transcript text are sent to our AI providers, as the [privacy policy](https://theverbi.com/privacy-policy/) explains.
 
 ## Frequently asked questions
 
@@ -3745,7 +3783,7 @@ Für ein Wortprotokoll hast du das vollständige Transkript. Die Zusammenfassung
 
 URL: https://theverbi.com/pt/ata-de-reuniao-com-ia/
 Language: pt
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
 # Ata de reunião com IA, fiel ao que foi dito
 
@@ -3753,11 +3791,11 @@ O Verbi é um app para iPhone e Android que ajuda a fazer a ata da reunião: gra
 
 ## Como fazer a ata de uma reunião a partir da gravação?
 
-1. Avise a todos que você está gravando. Depois toque em Record & Transcribe (gravar e transcrever), ou em Live Transcription (transcrição ao vivo) se quiser acompanhar o texto.
+1. Avise a todos que você está gravando. Depois toque em Gravar e transcrever, ou em Transcrição ao vivo se quiser acompanhar o texto.
 2. Coloque o celular no meio da mesa. Em uma reunião online, use o alto-falante em uma sala silenciosa e deixe o celular perto dele.
-3. No Pro, o Verbi separa as vozes. Se você souber quantas pessoas vão falar, ajuste Number of Speakers (número de participantes).
-4. Pare a gravação quando a reunião terminar e toque em Convert to Text (converter em texto). Se você sair do app, o Verbi avisa com uma notificação quando a transcrição estiver pronta (no Android e no iPhone com iOS 26 ou posterior; em versões anteriores do iOS, o envio continua em segundo plano e a transcrição está pronta quando você abre o app de novo).
-5. Escolha o modelo que combina com a reunião (General Meeting, 1:1 Meeting, Daily Meeting, Weekly Meeting, Action Items ou Email Draft) e toque em Gerar resumo. O plano grátis inclui 3 resumos por mês; o automático usa o modelo padrão.
+3. No Pro, o Verbi separa as vozes. Se você souber quantas pessoas vão falar, ajuste Número de participantes.
+4. Ao terminar a reunião, pare a gravação para iniciar a transcrição. Se o app pedir o número de participantes, confirme a escolha.
+5. Para registrar as decisões, escolha Reunião geral. Para ver só as tarefas, escolha Lista de tarefas. Se ainda não houver resumo, toque em Gerar resumo. O plano grátis inclui 3 resumos por mês.
 6. No Pro, dê nome a quem falou, faça perguntas à transcrição e compartilhe a ata ou exporte em PDF. No plano grátis, copie o texto.
 
 ## A ata sai em português?
@@ -3780,14 +3818,14 @@ Se a ata precisa ser em português, use a transcrição como base e o resumo com
 
 - Diga as decisões e os responsáveis em voz alta: “Vamos com a opção B. Rafael, você manda o rascunho até sexta?” O Verbi só registra responsável e prazo quando alguém os diz; é isso que os coloca na ata.
 - Peça que cada pessoa diga o nome na primeira vez que falar. Depois fica fácil dar nome às vozes.
-- Adicione nomes de clientes, nomes de produtos e siglas em Custom Vocabulary (vocabulário personalizado) antes da reunião.
+- Adicione nomes de clientes, nomes de produtos e siglas em Vocabulário personalizado antes da reunião.
 - Ative os lembretes de reunião para não esquecer de apertar o botão de gravar.
 
 ## Existe plano grátis para atas de reunião?
 
 Sim. O plano grátis dá 60 minutos de transcrição por mês, gravações guardadas por 15 dias, transcrição ao vivo (básica no iPhone) e 3 resumos de IA por mês, o suficiente para testar o Verbi em uma reunião de verdade.
 
-O Verbi Pro acrescenta um resumo a cada transcrição, horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), identificação de quem fala, tradução, chat com a transcrição, exportação, transcrição ao vivo de alta qualidade no iPhone e gravações mantidas além de 15 dias. Gravações e transcrições ficam salvas no seu celular; para transcrever e resumir, o áudio e o texto da transcrição são enviados aos nossos provedores de IA, como explica a política de privacidade (em inglês).
+O Verbi Pro acrescenta resumos sem limite mensal, horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), identificação de quem fala, tradução, chat com a transcrição, exportação, transcrição ao vivo de alta qualidade no iPhone e gravações mantidas além de 15 dias. Gravações e transcrições ficam salvas no seu celular; para transcrever e resumir, o áudio e o texto da transcrição são enviados aos nossos provedores de IA, como explica a política de privacidade (em inglês).
 
 ## Perguntas frequentes
 
@@ -4445,11 +4483,17 @@ Verbi Pro 为每份转写增加摘要，并提供转写时长（每月 20 小时
 
 URL: https://theverbi.com/interview-transcription/
 Language: en
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
 # Interview transcription on your phone
 
 Verbi is an interview transcription app for iPhone and Android: record the interview on your phone or import the audio, and Verbi writes out the whole conversation in any of 39 languages, with each speaker told apart on Pro. It’s free to start, with 60 minutes of transcription a month, enough to try it on a real interview.
+
+## Can I transcribe interviews for free on my phone?
+
+Two 25-minute interviews use 50 of the 60 monthly transcription minutes in Verbi’s free plan. You can search and copy the transcript. Copy the passages you need before the 15-day retention period ends.
+
+If you need a separate label for each voice, use [speaker detection](/help/speaker-detection/) with Pro. Play back the question and answer together before quoting either person.
 
 ## How do I transcribe an interview?
 
@@ -4478,7 +4522,7 @@ Verbi is an interview transcription app for iPhone and Android: record the inter
 
 ## Is Verbi free for interview transcription?
 
-You can start free. The free plan includes 60 minutes of transcription a month, recordings kept for 15 days, live transcription (basic on iPhone) and 3 AI summaries a month. Verbi Pro adds speaker detection, hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), an AI summary for every transcript, translation, chat with the transcript, export and recordings kept past 15 days.
+You can start free. The free plan includes 60 minutes of transcription a month, recordings kept for 15 days, live transcription (basic on iPhone) and 3 AI summaries a month. Verbi Pro adds speaker detection, hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), AI summaries without a monthly limit, translation, chat with the transcript, export and recordings kept past 15 days.
 
 Recordings and transcripts are stored on your phone. To transcribe, the audio is sent to our speech-to-text providers, usually through our server, and summaries and chat send the transcript text to a third-party AI provider. The [privacy policy](https://theverbi.com/privacy-policy/) lists what is sent and where.
 
@@ -4610,20 +4654,24 @@ Ja. Verbi transkribiert 39 Sprachen und erkennt die Sprache selbst. Mit Pro kann
 
 URL: https://theverbi.com/pt/transcrever-entrevista/
 Language: pt
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
-# Transcrever entrevistas pelo celular
+# Como transcrever uma entrevista pelo celular
 
-O Verbi é um app para iPhone e Android que transcreve entrevistas: grave a conversa no celular ou importe o áudio, e o Verbi escreve a entrevista inteira em português, ou em qualquer um dos 39 idiomas, separando quem fala no Pro. Você começa grátis, com 60 minutos de transcrição por mês, o suficiente para testar em uma entrevista de verdade.
+O Verbi grava entrevistas no iPhone e no Android e transcreve a conversa em português. Se você usou outro gravador, importe o arquivo. Busque uma frase na transcrição, confira o áudio e gere um resumo. No Pro, você também pode separar e nomear as vozes.
+
+## Qual app usar para uma entrevista de 40 minutos?
+
+Com 40 minutos de transcrição e um resumo disponíveis, você consegue fazer as duas etapas no plano grátis do Verbi. Se a entrevista já está no Gravador do iPhone, confira primeiro se ele mostra a transcrição. [Compare as opções de gravação, importação e identificação das vozes](/pt/apps-para-gravar-entrevistas/).
 
 ## Como transcrever uma entrevista?
 
 1. Peça ao entrevistado permissão para gravar e registre o “sim” dele na própria gravação.
-2. Antes de começar, adicione nomes, lugares e termos técnicos em Custom Vocabulary (vocabulário personalizado), nos ajustes do app (Settings).
-3. Coloque o celular entre você e o entrevistado e toque em Record & Transcribe (gravar e transcrever). Se você gravou em outro aparelho, importe o arquivo ou compartilhe com o Verbi.
-4. No Pro, o Verbi separa as vozes. Ajuste Number of Speakers (número de participantes) se souber quantas pessoas vão falar.
-5. Com a transcrição pronta, dê um nome a cada voz e busque as citações de que você precisa.
-6. No Pro, exporte a transcrição em TXT ou PDF; no plano grátis, copie o texto. Para um primeiro rascunho, use o modelo Blog Post (o rascunho sai no idioma da interface do app).
+2. Antes de começar, adicione nomes, lugares e termos técnicos em Vocabulário personalizado, em Ajustes.
+3. Coloque o celular entre você e o entrevistado e toque em Gravar e transcrever. Se você gravou em outro aparelho, importe o arquivo ou compartilhe com o Verbi.
+4. No Pro, o Verbi separa as vozes. Ajuste Número de participantes se souber quantas pessoas vão falar.
+5. Busque na transcrição uma palavra da resposta. Ouça a pergunta e a resposta antes de usar a citação. No Pro, dê um nome a cada voz.
+6. Escolha Resumo simples para rever os temas. No plano grátis, copie o texto antes de a gravação completar 15 dias. No Pro, você também pode exportar em TXT ou PDF.
 
 ## O que a transcrição da entrevista traz?
 
@@ -4632,7 +4680,7 @@ O Verbi é um app para iPhone e Android que transcreve entrevistas: grave a conv
 - Busca em todas as suas entrevistas por qualquer palavra que foi dita.
 - No Pro, respostas a perguntas como “O que ela disse sobre o financiamento?”, tiradas da própria entrevista.
 - Entrevistas em 39 idiomas, com tradução para português, inglês, espanhol, francês, alemão, italiano, turco, russo, árabe, japonês, coreano, indonésio, holandês, polonês, chinês simplificado, hindi, sueco, vietnamita, hebraico ou grego no Pro.
-- Resumos com modelos como Blog Post ou Idea Capture que se atêm ao que foi realmente dito.
+- Resumos com modelos como Post de blog ou Registro de ideias que se atêm ao que foi realmente dito.
 
 ## Como ter uma transcrição boa para citar?
 
@@ -4643,7 +4691,7 @@ O Verbi é um app para iPhone e Android que transcreve entrevistas: grave a conv
 
 ## Dá para transcrever entrevistas de graça?
 
-Dá para começar de graça. O plano grátis inclui 60 minutos de transcrição por mês, gravações guardadas por 15 dias, transcrição ao vivo (básica no iPhone) e 3 resumos de IA por mês. O Verbi Pro acrescenta identificação de quem fala, horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), um resumo de IA para cada transcrição, tradução, chat com a transcrição, exportação em TXT ou PDF e gravações mantidas além de 15 dias.
+Dá para começar de graça. O plano grátis inclui 60 minutos de transcrição por mês, gravações guardadas por 15 dias, transcrição ao vivo (básica no iPhone) e 3 resumos de IA por mês. O Verbi Pro acrescenta identificação de quem fala, horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), resumos de IA sem limite mensal, tradução, chat com a transcrição, exportação em TXT ou PDF e gravações mantidas além de 15 dias.
 
 Gravações e transcrições ficam salvas no seu celular. Para transcrever, o áudio é enviado aos nossos provedores de reconhecimento de fala, geralmente pelo nosso servidor, e resumos e chat enviam o texto da transcrição para um provedor de IA terceirizado. A política de privacidade (em inglês) detalha o que é enviado e para onde.
 
@@ -5280,7 +5328,7 @@ Verbi 是适用于 iPhone 和 Android 的采访转写应用：用手机录下采
 
 URL: https://theverbi.com/video-to-text/
 Language: en
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
 # Turn a YouTube video into text
 
@@ -5313,7 +5361,7 @@ Verbi turns the speech in a YouTube video into text: paste the video’s link in
 
 Verbi is free to download. The free plan includes 60 minutes of transcription a month, recordings kept for 15 days and 3 AI summaries a month. On the free plan, a video counts toward those 60 minutes and has to fit in the minutes you have left, and the app shows any other limit on video imports when it applies.
 
-Verbi Pro takes longer videos and more imports, and adds hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), an AI summary for every transcript, translation, chat with the transcript, export and recordings kept past 15 days. Transcripts are stored on your phone. To import a video, our server fetches its audio from YouTube and deletes its copy automatically; the [privacy policy](https://theverbi.com/privacy-policy/) has the details.
+Verbi Pro takes longer videos and more imports, and adds hours of transcription (20 a month, or 5 a week on the weekly plan; MAX doubles that), AI summaries without a monthly limit, translation, chat with the transcript, export and recordings kept past 15 days. Transcripts are stored on your phone. To import a video, our server fetches its audio from YouTube and deletes its copy automatically; the [privacy policy](https://theverbi.com/privacy-policy/) has the details.
 
 ## Frequently asked questions
 
@@ -5439,7 +5487,7 @@ Im kostenlosen Plan muss ein Video in die restlichen Minuten des Monats passen, 
 
 URL: https://theverbi.com/pt/video-do-youtube-em-texto/
 Language: pt
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
 # Transformar vídeo do YouTube em texto
 
@@ -5448,15 +5496,15 @@ O Verbi transforma a fala de um vídeo do YouTube em texto: cole o link do víde
 ## Como transcrever um vídeo do YouTube?
 
 1. Copie o link do vídeo no YouTube: toque em Compartilhar e depois em Copiar link.
-2. Abra o Verbi, toque em Load from YouTube (carregar do YouTube) e cole o link.
+2. Abra o Verbi, toque em Importar do YouTube e cole o link.
 3. Toque em Import Video (importar vídeo). O Verbi busca o áudio do vídeo e o transcreve, sem você precisar baixar nada.
 4. Leia a transcrição, busque nela ou copie o texto; no Pro, também dá para exportar em TXT ou PDF.
-5. Para ficar só com o essencial, use o resumo: você escolhe um modelo como Lesson Notes (notas de aula) ou Blog Post, e o plano grátis inclui 3 por mês; no Pro, você também pode fazer perguntas à transcrição. O resumo e as respostas saem no idioma da interface do app.
+5. Para ficar só com o essencial, use o resumo: você escolhe um modelo como Notas de aula ou Post de blog, e o plano grátis inclui 3 por mês; no Pro, você também pode fazer perguntas à transcrição. O resumo e as respostas saem no idioma da interface do app.
 
 ## O que dá para fazer com a transcrição de um vídeo?
 
 - Ler uma palestra ou um tutorial em vez de assistir, e encontrá-lo de novo depois, buscando qualquer coisa que foi dita.
-- Transformar uma aula gravada em notas de aula fiéis ao que foi dito no vídeo (com o modelo Lesson Notes).
+- Transformar uma aula gravada em notas de aula fiéis ao que foi dito no vídeo (com o modelo Notas de aula).
 - Fazer perguntas como “Quais foram os três passos que ela recomendou?” e receber respostas tiradas da fala do vídeo (Pro).
 - Traduzir a transcrição para português, inglês, espanhol, francês, alemão, italiano, turco, russo, árabe, japonês, coreano, indonésio, holandês, polonês, chinês simplificado, hindi, sueco, vietnamita, hebraico ou grego (Pro).
 - Copiar uma citação ou, no Pro, exportar o texto inteiro em TXT ou PDF.
@@ -5472,7 +5520,7 @@ O Verbi transforma a fala de um vídeo do YouTube em texto: cole o link do víde
 
 O Verbi é grátis para baixar. O plano grátis inclui 60 minutos de transcrição por mês, gravações guardadas por 15 dias e 3 resumos de IA por mês. No plano grátis, o vídeo conta nos 60 minutos do mês, e se algum outro limite se aplicar a um vídeo, o app mostra.
 
-O Verbi Pro aceita mais vídeos dentro das horas do plano (cada um pode ter até 4 horas) e acrescenta horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), um resumo de IA para cada transcrição, tradução, chat com a transcrição, exportação e gravações mantidas além de 15 dias. As transcrições ficam salvas no seu celular. Para importar um vídeo, nosso servidor busca o áudio no YouTube e apaga a própria cópia automaticamente; os detalhes estão na política de privacidade (em inglês).
+O Verbi Pro aceita mais vídeos dentro das horas do plano (cada um pode ter até 4 horas) e acrescenta horas de transcrição (20 por mês, ou 5 por semana no plano semanal; o MAX dobra as horas), resumos de IA sem limite mensal, tradução, chat com a transcrição, exportação e gravações mantidas além de 15 dias. As transcrições ficam salvas no seu celular. Para importar um vídeo, nosso servidor busca o áudio no YouTube e apaga a própria cópia automaticamente; os detalhes estão na política de privacidade (em inglês).
 
 ## Perguntas frequentes
 
@@ -6350,7 +6398,7 @@ Last updated: 2026-11-29
 
 URL: https://theverbi.com/record-doctors-appointment/
 Language: en
-Last updated: 2026-11-18
+Last updated: 2026-12-17
 
 # Record a doctor’s appointment and keep the notes
 
@@ -6381,7 +6429,7 @@ Verbi is a voice recorder for iPhone and Android that writes down what it record
 
 ## Is it free, and where does the recording go?
 
-You can start free. The free plan includes 60 minutes of transcription and 3 AI summaries a month, with recordings kept for 15 days. You choose the summary template on either plan. Verbi Pro adds hours of transcription, a summary for every recording, speaker detection, chat with the transcript, export to TXT, PDF and Word (DOCX), and history that is not deleted automatically. There is no account to create.
+You can start free. The free plan includes 60 minutes of transcription and 3 AI summaries a month, with recordings kept for 15 days. You choose the summary template on either plan. Verbi Pro adds hours of transcription, AI summaries without a monthly limit, speaker detection, chat with the transcript, export to TXT, PDF and Word (DOCX), and history that is not deleted automatically. There is no account to create.
 
 Recordings and transcripts are stored on your phone. To transcribe, the audio is sent to our speech-to-text providers, usually through our server, and summaries and chat send the transcript text to a third-party AI provider. The [privacy policy](https://theverbi.com/privacy-policy/) lists what is sent and where.
 
@@ -6575,6 +6623,121 @@ Sì. Con qualsiasi piano puoi copiare il testo e incollarlo in un messaggio; con
 ### Posso registrare una visita in un’altra lingua?
 
 Sì. Verbi trascrive 39 lingue e riconosce la lingua da solo. Con Pro puoi tradurre la trascrizione in 20 lingue.
+
+---
+
+URL: https://theverbi.com/in-person-meeting-note-takers/
+Language: en
+Last updated: 2026-12-17
+
+# Which AI note taker should I use for an in-person meeting?
+
+For a meeting around a table, start with what you need to leave the room with. Voice Memos can give you a transcript on a supported iPhone. Pixel Recorder can label speakers in US English. If you need a list of decisions and tasks on iPhone or Android, Verbi can turn a phone recording into meeting notes. We make Verbi and used each vendor’s documentation for this comparison.
+
+## What can I do with the phone I have?
+
+| App | When to use it | What to check first |
+| --- | --- | --- |
+| Apple Voice Memos | Read along or copy the transcript into an existing note. | Transcription requires iPhone 12 or later and a supported language and region. Summarizing with Writing Tools requires Apple Intelligence. |
+| Google Recorder | Identify turns in a conversation on a Pixel, then rename the labels. | Google lists speaker labels for Pixel 6 and later, including Fold, in US English. |
+| Otter | Record through the microphone on a phone or computer and share the conversation with a colleague. | For a calendar meeting, check who will receive the meeting summary before recording. |
+| Notta | Import audio or video from a recorder and distinguish the speakers in the file. | Enable speaker identification at upload. Notta documents different language support for microphone recording and file uploads. |
+| Verbi | Record the room or import the file, then choose General Meeting for decisions or Action Items for tasks. | Transcription needs an internet connection. Speaker detection and file export require Pro. You can copy text on the free plan. |
+
+## How do I take notes without inviting a meeting assistant?
+
+1. Ask everyone for permission. Check that your team allows the recording to be sent for transcription. Verbi stores recordings on your phone and sends audio to a speech recognition provider. A summary sends transcript text to an AI provider. [See how Verbi handles recordings](/help/privacy-and-storage/).
+2. Place the phone between the speakers. Record a short test with the person farthest from the microphone and listen back before the meeting starts.
+3. In Verbi, tap Record & Transcribe. At the end, open Summary and choose a [meeting template](/help/summary-templates/). If you have a file instead, start with [Upload File](/help/transcribe-audio-file/).
+4. Read the decisions back to the group. Check names, numbers and dates in the recording before sending notes.
+
+## How do I tell an action item from a suggestion?
+
+Try this short example when comparing note takers. Imagine a team says, “Let’s keep the current price. Jo, could you send the brief?” Jo replies, “Yes, by Tuesday.” Then Sam says, “Maybe we should run a survey.”
+
+- Decision — Keep the current price.
+- Action item — Jo will send the brief by Tuesday.
+- Open question — Should the team run a survey? Nobody agreed to run one.
+
+This is an illustrative example written for this guide. When you test your own recording, check whether a tentative suggestion turns into an assignment or a deadline appears without anyone saying it.
+
+## Frequently asked questions
+
+### Can I use a phone for meeting notes without a calendar invite?
+
+Yes. Verbi records through the phone microphone. You can start an in-person recording without a calendar event or a bot joining a call.
+
+### Can I get notes from a 45-minute meeting for free?
+
+In Verbi, yes, if you have at least 45 minutes and one summary left. The free plan includes 60 minutes of transcription and 3 AI summaries a month. Recordings are kept for 15 days.
+
+### How can I check who agreed to a task?
+
+Use speaker labels to find the exchange, then replay it. [Speaker detection in Verbi](/help/speaker-detection/) is a Pro feature. You can name each voice after reviewing the recording.
+
+## Sources
+
+Details about other apps on this page come from their official pages, help centers and store listings, checked on December 17, 2026. They can change as the apps are updated.
+
+- [Apple · Voice Memos transcription](https://support.apple.com/en-us/guide/iphone/iph00953a982/ios)
+- [Google · Speaker labels on Pixel](https://support.google.com/pixelphone/answer/16269004?hl=en)
+- [Otter · Recording a conversation](https://help.otter.ai/hc/en-us/articles/360048269733-Record-a-conversation) and [meeting summaries](https://help.otter.ai/hc/en-us/articles/9156381229079-Meeting-Summary-Overview)
+- [Notta · Importing files](https://support.notta.ai/hc/en-us/articles/15358519267611-Import-files-from-local-storage) and [speaker identification](https://support.notta.ai/hc/en-us/articles/4403163792027-Does-Notta-support-speaker-identification)
+- [Verbi · Meeting notes](/ai-meeting-notes/) and [free plan and Pro](/help/free-plan-vs-pro/)
+
+---
+
+URL: https://theverbi.com/pt/apps-para-gravar-entrevistas/
+Language: pt
+Last updated: 2026-12-17
+
+# Qual app usar para gravar e transcrever entrevistas em português?
+
+Se a entrevista já está no Gravador do iPhone, confira se a transcrição está disponível ali. Para identificar as vozes de um arquivo, o Notta permite ativar essa opção na importação. Para gravar, transcrever e resumir a conversa no mesmo app, o Verbi funciona no iPhone e no Android. Nós desenvolvemos o Verbi e consultamos as fontes oficiais de cada app.
+
+## Qual é o seu ponto de partida?
+
+| Aplicativo | Quando usar | O que conferir |
+| --- | --- | --- |
+| Gravador do iPhone | Você gravou a entrevista no iPhone e quer copiar um trecho da transcrição. | A Apple lista o português no iPhone 12 ou posterior. A disponibilidade varia por região. |
+| Notta | Você recebeu um arquivo de áudio ou vídeo e precisa separar as falas. | Escolha português do Brasil e ative a identificação de quem fala ao importar. A documentação distingue a importação da gravação ao vivo pelo microfone. |
+| Verbi | Você quer gravar no celular ou importar uma entrevista, buscar uma frase e gerar um resumo em português. | Para receber o resumo em português, escolha Português (Brasil) como idioma do app. A identificação dos participantes e a exportação de arquivos fazem parte do Pro. |
+
+## Como conferir uma citação antes de publicar?
+
+Imagine que a entrevistada diga “A gente espera atender 300 famílias até junho, se a verba sair”. Um resumo que diga apenas “O projeto vai atender 300 famílias” perde o prazo e transforma uma previsão em certeza.
+
+1. Procure “famílias” na transcrição. Se o número aparecer por extenso, a palavra ainda ajuda a localizar a fala.
+2. Ouça a pergunta e a resposta inteira. Confira quem falou, o número, o prazo e a condição.
+3. Use o resumo para escolher os temas. Para uma citação direta, confira as palavras na gravação original.
+
+## Como gravar uma entrevista no Verbi?
+
+1. Peça autorização para gravar e transcrever. Confira se a entrevista pode ser enviada para processamento. O Verbi envia o áudio para transcrição e o texto para gerar o resumo. [Veja como os dados são tratados](/pt/ajuda/privacidade-e-armazenamento/).
+2. Coloque o celular entre as duas pessoas e teste o som. Toque em Gravar e transcrever. Se você já tem o áudio, use [Importar arquivo](/pt/ajuda/transcrever-arquivo-de-audio/).
+3. Depois da transcrição, abra o resumo. Para rever os pontos principais, escolha Resumo simples e toque em Gerar resumo se ele ainda não estiver pronto.
+
+## Perguntas frequentes
+
+### Consigo transcrever duas entrevistas de 25 minutos de graça?
+
+Sim, se você ainda tiver a franquia do mês. As duas usam 50 dos 60 minutos de transcrição do plano grátis do Verbi. Um resumo de cada entrevista usa dois dos três resumos mensais. As gravações ficam salvas por 15 dias.
+
+### Dá para separar a minha voz da voz da pessoa entrevistada?
+
+No Verbi Pro, sim. Você pode [identificar os participantes](/pt/ajuda/identificar-quem-fala/) e dar um nome a cada voz. Confira os trechos em que duas pessoas falam ao mesmo tempo.
+
+### Posso aproveitar uma resposta que chegou pelo WhatsApp?
+
+Sim. [Compartilhe o áudio com o Verbi](/pt/ajuda/transcrever-audio-do-whatsapp/) e abra o app. O tempo do áudio conta nos minutos do plano.
+
+## Fontes
+
+As informações sobre os outros apps desta página vêm das páginas oficiais, centrais de ajuda e fichas nas lojas de cada um, conferidas em 17 de dezembro de 2026. Elas podem mudar conforme os apps são atualizados.
+
+- [Apple · Transcrição no Gravador do iPhone](https://support.apple.com/pt-br/guide/iphone/iph00953a982/ios)
+- [Notta · Idiomas](https://support.notta.ai/hc/en-us/articles/4403155631131-What-languages-does-Notta-support), [importação](https://support.notta.ai/hc/en-us/articles/15358519267611-Import-files-from-local-storage) e [identificação de quem fala](https://support.notta.ai/hc/en-us/articles/4403163792027-Does-Notta-support-speaker-identification)
+- [Verbi · Entrevistas](/pt/transcrever-entrevista/) e [plano grátis e Pro](/pt/ajuda/plano-gratis-e-pro/)
 
 ---
 
@@ -7099,11 +7262,19 @@ Details about other apps on this page come from their official pages, help cente
 
 URL: https://theverbi.com/best-lecture-recorder-apps/
 Language: en
-Last updated: 2026-11-19
+Last updated: 2026-12-17
 
 # Best lecture recorder apps for iPhone and Android (2026)
 
-You may not need a new app to record a lecture: Apple’s own guide uses classroom lectures as an example for Voice Memos, which transcribes the recording on iPhone 12 or later, and Google’s Recorder does the same on Pixel phones. A dedicated lecture recorder helps when you want notes from the class rather than just a transcript, a lecture that runs past an hour handled in one piece, a recording you already have imported, or the same app on iPhone and Android. This page compares nine options using only what each vendor states on its own pages, checked on October 26, 2026.
+If you need a searchable transcript, start with Voice Memos on a supported iPhone or Recorder on a Pixel. To turn a saved lecture into study notes, look for file import and a summary template for classes. We make Verbi and compared nine options using the vendors’ documentation.
+
+## How can I test a lecture recorder before class?
+
+1. Use a recording you have permission to share. Pick a minute that contains a technical term, a worked example and a homework deadline.
+2. Check that you can find the term in the transcript. Compare the numbers and the deadline in the notes with the original audio.
+3. Check how long you can record and how to save your work. For example, on Verbi’s free plan a 50-minute class uses 50 of the 60 monthly minutes. To keep the text, copy it before the 15-day retention period ends.
+
+See [a sample lecture and the resulting study notes](/lecture-recorder-transcription/) for a worked example.
 
 ## Which apps record and transcribe college lectures?
 
@@ -7175,7 +7346,7 @@ A good fit if you want the transcript and don’t need a summary, and prefer the
 
 ## Verbi Lecture Recorder & Notes
 
-Verbi Lecture Recorder & Notes is the App Store name of Verbi, an AI voice recorder and note taker for iPhone and Android. It records the whole class (also with the screen locked, on iPhone and on Android), imports audio and video files, recordings shared from other apps and YouTube links, and transcribes 39 languages with automatic language detection.
+Verbi Lecture Recorder & Notes is the App Store name of Verbi, an AI voice recorder and note taker for iPhone and Android. It records with the screen locked on iPhone and Android, imports audio and video files, recordings shared from other apps and YouTube links, and transcribes 39 languages with automatic language detection.
 
 Its Lesson Notes template turns the transcript into notes that follow the class: definitions, rules, formulas, worked examples, and homework or exam dates only when the lecturer mentioned them. It doesn’t add textbook material that wasn’t taught, and marks a term as unclear rather than guessing. With Pro, you can ask a lecture questions (“What did she say about the exam?”), translate it and export it as TXT or PDF. Verbi needs no account; recordings and transcripts are stored on your phone, and the audio is sent to our speech-to-text providers to transcribe it, as the [privacy policy](https://theverbi.com/privacy-policy/) explains.
 
@@ -9961,7 +10132,7 @@ Informacje o innych aplikacjach na tej stronie pochodzą z ich oficjalnych stron
 
 URL: https://theverbi.com/pl/aplikacje-do-notatek-ze-spotkan/
 Language: pl
-Last updated: 2026-11-30
+Last updated: 2026-12-17
 
 # Jaka aplikacja nagrywa spotkanie i automatycznie robi notatki lub protokół? (2026)
 
@@ -10033,7 +10204,7 @@ Podsumowanie powstaje z wybranego szablonu: Spotkanie ogólne, Spotkanie 1:1, Co
 
 Z Pro Verbi rozróżnia głosy (możesz wcześniej ustawić "Liczba mówców"), a "Zmień nazwy mówców" wstawia imiona do transkrypcji, podsumowania i eksportów. Pro dodaje też udostępnianie notatek, eksport do TXT, PDF i DOCX (Word), czat z transkrypcją i podsumowanie po każdym nagraniu. W planie bezpłatnym masz 60 minut transkrypcji i 3 podsumowania miesięcznie, a tekst kopiujesz przyciskiem "Kopiuj tekst".
 
-Verbi potrafi też przypomnieć o nagrywaniu, gdy w kalendarzu zaczyna się spotkanie. Nie wymaga konta, a nagrania i transkrypcje są na Twoim telefonie; do transkrypcji i podsumowań dźwięk i tekst są wysyłane do naszych dostawców, co opisuje [polityka prywatności](${PRIVACY}) (po angielsku). Verbi nie ma wersji webowej ani aplikacji na komputer. Krok po kroku: [notatki ze spotkań z AI](/pl/notatki-ze-spotkan-ai/).
+Verbi potrafi też przypomnieć o nagrywaniu, gdy w kalendarzu zaczyna się spotkanie. Nie wymaga konta, a nagrania i transkrypcje są na Twoim telefonie; do transkrypcji i podsumowań dźwięk i tekst są wysyłane do naszych dostawców, co opisuje [polityka prywatności](https://theverbi.com/privacy-policy/) (po angielsku). Verbi nie ma wersji webowej ani aplikacji na komputer. Krok po kroku: [notatki ze spotkań z AI](/pl/notatki-ze-spotkan-ai/).
 
 Dla kogo: dla osób, które spotykają się twarzą w twarz, na przykład z klientem, w zarządzie wspólnoty albo na zebraniu zespołu, i chcą mieć po polsku listę decyzji i zadań bez bota w rozmowie.
 
@@ -11811,7 +11982,7 @@ Last updated: 2026-11-29
 
 URL: https://theverbi.com/help/transcribe-whatsapp-voice-messages/
 Language: en
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
 # How do I transcribe a WhatsApp or Telegram voice message?
 
@@ -11838,7 +12009,7 @@ On both phones, you can also save the voice message as a file first and pick it 
 - Formats: WhatsApp uses .opus files, Telegram .ogg or .oga files. On iPhone, Verbi reads Ogg files with Opus audio and converts them to M4A; Ogg Vorbis files aren’t supported. Android reads both Opus and Vorbis.
 - Length: long voice messages are fine, and there’s no separate size limit. On the free plan, the message counts toward your 60 minutes a month; on iPhone, it has to fit in the minutes you have left. On Pro and MAX, its length counts toward your [plan hours](/help/pro-and-max-hours/).
 - Title: on iPhone, a WhatsApp voice message gets a title written by AI, because WhatsApp’s file names are machine-made. Android keeps the file name, such as “PTT-…”.
-- Summary: with Pro, Verbi writes a summary on its own once a transcript is at least 200 characters long. On the free plan, a transcript of that length gets one of your 3 summaries a month. A very short message gets no automatic summary.
+- Summary — On the Summary tab, choose a template and tap Generate Summary if you do not see a summary yet. The free plan includes 3 a month. With Pro, you can enable automatic summaries in [your summary settings](/help/summary-templates/).
 - Verbi receives only the voice message you share, not your chats.
 
 ## Frequently asked questions
@@ -11950,7 +12121,7 @@ Es gibt keine Obergrenze für die Länge. Im kostenlosen Plan muss sie auf dem i
 
 URL: https://theverbi.com/pt/ajuda/transcrever-audio-do-whatsapp/
 Language: pt
-Last updated: 2026-11-16
+Last updated: 2026-12-17
 
 # Como transcrever um áudio do WhatsApp (ou do Telegram)?
 
@@ -11984,7 +12155,7 @@ Se o Verbi não aparecer na lista de compartilhar, atualize o app: as mensagens 
 
 ## Dá para resumir o áudio?
 
-Sim. No Pro, toda transcrição com pelo menos 200 caracteres ganha um resumo automático. O plano grátis inclui 3 resumos por mês; o automático usa o modelo padrão. Veja [os modelos de resumo](/pt/ajuda/modelos-de-resumo/).
+Sim. Se ainda não houver resumo, escolha o modelo e toque em Gerar resumo. O plano grátis inclui 3 resumos por mês. Veja como ajustar os [modelos de resumo](/pt/ajuda/modelos-de-resumo/).
 
 A transcrição fica no idioma do áudio, em português se a conversa foi em português. O resumo, o título e as respostas do chat saem no idioma do app: em português, com o app em português (a partir da versão 1.4.0 no iPhone e 1.2.0 no Android). [Veja os idiomas do app](/pt/ajuda/idiomas/)
 
@@ -18431,7 +18602,7 @@ Last updated: 2026-11-29
 
 URL: https://theverbi.com/help/summary-templates/
 Language: en
-Last updated: 2026-11-19
+Last updated: 2026-12-17
 
 # How do I choose a summary template?
 
@@ -18443,7 +18614,7 @@ Open a recording that has no summary yet, tap the template button in its Summary
 2. Tap the template button. Choose Summary Template opens with the eleven templates.
 3. Pick a template, then tap Generate Summary. The summary appears on screen while it’s being written.
 
-With Pro, you often don’t need to: Verbi writes a summary on its own after every transcript of 200 characters or more, with the recording’s template, which is your default.
+With Pro, you can turn on Write the summary automatically in Settings under Summary. With this option on, Verbi uses your selected template for transcripts of at least 200 characters.
 
 ## Which eleven templates are there?
 
@@ -18466,7 +18637,7 @@ With Pro, you often don’t need to: Verbi writes a summary on its own after eve
 - Default: until you choose a template, Verbi summarizes with Plain Summary. While your first automatic summary is being written, a one-time question under it asks how to summarize the recording; your answer has that summary written again with the template you pick and makes it your default. You can change the default at any time in Settings → Summary → Default summary template. When you import a video, you choose the template on the import screen each time, and that choice applies to that recording only. Every other new recording uses the default.
 - Free plan: 3 summaries every calendar month, renewed on the 1st. A transcript of 200 characters or more gets one automatically, with the default template. While you have any left, you can also tap Generate Summary yourself on a recording of any length and choose the template; that summary counts as one of the 3. A summary that fails isn’t counted. When all 3 are used, Generate Summary shows “No free summaries left this month”.
 - Under every summary there’s a thumbs up and a thumbs down. After a thumbs-down, you can say what was wrong and have the summary written again; on the free plan, the first such rewrite of a summary doesn’t use one of your 3.
-- Verbi Pro: a summary after every transcript of 200 characters or more, with no monthly limit.
+- Verbi Pro — Generate summaries as needed, with no monthly limit.
 - Under a finished summary there are also four buttons: Shorter, More detail, Change template and Edit. The first three have the summary written again, and on the free plan each of those counts as one of your 3. Edit lets you change the text yourself; Verbi asks before a rewrite replaces a summary you edited.
 - Summaries keep to what was said: owners and due dates appear only when someone stated them, and proposals are kept apart from decisions.
 - The summary is written in the app’s interface language. For very long recordings, it’s based on up to 200,000 characters of the transcript, about three hours of speech.
@@ -18479,7 +18650,7 @@ Yes. Tap Change template under the summary and pick another one; Shorter and Mor
 
 ### Why didn’t my recording get a summary?
 
-On the free plan, this month’s 3 summaries may be used up; new ones arrive on the 1st. A transcript shorter than 200 characters doesn’t get one automatically, but you can generate one.
+With Pro, check whether Write the summary automatically is on. On the free plan, check that you have a summary left this month. A transcript under 200 characters needs a manual request. Open Summary, choose a template and tap Generate Summary.
 
 ### Which language is the summary in?
 
@@ -18598,35 +18769,33 @@ In der Sprache der App, nicht in der Sprache der Aufnahme. Mehr unter [Sprachen]
 
 URL: https://theverbi.com/pt/ajuda/modelos-de-resumo/
 Language: pt
-Last updated: 2026-11-19
+Last updated: 2026-12-17
 
 # Como escolho o modelo do resumo?
 
-Numa gravação ainda sem resumo, a área do resumo mostra Gerar resumo e um botão de modelo, que abre Choose Summary Template (escolher modelo de resumo): escolha um dos onze modelos e gere o resumo. O plano grátis inclui 3 resumos por mês; o automático usa o modelo padrão, e um resumo pronto pode ser reescrito com os botões que ficam embaixo dele.
+Abra a transcrição, toque no botão de modelo na área Resumo e escolha uma opção. Use Notas de aula para estudar, Resumo simples para uma entrevista ou Lista de tarefas depois de uma reunião. Se ainda não houver resumo, toque em Gerar resumo.
 
 ## Quais são os onze modelos?
 
 - Resumo simples: o resumo da gravação, sem seções fixas; se você nunca escolher um modelo, o Verbi resume com este. A partir da versão 1.6.0 no iPhone e 1.4.0 no Android.
-- General Meeting (reunião geral).
-- 1:1 Meeting (reunião individual).
-- Daily Meeting (reunião diária).
-- Weekly Meeting (reunião semanal).
-- Lesson Notes (notas de aula).
-- Idea Capture (registro de ideias).
+- Reunião geral.
+- Reunião 1:1.
+- Reunião diária.
+- Reunião semanal.
+- Notas de aula.
+- Registro de ideias.
 - Consulta médica: o que o médico disse, os remédios e as doses como foram ditos, e os próximos passos. A partir da versão 1.6.0 no iPhone e 1.4.0 no Android.
-- Email Draft (rascunho de e-mail).
-- Action Items (lista de tarefas).
-- Blog Post (post de blog).
+- Rascunho de e-mail.
+- Lista de tarefas.
+- Post de blog.
 
 ## Como escolher o modelo e gerar o resumo?
 
 1. Abra uma gravação que já tem transcrição e ainda não tem resumo.
-2. Na área Summary (resumo), toque no botão do modelo para abrir Choose Summary Template (escolher modelo de resumo).
+2. Na área Resumo, toque no botão do modelo para abrir Escolher modelo de resumo.
 3. Escolha o modelo e toque em Gerar resumo. O resumo aparece na tela enquanto é escrito.
 
-No Pro, um resumo também é feito automaticamente depois de cada transcrição com pelo menos 200 caracteres, com o modelo da gravação.
-
-Os nomes dos botões aparecem aqui em inglês, com o sentido em português entre parênteses. A partir da versão 1.4.0 no iPhone e 1.2.0 no Android, o app mostra esses nomes em português: [veja o idioma do app](/pt/ajuda/idiomas/).
+No Pro, você pode ativar Escrever o resumo automaticamente em Ajustes, na seção Resumo. Com essa opção ativa, o Verbi usa o modelo escolhido para transcrições com pelo menos 200 caracteres.
 
 ## Plano grátis, modelo padrão e limites
 
@@ -18646,7 +18815,7 @@ Sim. Toque em “Trocar modelo” embaixo do resumo e escolha outro; “Mais cur
 
 ### O resumo é grátis?
 
-Três por mês, sim: eles renovam no dia 1º, o automático usa o modelo padrão e, quando você mesmo pede, escolhe o modelo. Ter um resumo de cada gravação faz parte do Verbi Pro.
+O plano grátis inclui 3 resumos por mês, renovados no dia 1º. No Pro, você pode gerar resumos sem limite mensal.
 
 ### Por que meu resumo saiu em inglês ou em turco?
 
