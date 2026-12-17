@@ -1,16 +1,14 @@
 # theverbi.com
-# Everything is open to crawlers except /app/, a noindex page that only
-# redirects phones to their app store.
+# Keep /app/ crawlable so its HTML noindex directive can be read.
 #
 # The named group lists the crawlers behind search engines and AI answers
 # (ChatGPT, Copilot, Gemini and AI Overviews, Claude, Perplexity, Apple,
 # DuckDuckGo, Alexa, Meta AI, Mistral, Common Crawl). Brave Search, which
 # Claude's web search uses, follows the Googlebot rules. A crawler that
-# matches a named group ignores the * group, so the rules are repeated.
+# matches a named group ignores the * group, so the allow rule is repeated.
 
 User-agent: *
 Allow: /
-Disallow: /app/
 
 User-agent: Googlebot
 User-agent: Google-Extended
@@ -33,6 +31,5 @@ User-agent: Meta-ExternalAgent
 User-agent: MistralAI-User
 User-agent: YandexBot
 Allow: /
-Disallow: /app/
 
 Sitemap: https://theverbi.com/sitemap.xml
