@@ -27,6 +27,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/language-picker.css">
+<script defer src="/assets/language-picker.js"></script>
 <link rel="stylesheet" href="/assets/about.css">
 <script type="application/ld+json">
 {
@@ -77,10 +79,27 @@
   <div class="wrap">
     <div class="nav">
       <a class="wordmark" href="/tr/">Verbi</a>
-      <nav class="lang" aria-label="Dil">
-        <a href="/about/" hreflang="en" lang="en" aria-label="English">EN</a>
-        <a href="/tr/hakkimizda/" hreflang="tr" lang="tr" aria-label="Türkçe" aria-current="page">TR</a>
-      </nav>
+      <details class="lang-picker">
+        <summary class="lang-trigger">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
+          </svg>
+          <span class="lang-label" data-i18n="lang.label">Dil</span>
+          <span class="lang-code">TR</span>
+        </summary>
+        <div class="lang-panel">
+          <div class="lang-head">
+            <h2 id="lang-title" tabindex="-1" data-i18n="lang.choose">Dil seçin</h2>
+            <button type="button" hidden data-i18n-aria="lang.close" aria-label="Kapat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+            </button>
+          </div>
+          <nav class="lang" data-i18n-aria="lang.label" aria-label="Dil">
+            <a href="/about/" hreflang="en" lang="en"><bdi>English</bdi></a>
+            <a href="/tr/hakkimizda/" hreflang="tr" lang="tr" aria-current="page"><bdi>Türkçe</bdi></a>
+          </nav>
+        </div>
+      </details>
     </div>
     <div class="intro">
       <div>
@@ -146,7 +165,7 @@
       let from = new URLSearchParams(location.search).get('utm_source') || '';
       if (!from && document.referrer) {
         const host = new URL(document.referrer).hostname;
-        if (host !== location.hostname) from = host;
+        if (host.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '')) from = host;
       }
       from = from.toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9._-]/g, '').slice(0, 40);
       if (!from) return;
@@ -156,6 +175,14 @@
         if (!referrer || /(^|&)utm_campaign=/.test(referrer)) return;
         url.searchParams.set('referrer', referrer + '&utm_campaign=' + from);
         a.href = url.toString();
+      });
+      // Keep only the sanitized source across language switches. Leave the
+      // generated links, canonical URLs and hreflang metadata clean in HTML.
+      document.querySelectorAll('.lang a[hreflang]').forEach(a => {
+        const target = new URL(a.href);
+        if (target.origin !== location.origin || target.searchParams.has('utm_source')) return;
+        target.searchParams.set('utm_source', from);
+        a.href = target.href;
       });
     } catch (e) { /* the links stay as built */ }
   })();

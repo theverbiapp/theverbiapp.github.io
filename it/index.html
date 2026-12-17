@@ -66,6 +66,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<link rel="stylesheet" href="/assets/language-picker.css">
+<script defer src="/assets/language-picker.js"></script>
 <script>document.documentElement.classList.add('js')</script>
 <!-- build:jsonld (build.mjs writes this block from I18N and content/guides.mjs) -->
 <script type="application/ld+json">
@@ -369,24 +371,6 @@ a { color: var(--accent); text-underline-offset: .18em; text-decoration-thicknes
 .wordmark {
   font-size: var(--t-24); font-weight: var(--w-display); letter-spacing: -.035em;
   color: inherit; text-decoration: none;
-}
-/* Real links to /, /tr/ and /de/, so crawlers find every language. */
-/* Twenty languages: on a narrow desktop window they wrap under each other instead of running off the page. */
-.lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
-.lang a {
-  display: inline-grid; place-items: center;
-  font: 600 var(--t-14)/1 var(--font); color: var(--on-stage-2); text-decoration: none;
-  border: 1px solid transparent; border-radius: 999px;
-  min-width: 44px; min-height: 44px; padding: 0 14px;
-  transition: border-color .2s, color .2s;
-}
-.lang a:hover { color: var(--on-stage); }
-.lang a[aria-current] { color: var(--on-stage); border-color: var(--stage-rule); }
-/* Seven languages do not fit beside the wordmark on a phone: they wrap to a row of their own. */
-@media (max-width: 560px) {
-  .nav { flex-wrap: wrap; row-gap: 4px; }
-  .lang { flex-wrap: wrap; justify-content: flex-start; gap: 2px; margin-inline-start: -10px; }
-  .lang a { min-width: 40px; padding: 0 10px; }
 }
 /* German compounds are long; let headings break them properly on a phone. */
 h1, h2, h3, dt, summary { overflow-wrap: break-word; }
@@ -767,28 +751,45 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
   <div class="wrap">
     <div class="nav">
       <a class="wordmark" href="#top" id="top">Verbi</a>
-      <nav class="lang" data-i18n-aria="lang.label" aria-label="Lingua">
-        <a href="/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
-        <a href="/tr/" hreflang="tr" lang="tr" data-lang="tr" aria-label="Türkçe">TR</a>
-        <a href="/de/" hreflang="de" lang="de" data-lang="de" aria-label="Deutsch">DE</a>
-        <a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" aria-label="Português">PT</a>
-        <a href="/es/" hreflang="es" lang="es" data-lang="es" aria-label="Español">ES</a>
-        <a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" aria-label="Français">FR</a>
-        <a href="/it/" hreflang="it" lang="it" data-lang="it" aria-label="Italiano" aria-current="true">IT</a>
-        <a href="/ar/" hreflang="ar" lang="ar" data-lang="ar" aria-label="العربية">AR</a>
-        <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русский">RU</a>
-        <a href="/ja/" hreflang="ja" lang="ja" data-lang="ja" aria-label="日本語">JA</a>
-        <a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" aria-label="한국어">KO</a>
-        <a href="/id/" hreflang="id" lang="id" data-lang="id" aria-label="Bahasa Indonesia">ID</a>
-        <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl" aria-label="Nederlands">NL</a>
-        <a href="/pl/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
-        <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-label="简体中文">ZH</a>
-        <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिन्दी">HI</a>
-        <a href="/sv/" hreflang="sv" lang="sv" data-lang="sv" aria-label="Svenska">SV</a>
-        <a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" aria-label="Tiếng Việt">VI</a>
-        <a href="/he/" hreflang="he" lang="he" data-lang="he" aria-label="עברית">HE</a>
-        <a href="/el/" hreflang="el" lang="el" data-lang="el" aria-label="Ελληνικά">EL</a>
-      </nav>
+      <details class="lang-picker">
+        <summary class="lang-trigger">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
+          </svg>
+          <span class="lang-label" data-i18n="lang.label">Lingua</span>
+          <span class="lang-code">IT</span>
+        </summary>
+        <div class="lang-panel">
+          <div class="lang-head">
+            <h2 id="lang-title" tabindex="-1" data-i18n="lang.choose">Scegli una lingua</h2>
+            <button type="button" hidden data-i18n-aria="lang.close" aria-label="Chiudi">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+            </button>
+          </div>
+          <nav class="lang" data-i18n-aria="lang.label" aria-label="Lingua">
+            <a href="/" hreflang="en" lang="en" data-lang="en"><bdi>English</bdi></a>
+            <a href="/tr/" hreflang="tr" lang="tr" data-lang="tr"><bdi>Türkçe</bdi></a>
+            <a href="/de/" hreflang="de" lang="de" data-lang="de"><bdi>Deutsch</bdi></a>
+            <a href="/pt/" hreflang="pt" lang="pt" data-lang="pt"><bdi>Português</bdi></a>
+            <a href="/es/" hreflang="es" lang="es" data-lang="es"><bdi>Español</bdi></a>
+            <a href="/fr/" hreflang="fr" lang="fr" data-lang="fr"><bdi>Français</bdi></a>
+            <a href="/it/" hreflang="it" lang="it" data-lang="it" aria-current="page"><bdi>Italiano</bdi></a>
+            <a href="/ar/" hreflang="ar" lang="ar" data-lang="ar"><bdi>العربية</bdi></a>
+            <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru"><bdi>Русский</bdi></a>
+            <a href="/ja/" hreflang="ja" lang="ja" data-lang="ja"><bdi>日本語</bdi></a>
+            <a href="/ko/" hreflang="ko" lang="ko" data-lang="ko"><bdi>한국어</bdi></a>
+            <a href="/id/" hreflang="id" lang="id" data-lang="id"><bdi>Bahasa Indonesia</bdi></a>
+            <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl"><bdi>Nederlands</bdi></a>
+            <a href="/pl/" hreflang="pl" lang="pl" data-lang="pl"><bdi>Polski</bdi></a>
+            <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh"><bdi>简体中文</bdi></a>
+            <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi"><bdi>हिन्दी</bdi></a>
+            <a href="/sv/" hreflang="sv" lang="sv" data-lang="sv"><bdi>Svenska</bdi></a>
+            <a href="/vi/" hreflang="vi" lang="vi" data-lang="vi"><bdi>Tiếng Việt</bdi></a>
+            <a href="/he/" hreflang="he" lang="he" data-lang="he"><bdi>עברית</bdi></a>
+            <a href="/el/" hreflang="el" lang="el" data-lang="el"><bdi>Ελληνικά</bdi></a>
+          </nav>
+        </div>
+      </details>
     </div>
 
     <div class="hero">
@@ -1105,7 +1106,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       let from = new URLSearchParams(location.search).get('utm_source') || '';
       if (!from && document.referrer) {
         const host = new URL(document.referrer).hostname;
-        if (host !== location.hostname) from = host;
+        if (host.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '')) from = host;
       }
       from = from.toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9._-]/g, '').slice(0, 40);
       if (!from) return;
@@ -1115,6 +1116,14 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
         if (!referrer || /(^|&)utm_campaign=/.test(referrer)) return;
         url.searchParams.set('referrer', referrer + '&utm_campaign=' + from);
         a.href = url.toString();
+      });
+      // Keep only the sanitized source across language switches. Leave the
+      // generated links, canonical URLs and hreflang metadata clean in HTML.
+      document.querySelectorAll('.lang a[hreflang]').forEach(a => {
+        const target = new URL(a.href);
+        if (target.origin !== location.origin || target.searchParams.has('utm_source')) return;
+        target.searchParams.set('utm_source', from);
+        a.href = target.href;
       });
     } catch (e) { /* the links stay as built */ }
   })();
@@ -1129,6 +1138,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: AI note taker and voice recorder',
       'meta.desc': 'Verbi records meetings, lectures and interviews, writes them down in 39 languages and gives you a summary with a to-do list.',
       'lang.label': 'Language',
+      'lang.choose': 'Choose a language',
+      'lang.close': 'Close',
       'rec.live': 'Recording',
       'rec.done': 'Notes ready',
       'hero.title': 'You talk. Verbi takes the notes.',
@@ -1257,6 +1268,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: Ses kaydını yazıya çeviren not alma uygulaması',
       'meta.desc': 'Verbi toplantıları, dersleri ve röportajları kaydeder, 39 dilde yazıya döker ve görev listesiyle birlikte bir özet çıkarır.',
       'lang.label': 'Dil',
+      'lang.choose': 'Dil seçin',
+      'lang.close': 'Kapat',
       'rec.live': 'Kaydediliyor',
       'rec.done': 'Notlarınız hazır',
       'hero.title': 'Siz konuşun. Notları Verbi tutsun.',
@@ -1385,6 +1398,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: Diktiergerät mit Transkription und KI-Notizen',
       'meta.desc': 'Verbi nimmt Besprechungen, Vorlesungen und Interviews auf, transkribiert sie in 39 Sprachen und erstellt eine Zusammenfassung mit To-do-Liste.',
       'lang.label': 'Sprache',
+      'lang.choose': 'Sprache wählen',
+      'lang.close': 'Schließen',
       'rec.live': 'Aufnahme läuft',
       'rec.done': 'Notizen fertig',
       'hero.title': 'Du sprichst. Verbi schreibt mit.',
@@ -1513,6 +1528,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: gravador de voz que transcreve e resume',
       'meta.desc': 'O Verbi grava reuniões, aulas e entrevistas e transcreve em 39 idiomas, incluindo o português. Resumos de IA com lista de tarefas, fiéis ao que foi dito.',
       'lang.label': 'Idioma',
+      'lang.choose': 'Escolha um idioma',
+      'lang.close': 'Fechar',
       'rec.live': 'Gravando',
       'rec.done': 'Notas prontas',
       'hero.title': 'Você fala. O Verbi anota.',
@@ -1641,6 +1658,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: grabadora de voz que transcribe y resume con IA',
       'meta.desc': 'Verbi graba reuniones, clases y entrevistas, las pasa a texto en 39 idiomas y te da un resumen con la lista de tareas, fiel a lo que se dijo.',
       'lang.label': 'Idioma',
+      'lang.choose': 'Elige un idioma',
+      'lang.close': 'Cerrar',
       'rec.live': 'Grabando',
       'rec.done': 'Notas listas',
       'hero.title': 'Tú hablas. Verbi toma nota.',
@@ -1769,6 +1788,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi : dictaphone avec transcription et notes IA',
       'meta.desc': 'Verbi enregistre réunions, cours et entretiens, les retranscrit en 39 langues et rédige un résumé avec la liste des tâches. Des heures de transcription avec Pro et MAX.',
       'lang.label': 'Langue',
+      'lang.choose': 'Choisir une langue',
+      'lang.close': 'Fermer',
       'rec.live': 'Enregistrement',
       'rec.done': 'Notes prêtes',
       'hero.title': 'Vous parlez. Verbi prend les notes.',
@@ -1897,6 +1918,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: registratore vocale con trascrizione e appunti AI',
       'meta.desc': 'Verbi registra riunioni, lezioni e interviste, le trascrive in 39 lingue, italiano compreso, e prepara un riassunto con le cose da fare.',
       'lang.label': 'Lingua',
+      'lang.choose': 'Scegli una lingua',
+      'lang.close': 'Chiudi',
       'rec.live': 'Registrazione',
       'rec.done': 'Appunti pronti',
       'hero.title': 'Tu parli. Verbi prende appunti.',
@@ -2025,6 +2048,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: ИИ-диктофон и помощник для заметок',
       'meta.desc': 'Verbi записывает встречи, лекции и интервью, расшифровывает их на 39 языках, включая русский, и готовит резюме со списком задач.',
       'lang.label': 'Язык',
+      'lang.choose': 'Выберите язык',
+      'lang.close': 'Закрыть',
       'rec.live': 'Идёт запись',
       'rec.done': 'Заметки готовы',
       'hero.title': 'Вы говорите. Verbi пишет заметки.',
@@ -2153,6 +2178,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: مسجّل صوتي ومدوّن ملاحظات بالذكاء الاصطناعي',
       'meta.desc': 'يسجّل Verbi الاجتماعات والمحاضرات والمقابلات، ويفرّغها نصًّا بـ 39 لغة منها العربية، ويعدّ لك ملخصًا مع قائمة مهام.',
       'lang.label': 'اللغة',
+      'lang.choose': 'اختر اللغة',
+      'lang.close': 'إغلاق',
       'rec.live': 'جارٍ التسجيل',
       'rec.done': 'الملاحظات جاهزة',
       'hero.title': 'أنت تتحدث. وVerbi يدوّن الملاحظات.',
@@ -2281,6 +2308,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: AIボイスレコーダー＆議事録メモアプリ',
       'meta.desc': 'Verbiは会議・講義・インタビューを録音し、日本語を含む39言語で文字起こしして、やることリスト付きの要約まで作ります。',
       'lang.label': '言語',
+      'lang.choose': '言語を選択',
+      'lang.close': '閉じる',
       'rec.live': '録音中',
       'rec.done': 'メモの準備ができました',
       'hero.title': '話すのはあなた。メモはVerbiが。',
@@ -2409,6 +2438,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: AI 음성 녹음기 · 노트 작성 앱',
       'meta.desc': 'Verbi는 회의, 강의, 인터뷰를 녹음하고 한국어를 포함한 39개 언어로 텍스트로 변환한 뒤, 할 일 목록이 담긴 요약까지 만들어 줍니다.',
       'lang.label': '언어',
+      'lang.choose': '언어 선택',
+      'lang.close': '닫기',
       'rec.live': '녹음 중',
       'rec.done': '노트가 준비되었습니다',
       'hero.title': '말하세요. 기록은 Verbi가.',
@@ -2537,6 +2568,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi：AI 录音笔记助手',
       'meta.desc': 'Verbi 可录制会议、课堂和采访，用包括中文在内的 39 种语言转写成文字，并生成带待办事项的摘要。',
       'lang.label': '语言',
+      'lang.choose': '选择语言',
+      'lang.close': '关闭',
       'rec.live': '录音中',
       'rec.done': '笔记已就绪',
       'hero.title': '你来说，笔记交给 Verbi。',
@@ -2665,6 +2698,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: perekam suara dan pencatat AI',
       'meta.desc': 'Verbi merekam rapat, kuliah, dan wawancara, mentranskripsikannya dalam 39 bahasa termasuk bahasa Indonesia, lalu membuat ringkasan beserta daftar tugas.',
       'lang.label': 'Bahasa',
+      'lang.choose': 'Pilih bahasa',
+      'lang.close': 'Tutup',
       'rec.live': 'Merekam',
       'rec.done': 'Catatan siap',
       'hero.title': 'Anda bicara. Verbi mencatat.',
@@ -2793,6 +2828,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: AI-notulist en voicerecorder',
       'meta.desc': 'Verbi neemt vergaderingen, colleges en interviews op, zet ze in 39 talen om in tekst, waaronder Nederlands, en maakt een samenvatting met een takenlijst.',
       'lang.label': 'Taal',
+      'lang.choose': 'Kies een taal',
+      'lang.close': 'Sluiten',
       'rec.live': 'Opname loopt',
       'rec.done': 'Notities klaar',
       'hero.title': 'Jij praat. Verbi noteert.',
@@ -2921,6 +2958,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: dyktafon AI i asystent notatek',
       'meta.desc': 'Verbi nagrywa spotkania, wykłady i wywiady, transkrybuje je w 39 językach, także po polsku, i przygotowuje podsumowanie z listą zadań.',
       'lang.label': 'Język',
+      'lang.choose': 'Wybierz język',
+      'lang.close': 'Zamknij',
       'rec.live': 'Nagrywanie',
       'rec.done': 'Notatki gotowe',
       'hero.title': 'Ty mówisz. Verbi notuje.',
@@ -3049,6 +3088,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: AI नोट टेकर और वॉइस रिकॉर्डर',
       'meta.desc': 'Verbi मीटिंग, लेक्चर और इंटरव्यू रिकॉर्ड करता है, उन्हें हिन्दी समेत 39 भाषाओं में लिखता है और आपको टू-डू लिस्ट के साथ सारांश देता है।',
       'lang.label': 'भाषा',
+      'lang.choose': 'भाषा चुनें',
+      'lang.close': 'बंद करें',
       'rec.live': 'रिकॉर्डिंग जारी',
       'rec.done': 'नोट्स तैयार',
       'hero.title': 'आप बोलें। Verbi नोट्स लेगा।',
@@ -3168,6 +3209,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: AI-diktafon som antecknar åt dig',
       'meta.desc': 'Verbi spelar in möten, föreläsningar och intervjuer, skriver ut dem på 39 språk, svenska inräknat, och ger dig en sammanfattning med en att göra-lista.',
       'lang.label': 'Språk',
+      'lang.choose': 'Välj språk',
+      'lang.close': 'Stäng',
       'rec.live': 'Spelar in',
       'rec.done': 'Anteckningarna är klara',
       'hero.title': 'Du pratar. Verbi antecknar.',
@@ -3287,6 +3330,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: ứng dụng ghi âm và ghi chú bằng AI',
       'meta.desc': 'Verbi ghi âm cuộc họp, bài giảng và phỏng vấn, chép lời bằng 39 ngôn ngữ, trong đó có tiếng Việt, và đưa bạn bản tóm tắt kèm danh sách việc cần làm.',
       'lang.label': 'Ngôn ngữ',
+      'lang.choose': 'Chọn ngôn ngữ',
+      'lang.close': 'Đóng',
       'rec.live': 'Đang ghi âm',
       'rec.done': 'Ghi chú đã sẵn sàng',
       'hero.title': 'Bạn nói. Verbi ghi chép.',
@@ -3406,6 +3451,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: רישום הערות ומקליט קול מבוססי AI',
       'meta.desc': 'Verbi מקליטה פגישות, הרצאות וראיונות, מתמללת אותם ב-39 שפות, ובהן עברית, ונותנת לכם סיכום עם רשימת משימות.',
       'lang.label': 'שפה',
+      'lang.choose': 'בחירת שפה',
+      'lang.close': 'סגירה',
       'rec.live': 'מקליט',
       'rec.done': 'ההערות מוכנות',
       'hero.title': 'אתם מדברים. Verbi רושמת את ההערות.',
@@ -3525,6 +3572,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       'meta.title': 'Verbi: σημειώσεις με AI και εφαρμογή ηχογράφησης',
       'meta.desc': 'Το Verbi ηχογραφεί συσκέψεις, διαλέξεις και συνεντεύξεις, τις γράφει σε 39 γλώσσες, μεταξύ τους και στα Ελληνικά, και σας δίνει μια σύνοψη με λίστα εργασιών.',
       'lang.label': 'Γλώσσα',
+      'lang.choose': 'Επιλογή γλώσσας',
+      'lang.close': 'Κλείσιμο',
       'rec.live': 'Ηχογραφεί',
       'rec.done': 'Οι σημειώσεις είναι έτοιμες',
       'hero.title': 'Εσείς μιλάτε. Το Verbi κρατά σημειώσεις.',
@@ -4887,6 +4936,7 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
     const b = BADGES[lang];
     $$('img.badge-apple').forEach(img => { [img.src, img.width, img.height] = b.apple; });
     $$('img.badge-play').forEach(img => { [img.src, img.width, img.height] = b.play; });
+    $('.lang-code').textContent = lang.toUpperCase();
     $$('.lang a').forEach(a => {
       if (a.dataset.lang === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });

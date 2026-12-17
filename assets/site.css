@@ -1,7 +1,7 @@
 /* Styles for the guide and comparison pages build.mjs generates (/voice-to-text/, /tr/…, /de/…).
    A trimmed copy of the home page's look: the colour tokens mirror the :root in
    index.html, which keeps its own inline styles so it renders without this
-   request. Change a token in both places. Mobile first, no JavaScript. */
+   request. Change a token in both places. Mobile first. The language panel works without JavaScript. */
 :root {
   --stage: #5532BD;
   --on-stage: #FFFFFF;
@@ -91,23 +91,6 @@ a { color: var(--accent); text-underline-offset: .18em; text-decoration-thicknes
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
 .wordmark { font-size: var(--t-24); font-weight: 760; letter-spacing: -.035em; color: inherit; text-decoration: none; }
-/* Twenty languages: on a narrow desktop window they wrap under each other instead of running off the page. */
-.lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
-.lang a {
-  display: inline-grid; place-items: center;
-  font: 600 var(--t-14)/1 var(--font); color: var(--on-stage-2); text-decoration: none;
-  border: 1px solid transparent; border-radius: 999px;
-  min-width: 44px; min-height: 44px; padding: 0 14px;
-  transition: border-color .2s, color .2s;
-}
-.lang a:hover { color: var(--on-stage); }
-.lang a[aria-current] { color: var(--on-stage); border-color: var(--stage-rule); }
-/* Seven languages do not fit beside the wordmark on a phone: they wrap to a row of their own. */
-@media (max-width: 560px) {
-  .nav { flex-wrap: wrap; row-gap: 4px; }
-  .lang { flex-wrap: wrap; justify-content: flex-start; gap: 2px; margin-inline-start: -10px; }
-  .lang a { min-width: 40px; padding: 0 10px; }
-}
 
 .intro { max-width: 940px; padding-block: clamp(20px, 5vw, 64px) clamp(48px, 8vw, 96px); }
 .kicker { margin: 0 0 14px; font-size: var(--t-16); font-weight: 600; color: var(--on-stage-2); }

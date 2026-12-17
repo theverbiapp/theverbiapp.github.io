@@ -1,0 +1,80 @@
+/* The same trigger and grid work as a native disclosure and a modal. */
+.lang-trigger, .lang-head button {
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  color: inherit; border: 0; background: transparent; border-radius: 999px;
+  min-width: 44px; min-height: 44px; padding: 0;
+}
+.lang-trigger {
+  gap: 8px; padding: 0 9px; margin-inline-end: -6px;
+  font: 600 .9375rem/1.3 var(--font); list-style: none;
+}
+.lang-trigger::-webkit-details-marker { display: none; }
+.lang-trigger:hover { background: rgba(255,255,255,.13); }
+.lang-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  white-space: nowrap; clip-path: inset(50%);
+}
+.nav:has(.lang-picker[open]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+.nav:has(.lang-picker[open]) .wordmark { grid-area: 1 / 1; place-self: start; z-index: 1; }
+.lang-picker[open] { grid-area: 1 / 1; min-width: 0; }
+.lang-picker[open] .lang-trigger { width: fit-content; margin-inline-start: auto; }
+.lang-picker[open] .lang-panel { margin-top: 10px; border-radius: 20px; }
+
+.lang-dialog {
+  border: 0; padding: 0; background: transparent; color: var(--ink);
+  width: min(47.5rem, 100% - 32px); max-width: none; max-height: none;
+  border-radius: 26px; box-shadow: 0 16px 54px rgba(20,10,50,.22);
+}
+.lang-dialog::backdrop { background: rgba(24,11,64,.52); backdrop-filter: blur(3px); }
+html:has(.lang-dialog[open]) { overflow: hidden; }
+.lang-panel {
+  --focus: var(--accent);
+  color: var(--ink); background: var(--surface); border-radius: inherit;
+  display: flex; flex-direction: column; gap: 16px; padding: 26px;
+  max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px);
+}
+.lang-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lang-head h2 { margin: 0; font: 700 var(--t-24)/1.25 var(--font); letter-spacing: -.03em; outline: none; }
+.lang-head button[hidden] { display: none; }
+.lang-head button {
+  background: radial-gradient(circle closest-side, var(--paper) 76%, transparent 77%);
+}
+.lang-head button:hover { background: var(--seg-bg); }
+.lang {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 8px; overflow-y: auto; overscroll-behavior: contain; padding: 3px;
+}
+.lang a {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  text-align: center; font: 530 .9375rem/1.3 var(--font); text-decoration: none;
+  min-height: 53px; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 11px;
+  color: inherit; overflow-wrap: anywhere;
+}
+.lang a:hover { background: var(--paper); }
+.lang a:focus-visible { outline-offset: 0; }
+.lang a[aria-current] {
+  background: var(--seg-bg); border-color: currentColor; color: var(--accent);
+  box-shadow: inset 0 0 0 .5px currentColor; font-weight: 670;
+}
+.lang a[aria-current]::after {
+  content: ""; flex: none; width: 7px; height: 12px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg);
+}
+@media (max-width: 570px) {
+  .lang-dialog {
+    inset: auto 0 0; width: 100%; margin: 0;
+    border-radius: 24px 24px 0 0;
+  }
+  .lang-panel {
+    padding: 12px 13px max(15px, env(safe-area-inset-bottom)); gap: 7px;
+    max-height: calc(100vh - 14px); max-height: calc(100dvh - 14px);
+  }
+  .lang-head { padding-inline: 7px; }
+  .lang-head h2 { font-size: var(--t-21); }
+  .lang { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 6px; }
+  .lang a { min-height: 44px; padding: 3px 5px; font-size: var(--t-14); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lang-dialog[open] { animation: lang-enter .18s ease-out; }
+  @keyframes lang-enter { from { opacity: 0; transform: translateY(14px); } }
+}
