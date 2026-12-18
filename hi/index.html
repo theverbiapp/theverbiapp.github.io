@@ -730,6 +730,16 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* The annual plan notice is readable with JavaScript disabled. */
+.annual-link { color: var(--on-stage); display: inline-block; font-weight: 600; font-size: 15px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; padding-block: 10px; }
+#annual-update { scroll-margin-top: 84px; padding-block: clamp(36px, 6vw, 72px); color: var(--ink); background: var(--surface); border-bottom: 1px solid var(--rule); }
+#annual-update article { max-width: 72ch; margin-inline: auto; }
+#annual-update h2 { font-size: clamp(24px, 3.5vw, 38px); line-height: 1.16; text-wrap: balance; margin: 10px 0 20px; }
+#annual-update time { font-size: 14px; color: var(--ink-2); }
+#annual-update p { margin-block: 14px; line-height: 1.6; font-size: 17px; }
+#annual-update a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+html:lang(tr) .annual-en, html:not(:lang(tr)) .annual-tr { display: none; }
 </style>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4de29707339a4074a5fba9aadea4b20c"}'></script>
 </head>
@@ -799,6 +809,8 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
         </div>
       </details>
     </div>
+
+    <a class="annual-link" href="#annual-update" dir="ltr"><span class="annual-en" lang="en">Original unlimited annual plan ending · Limits and refunds ↓</span><span class="annual-tr" lang="tr">Eski sınırsız yıllık plan sona eriyor · Sınırlar ve iadeler ↓</span></a>
 
     <div class="hero">
       <p class="rec is-done" aria-hidden="true">
@@ -1054,6 +1066,26 @@ html[dir="rtl"] .caret { margin-left: -.1em; margin-right: .05em; }
       <img class="cta-icon" src="/assets/icon-512.webp" width="260" height="260" loading="lazy" alt="">
     </div>
   </section>
+<section id="annual-update" dir="ltr">
+  <div class="wrap">
+    <article class="annual-en" lang="en">
+      <time datetime="2026-12-18">18 December 2026</time>
+      <h2>Verbi’s original unlimited annual plan is ending</h2>
+      <p>We removed the original unlimited annual subscription from the App Store on 18 December. You won’t be charged for another year on this plan. Current hourly Pro and MAX plans are unaffected. We have not set a final service date.</p>
+      <p><strong>What has changed.</strong> We sold this plan with unlimited transcription. As of 18 December, we limit transcription to 20 recordings or two hours of audio per day, whichever comes first. Imported files count. The allowance resets at midnight in Türkiye (UTC+3). If a file would exceed the remaining allowance, it won’t be transcribed. The app may show a temporary service error. You can still record locally and access your saved recordings.</p>
+      <p><strong>Refunds.</strong> We are asking Apple to refund the full price of the current year to everyone affected. Apple decides eligibility and the amount. A refund is not yet confirmed. You can also <a href="https://reportaproblem.apple.com/">request a refund from Apple</a>.</p>
+      <p>For questions about access or to challenge a restriction, email <a href="mailto:onur@theverbi.com">onur@theverbi.com</a>. You don’t need to send any recordings. <a href="/tr/#annual-update" lang="tr">Türkçe</a></p>
+    </article>
+    <article class="annual-tr" lang="tr">
+      <time datetime="2026-12-18">18 Aralık 2026</time>
+      <h2>Verbi’nin eski sınırsız yıllık planı sona eriyor</h2>
+      <p>Eski sınırsız yıllık aboneliği 18 Aralık’ta App Store’dan kaldırdık. Bu plan yenilenmeyecek ve gelecek yıl için sizden ücret alınmayacak. Güncel saat kotalı Pro ve MAX planlarında değişiklik yok. Hizmetin tamamen sona ereceği tarih henüz belirlenmedi.</p>
+      <p><strong>Ne değişti?</strong> Bu planı sınırsız transkripsiyon hakkıyla satmıştık. 18 Aralık’tan itibaren günlük yazıya çevirme sınırı 20 kayıt veya toplam iki saat ses. Hangisine önce ulaşırsanız o sınır geçerli olur. İçe aktarılan dosyalar da sayılır. Haklarınız her gece Türkiye saatiyle 00.00’da yenilenir. Kalan hakkınızı aşacak bir dosya yazıya çevrilmez. Uygulama bu durumda geçici bir hizmet hatası gösterebilir. Cihazınızda ses kaydı yapabilir ve kaydettiğiniz dosyalara erişebilirsiniz.</p>
+      <p><strong>İadeler.</strong> Apple’dan bu plandaki herkesin mevcut yıllık dönem için ödediği tutarın tamamını iade etmesini istiyoruz. İadeye uygunluğu ve tutarı Apple belirliyor. İade henüz kesinleşmedi. İsterseniz <a href="https://reportaproblem.apple.com/">Apple’a kendiniz de iade başvurusu yapabilirsiniz</a>.</p>
+      <p>Erişimle ilgili sorularınızı veya kısıtlamaya itirazınızı <a href="mailto:onur@theverbi.com">onur@theverbi.com</a> adresine yazabilirsiniz. Ses kayıtlarınızı göndermeniz gerekmez. <a href="/#annual-update" lang="en">English</a></p>
+    </article>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
