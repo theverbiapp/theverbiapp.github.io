@@ -2566,11 +2566,23 @@ On your phone: Verbi has no account and no cloud sync. To transcribe, the audio 
 
 URL: https://theverbi.com/tr/ders-kaydi-yaziya-cevirme/
 Language: tr
-Last updated: 2026-11-16
+Last updated: 2026-12-25
 
-# Ders kaydını yazıya ve ders notuna çevirme
+# Bir ders kaydından nasıl bir çalışma notu çıkar?
 
-Verbi, iPhone ve Android için transkripti sizin yerinize yazan bir ders kayıt uygulamasıdır: dersi telefonunuzla kaydedin, Verbi dersin tamamını Türkçe dahil 39 dilde yazıya döksün ve bunu yalnızca hocanın anlattıklarına dayanan bir ders notuna çevirsin. Her ay 60 dakika transkripsiyonla ücretsiz başlarsınız.
+Dersi kaydetmeden önce izin alın. Verbi’de kayıt yazıya döküldüğünde Özet sekmesinden Ders Notu şablonunu seçin ve Özet Oluştur’a dokunun.
+
+## Örnek ders anlatımı
+
+“Bir ürün 80 liradan 100 liraya çıktı. Aradaki 20 lirayı başlangıç fiyatına, yani 80’e bölüyoruz. Artış yüzde 25. Gelecek derse kadar fiyat 100 liradan 80 liraya düşerse azalmanın yüzde kaç olacağını hesaplayın.”
+
+## Örnek çalışma notu
+
+- Kural — Fiyat farkını başlangıç fiyatına bölüp 100 ile çarpın.
+- Dersteki örnek — 20 ÷ 80 × 100 = %25 artış.
+- Ödev — 100 liradan 80 liraya düşüşün yüzdesini bulun.
+
+Bu örnek, bir açıklama ile ödevi nasıl ayırabileceğinizi gösterir. Çalışmaya başlamadan önce sayıları ve ödevin teslim zamanını kayıttan kontrol edin.
 
 ## Ders kaydı nasıl ders notuna çevrilir?
 
@@ -2603,6 +2615,10 @@ Evet. Ücretsiz plan ayda 60 dakika transkripsiyon, canlı transkripsiyon (iPhon
 Bütün bir dönem boyunca her dersten sonra ders notu için Verbi Pro saatlerce transkripsiyon (ayda 20 saat, haftalık planda haftada 5 saat; MAX’ta iki katı), her transkript için özet, çeviri, transkriptle sohbet, dışa aktarma, iPhone’da yüksek kaliteli canlı transkripsiyon ve 15 günden sonra da saklanan kayıtlar sunar. Kayıtlarınız ve transkriptleriniz telefonunuzda saklanır; transkripsiyon ve özet için nelerin gönderildiğini [gizlilik politikası](https://theverbi.com/privacy-policy/#tr) anlatır.
 
 ## Sık sorulan sorular
+
+### Dersin tam metnini mi, özetini mi kullanmalıyım?
+
+Tekrar yaparken ders notundan başlayın. Bir formüldeki sayıyı veya hocanın kullandığı terimi kontrol etmek için tam metindeki zaman damgasından yararlanıp kaydın ilgili bölümünü dinleyin.
 
 ### 90 dakikalık bir dersi kaydedebilir miyim?
 
