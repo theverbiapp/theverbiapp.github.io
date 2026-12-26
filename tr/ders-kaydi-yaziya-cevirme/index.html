@@ -309,6 +309,24 @@
   </div>
 </footer>
 <script>
+  // Use the published lecture page for this Instagram link only.
+  (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      const tags = { utm_source: 'tr_kampus_ig01', utm_medium: 'organic_social', utm_campaign: 'ders_notu_01' };
+      if (!Object.entries(tags).every(([k, v]) => q.getAll(k).length === 1 && q.get(k) === v)) return;
+      document.querySelectorAll('a.store[href^="https://apps.apple.com/"]').forEach(a => {
+        const url = new URL(a.href);
+        if (url.origin !== 'https://apps.apple.com' || url.pathname !== '/app/apple-store/id6752242891' ||
+            url.searchParams.get('ct') !== 'site_tr_ders_kaydi' || !url.searchParams.has('pt') || url.searchParams.has('ppid')) return;
+        url.searchParams.set('ppid', 'd241ba35-efb8-483f-a8d1-87d1152d1bf4');
+        url.searchParams.set('ct', 'tr_kampus_ig01');
+        a.href = url.href;
+      });
+    } catch { /* Keep the existing links. */ }
+  })();
+</script>
+<script>
   // Who sent this visitor (WEB-11). The tag the visit arrived with
   // (?utm_source=…), or else the referring site's host, goes to Google Play
   // as utm_campaign, next to the page's own utm_source=site_…; the install
