@@ -12187,11 +12187,21 @@ Es gibt keine Obergrenze für die Länge. Im kostenlosen Plan muss sie auf dem i
 
 URL: https://theverbi.com/pt/ajuda/transcrever-audio-do-whatsapp/
 Language: pt
-Last updated: 2026-12-17
+Last updated: 2027-01-01
 
 # Como transcrever um áudio do WhatsApp (ou do Telegram)?
 
-Compartilhe a mensagem de voz do WhatsApp ou do Telegram com o Verbi: no iPhone, escolha Verbi no menu de compartilhar e depois abra o app; no Android, o Verbi abre sozinho e importa o áudio. O áudio é transcrito do começo ao fim, em português ou em qualquer um dos 39 idiomas, sem teto de duração; no Pro e no MAX, ele conta nas horas do plano e, no plano grátis, nos 60 minutos de transcrição do mês.
+O Verbi transcreve e resume áudios longos do WhatsApp e do Telegram. Selecione a mensagem de voz e compartilhe com o Verbi. No iPhone, abra o Verbi depois de compartilhar. No Android, o app abre sozinho. Para ler o resumo, abra a gravação e toque na aba Resumo.
+
+## E se a pessoa corrigir a data no meio do áudio?
+
+Escrevemos esta mensagem fictícia e o exemplo de resumo para mostrar como registrar a data corrigida.
+
+Trecho da mensagem · “Pode buscar o bolo dia 12 às dez da manhã. Opa, olhei o pedido errado. O seu é pro dia 13, também às dez da manhã. Na retirada, mostre o número do pedido.”
+
+Exemplo de resumo · Retire o bolo no dia 13, às 10h. Apresente o número do pedido.
+
+Antes de sair, procure “pedido errado” na transcrição e ouça esse trecho. Assim você confirma a data sem ouvir o áudio inteiro de novo.
 
 ## Como transcrever um áudio do WhatsApp no iPhone?
 
@@ -12213,7 +12223,7 @@ Se o Verbi não aparecer na lista de compartilhar, atualize o app: as mensagens 
 
 ## Áudios longos, formatos e plano grátis
 
-- Mensagens de voz não têm teto de duração nem de tamanho: um áudio longo é transcrito inteiro, como qualquer arquivo. No Pro e no MAX, a duração conta nas [horas do plano](/pt/ajuda/horas-pro-e-max/).
+- No Pro e no MAX, a duração do áudio conta nas [horas do plano](/pt/ajuda/horas-pro-e-max/).
 - O WhatsApp guarda áudios em .opus e o Telegram em .ogg ou .oga. No iPhone, o Verbi lê arquivos Ogg com Opus e os converte em m4a; um arquivo Ogg Vorbis é recusado com “This file appears to be unsupported or corrupted.” No Android, Opus e Vorbis funcionam.
 - No iPhone, dá para enviar até 10 áudios por compartilhamento; eles são importados um depois do outro quando você abre o app.
 - Plano grátis: o áudio conta nos 60 minutos de transcrição do mês. No iPhone, o áudio inteiro precisa caber nos minutos que restam; se não couber, o app avisa e mostra o Pro.
@@ -12221,7 +12231,7 @@ Se o Verbi não aparecer na lista de compartilhar, atualize o app: as mensagens 
 
 ## Dá para resumir o áudio?
 
-Sim. Se ainda não houver resumo, escolha o modelo e toque em Gerar resumo. O plano grátis inclui 3 resumos por mês. Veja como ajustar os [modelos de resumo](/pt/ajuda/modelos-de-resumo/).
+Sim. Se ainda não houver resumo, escolha o modelo Resumo simples e toque em Gerar resumo. O plano grátis inclui 3 resumos por mês. Veja como ajustar os [modelos de resumo](/pt/ajuda/modelos-de-resumo/).
 
 A transcrição fica no idioma do áudio, em português se a conversa foi em português. O resumo, o título e as respostas do chat saem no idioma do app: em português, com o app em português (a partir da versão 1.4.0 no iPhone e 1.2.0 no Android). [Veja os idiomas do app](/pt/ajuda/idiomas/)
 
@@ -12229,7 +12239,7 @@ A transcrição fica no idioma do áudio, em português se a conversa foi em por
 
 ### O Verbi transcreve áudios longos do WhatsApp?
 
-Sim. Não há teto de duração: o áudio é transcrito do começo ao fim. No plano grátis, ele conta nos 60 minutos de transcrição do mês; no Pro e no MAX, nas horas do plano.
+Sim. Um áudio de 12 minutos, por exemplo, usa 12 dos 60 minutos mensais do plano grátis. No iPhone, você precisa ter pelo menos esses 12 minutos disponíveis para importar o áudio inteiro.
 
 ### Preciso salvar o áudio antes?
 
