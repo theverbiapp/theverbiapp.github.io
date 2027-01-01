@@ -152,40 +152,6 @@
     </div>
   </div>
 </footer>
-<script>
-  // Who sent this visitor (WEB-11). The tag the visit arrived with
-  // (?utm_source=…), or else the referring site's host, goes to Google Play
-  // as utm_campaign, next to the page's own utm_source=site_…; the install
-  // report can then say "example.com" beside the page. A site name only:
-  // lower case, [a-z0-9._-], 40 characters. No cookie, nothing stored; if
-  // this does not run the links stay as they were built. build.mjs copies
-  // this block onto every generated page.
-  (() => {
-    try {
-      let from = new URLSearchParams(location.search).get('utm_source') || '';
-      if (!from && document.referrer) {
-        const host = new URL(document.referrer).hostname;
-        if (host.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '')) from = host;
-      }
-      from = from.toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9._-]/g, '').slice(0, 40);
-      if (!from) return;
-      document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(a => {
-        const url = new URL(a.href);
-        const referrer = url.searchParams.get('referrer');
-        if (!referrer || /(^|&)utm_campaign=/.test(referrer)) return;
-        url.searchParams.set('referrer', referrer + '&utm_campaign=' + from);
-        a.href = url.toString();
-      });
-      // Keep only the sanitized source across language switches. Leave the
-      // generated links, canonical URLs and hreflang metadata clean in HTML.
-      document.querySelectorAll('.lang a[hreflang]').forEach(a => {
-        const target = new URL(a.href);
-        if (target.origin !== location.origin || target.searchParams.has('utm_source')) return;
-        target.searchParams.set('utm_source', from);
-        a.href = target.href;
-      });
-    } catch (e) { /* the links stay as built */ }
-  })();
-</script>
+<script defer src="/assets/visitor-source.js"></script>
 </body>
 </html>
